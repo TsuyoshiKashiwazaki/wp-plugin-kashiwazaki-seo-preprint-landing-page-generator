@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>更新・停止・削除 - Kashiwazaki SEO Preprint Landing Page Generator マニュアル</title>
+    <link rel="stylesheet" href="css/style.css?v=1.0.2">
+</head>
+<body>
+    <button class="hamburger-btn" aria-label="メニューを開く">&#9776;</button>
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <h2 style="color:#fff;">Kashiwazaki SEO Preprint Landing Page Generator</h2>
+            <span class="version">v1.0.2</span>
+            <img src="images/main-visual.png" alt="" style="width:100%;margin-top:8px;">
+        </div>
+        <ul>
+            <li class="section-label">はじめに</li>
+            <li><a href="index.html">概要</a></li>
+            <li><a href="screens.html">画面の地図</a></li>
+            <li><a href="setup.html">インストールと初期設定</a></li>
+            <li><a href="quickstart.html">はじめての論文</a></li>
+            <li><a href="check.html">公開したら確認すること</a></li>
+            <li class="section-label">論文を登録する</li>
+            <li><a href="paper-management.html">論文を登録する画面</a></li>
+            <li><a href="required.html">必須の項目</a></li>
+            <li><a href="pdf.html">PDF を入れる</a></li>
+            <li><a href="type-version.html">論文の種類と版</a></li>
+            <li><a href="author.html">著者の情報</a></li>
+            <li><a href="coauthors.html">著者が 2 人以上のとき</a></li>
+            <li><a href="sns.html">SNS と構造化データ</a></li>
+            <li class="section-label">確かめる・公開する</li>
+            <li><a href="preview.html">仕上がりを確かめる</a></li>
+            <li><a href="status.html">下書き・予約・パスワード</a></li>
+            <li><a href="paper-list.html">論文の一覧（管理画面）</a></li>
+            <li class="section-label">基本設定</li>
+            <li><a href="settings-general.html">一般</a></li>
+            <li><a href="settings-citation.html">引用の形式</a></li>
+            <li><a href="settings-design.html">デザイン</a></li>
+            <li><a href="settings-status.html">公開ページの確認</a></li>
+            <li class="section-label">公開されるページ</li>
+            <li><a href="public-list.html">一覧ページの見方</a></li>
+            <li><a href="public-paper.html">論文のページの見方</a></li>
+            <li><a href="pdf-viewer.html">PDF の表示</a></li>
+            <li><a href="citation.html">引用のファイル</a></li>
+            <li><a href="citation-seo.html">検索エンジンに伝わる情報</a></li>
+            <li><a href="sitemap.html">サイトマップ</a></li>
+            <li class="section-label">使い方の例と困ったとき</li>
+            <li><a href="recipes.html">目的別の使い方</a></li>
+            <li><a href="messages.html">画面に出る知らせの一覧</a></li>
+            <li class="active"><a href="update-remove.html">更新・停止・削除</a></li>
+            <li><a href="troubleshooting.html">困ったとき</a></li>
+            <li><a href="faq.html">よくある質問</a></li>
+            <li><a href="glossary.html">用語集</a></li>
+        </ul>
+    </nav>
+    <main class="content">
+<h1>更新・停止・削除</h1>
+<p>プラグインを新しくするとき、しばらく止めるとき、やめるときの手順と、入力した内容がどうなるかの説明です。</p>
+<figure class="infographic"><img src="images/infographics/lifecycle.png" alt="どの操作でも、入力した論文は残ります" width="768" height="512" class="lightbox-trigger" loading="lazy"><figcaption>どの操作でも、入力した論文は残ります</figcaption></figure>
+<div class="page-toc"><div class="page-toc-title">このページの内容</div><ol><li><a href="#s1">何が残るか</a></li><li><a href="#s2">更新する</a></li><li><a href="#s3">停止する</a></li><li><a href="#s4">削除する</a></li><li><a href="#s5">別のサイトに移すとき</a></li></ol></div>
+<h2 id="s1">何が残るか</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>操作</th><th>論文の内容</th><th>PDF（メディア）</th><th>基本設定</th><th>公開されているページ</th></tr></thead>
+<tbody>
+<tr><td>更新</td><td>残ります</td><td>残ります</td><td>残ります</td><td>そのまま開けます</td></tr>
+<tr><td>停止</td><td>残ります</td><td>残ります</td><td>残ります</td><td>開けなくなります</td></tr>
+<tr><td>プラグインの削除</td><td>残ります</td><td>残ります</td><td>消えます</td><td>開けなくなります</td></tr>
+</tbody>
+</table></div>
+<h2 id="s2">更新する</h2>
+<div class="step"><span class="step-number">1</span><div class="step-body"><p>念のため、サイトの控え（バックアップ）を取ります。</p></div></div>
+<div class="step"><span class="step-number">2</span><div class="step-body"><p><a href="https://github.com/TsuyoshiKashiwazaki/wp-plugin-kashiwazaki-seo-preprint-landing-page-generator" target="_blank" rel="noopener">配布のページ</a>で、「Code」→「Download ZIP」を押します。</p></div></div>
+<div class="step"><span class="step-number">3</span><div class="step-body"><p>「プラグイン」→「プラグインを追加」→「プラグインのアップロード」で、ZIP ファイルを選んで「今すぐインストール」を押します。</p></div></div>
+<div class="step"><span class="step-number">4</span><div class="step-body"><p>「アップロードしたもので現在のものを置き換える」を押します。</p></div></div>
+<div class="step"><span class="step-number">5</span><div class="step-body"><p><code>/paper/</code> と、論文のページを 1 つ開いて、今までどおり出るかを見ます。</p></div></div>
+<figure class="screenshot"><img src="images/screenshots/03-plugin-upload.png" alt="ZIP ファイルを選ぶ画面" width="1118" height="372" class="lightbox-trigger" loading="lazy"><figcaption>ZIP ファイルを選ぶ画面</figcaption></figure>
+<div class="callout callout-note"><p><strong>補足</strong> 「置き換える」の画面にならず、同じ名前のプラグインが 2 つ並んだときは、前に入れたときとフォルダの名前が違っています。古いほうを「停止」してから、新しいほうを有効にしてください。論文はそのまま使えます。古いほうを削除すると基本設定がはじめの値に戻るので、先に設定をメモしておき、削除のあとで入れ直してください。</p></div>
+<p>何が変わったかは、<a href="https://github.com/TsuyoshiKashiwazaki/wp-plugin-kashiwazaki-seo-preprint-landing-page-generator/blob/main/CHANGELOG.md" target="_blank" rel="noopener">更新の記録</a>で見られます。</p>
+<h2 id="s3">停止する</h2>
+<div class="step"><span class="step-number">1</span><div class="step-body"><p>「プラグイン」を開きます。</p></div></div>
+<div class="step"><span class="step-number">2</span><div class="step-body"><p>「Kashiwazaki SEO Preprint Landing Page Generator」の「停止」を押します。</p></div></div>
+<figure class="screenshot"><img src="images/screenshots/04-plugin-row.png" alt="「停止」はこの行にあります" width="1106" height="194" class="lightbox-trigger" loading="lazy"><figcaption>「停止」はこの行にあります</figcaption></figure>
+<ul>
+<li><code>/paper/</code> と論文のページは「ページが見つかりません」になります。</li>
+<li>左のメニューから、論文の項目が消えます。</li>
+<li>もう一度「有効化」を押すと、論文も設定も元どおりに出ます。</li>
+</ul>
+<div class="callout callout-warning"><p><strong>注意</strong> 停止している間に検索エンジンが見に来ると、ページが無くなったと受け取られます。長く止める予定があるときは気をつけてください。</p></div>
+<h2 id="s4">削除する</h2>
+<div class="step"><span class="step-number">1</span><div class="step-body"><p>先に「停止」を押します。</p></div></div>
+<div class="step"><span class="step-number">2</span><div class="step-body"><p>「削除」を押し、確認の窓で「OK」を押します。</p></div></div>
+<ul>
+<li><strong>消えるもの</strong>: 基本設定（一覧の題名・引用の形式・色など）</li>
+<li><strong>残るもの</strong>: 論文の内容と、メディアの PDF</li>
+</ul>
+<p>もう一度入れて有効にすると、残っていた論文がそのまま使えます。基本設定は、はじめの値に戻ります。</p>
+<h3>論文の内容も消したいとき</h3>
+<p>プラグインを削除すると、論文を消す画面も無くなります。<strong>プラグインを削除する前に</strong>、次の順で消してください。</p>
+<div class="step"><span class="step-number">1</span><div class="step-body"><p>「すべての投稿論文」で、全部の論文に印を付け、「一括操作」→「ゴミ箱へ移動」→「適用」を押します。</p></div></div>
+<div class="step"><span class="step-number">2</span><div class="step-body"><p>「ゴミ箱」を開き、「ゴミ箱を空にする」を押します。</p></div></div>
+<div class="step"><span class="step-number">3</span><div class="step-body"><p>「メディア」で、要らない PDF を消します。</p></div></div>
+<div class="step"><span class="step-number">4</span><div class="step-body"><p>そのあと、プラグインを停止して削除します。</p></div></div>
+<figure class="screenshot"><img src="images/screenshots/81-trash-list.png" alt="「ゴミ箱を空にする」のボタン" width="1106" height="367" class="lightbox-trigger" loading="lazy"><figcaption>「ゴミ箱を空にする」のボタン</figcaption></figure>
+<div class="callout callout-warning"><p><strong>注意</strong> ゴミ箱を空にすると、論文の内容は元に戻せません。</p></div>
+<h2 id="s5">別のサイトに移すとき</h2>
+<p>WordPress の「ツール」→「エクスポート」で「投稿論文一覧」を選ぶと、論文の内容をファイルに保存できます。移す先で同じプラグインを有効にしてから、「ツール」→「インポート」で読み込みます。</p>
+<ul>
+<li>基本設定は入らないので、移す先で入れ直します。</li>
+<li>論文の番号（URL の数字）が変わることがあります。変わったときは、前の URL からの転送を用意してください。</li>
+<li>PDF の URL が前のサイトのままになっていないか、論文を開いて確かめてください。</li>
+</ul>
+        <nav class="page-nav">
+            <a href="messages.html" class="prev">画面に出る知らせの一覧</a>
+            <a href="troubleshooting.html" class="next">困ったとき</a>
+        </nav>
+        <footer class="footer">
+            <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛（Tsuyoshi Kashiwazaki）</a></p>
+            <p>プラグイン: Kashiwazaki SEO Preprint Landing Page Generator v1.0.2</p>
+        </footer>
+    </main>
+    <div class="lightbox"></div>
+    <script src="js/manual.js?v=1.0.2"></script>
+</body>
+</html>

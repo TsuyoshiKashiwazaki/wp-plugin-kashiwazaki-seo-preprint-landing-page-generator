@@ -3,213 +3,170 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>トラブルシューティング - Preprint LP Gen マニュアル</title>
-    <link rel="stylesheet" href="css/style.css?v=1">
+    <title>困ったとき - Kashiwazaki SEO Preprint Landing Page Generator マニュアル</title>
+    <link rel="stylesheet" href="css/style.css?v=1.0.2">
 </head>
 <body>
     <button class="hamburger-btn" aria-label="メニューを開く">&#9776;</button>
     <nav class="sidebar">
         <div class="sidebar-header">
-            <h2 style="color:#fff;">Preprint LP Gen</h2>
-            <span class="version">v1.0.1</span>
-            <img src="images/main-visual.png" alt="" style="width:100%;border-radius:4px;margin-top:8px;">
+            <h2 style="color:#fff;">Kashiwazaki SEO Preprint Landing Page Generator</h2>
+            <span class="version">v1.0.2</span>
+            <img src="images/main-visual.png" alt="" style="width:100%;margin-top:8px;">
         </div>
         <ul>
+            <li class="section-label">はじめに</li>
             <li><a href="index.html">概要</a></li>
-            <li><a href="setup.html">インストール・初期設定</a></li>
-            <li><a href="paper-management.html">論文管理</a></li>
-            <li><a href="citation-seo.html">引用エクスポート・SEO</a></li>
-            <li><a href="troubleshooting.html">トラブルシューティング</a></li>
+            <li><a href="screens.html">画面の地図</a></li>
+            <li><a href="setup.html">インストールと初期設定</a></li>
+            <li><a href="quickstart.html">はじめての論文</a></li>
+            <li><a href="check.html">公開したら確認すること</a></li>
+            <li class="section-label">論文を登録する</li>
+            <li><a href="paper-management.html">論文を登録する画面</a></li>
+            <li><a href="required.html">必須の項目</a></li>
+            <li><a href="pdf.html">PDF を入れる</a></li>
+            <li><a href="type-version.html">論文の種類と版</a></li>
+            <li><a href="author.html">著者の情報</a></li>
+            <li><a href="coauthors.html">著者が 2 人以上のとき</a></li>
+            <li><a href="sns.html">SNS と構造化データ</a></li>
+            <li class="section-label">確かめる・公開する</li>
+            <li><a href="preview.html">仕上がりを確かめる</a></li>
+            <li><a href="status.html">下書き・予約・パスワード</a></li>
+            <li><a href="paper-list.html">論文の一覧（管理画面）</a></li>
+            <li class="section-label">基本設定</li>
+            <li><a href="settings-general.html">一般</a></li>
+            <li><a href="settings-citation.html">引用の形式</a></li>
+            <li><a href="settings-design.html">デザイン</a></li>
+            <li><a href="settings-status.html">公開ページの確認</a></li>
+            <li class="section-label">公開されるページ</li>
+            <li><a href="public-list.html">一覧ページの見方</a></li>
+            <li><a href="public-paper.html">論文のページの見方</a></li>
+            <li><a href="pdf-viewer.html">PDF の表示</a></li>
+            <li><a href="citation.html">引用のファイル</a></li>
+            <li><a href="citation-seo.html">検索エンジンに伝わる情報</a></li>
+            <li><a href="sitemap.html">サイトマップ</a></li>
+            <li class="section-label">使い方の例と困ったとき</li>
+            <li><a href="recipes.html">目的別の使い方</a></li>
+            <li><a href="messages.html">画面に出る知らせの一覧</a></li>
+            <li><a href="update-remove.html">更新・停止・削除</a></li>
+            <li class="active"><a href="troubleshooting.html">困ったとき</a></li>
+            <li><a href="faq.html">よくある質問</a></li>
+            <li><a href="glossary.html">用語集</a></li>
         </ul>
     </nav>
     <main class="content">
-        <h1>トラブルシューティング</h1>
-        <p class="lead">よくある問題とその解決方法をまとめています。</p>
-
-        <section>
-            <h2>よくある問題と解決策</h2>
-
-            <h3><code>/paper/</code> にアクセスすると404エラーが表示される</h3>
-            <p>原因: WordPressのリライトルールが正しく設定されていない可能性があります。</p>
-            <div class="step">
-                <span class="step-number">1</span>
-                <div class="step-body">
-                    <p>WordPress管理画面の「設定」→「パーマリンク」を開く</p>
-                </div>
-            </div>
-            <div class="step">
-                <span class="step-number">2</span>
-                <div class="step-body">
-                    <p>何も変更せずに「変更を保存」をクリックしてリライトルールを再生成する</p>
-                </div>
-            </div>
-            <div class="step">
-                <span class="step-number">3</span>
-                <div class="step-body">
-                    <p>プラグインを一度無効化してから再度有効化する</p>
-                </div>
-            </div>
-            <div class="callout callout-tip">
-                <p>このプラグインはリライトルールの優先度を -99999 に設定しており、他のプラグインとの競合を最小限に抑えています。</p>
-            </div>
-
-            <h3>PDFビューアが表示されない</h3>
-            <p>原因: PDFファイルのURLが正しくないか、CORS（クロスオリジン）の制限によりPDFを読み込めません。</p>
-            <div class="step">
-                <span class="step-number">1</span>
-                <div class="step-body">
-                    <p>管理画面で論文の「PDF File URL」フィールドを確認し、URLが正しいか確認する</p>
-                </div>
-            </div>
-            <div class="step">
-                <span class="step-number">2</span>
-                <div class="step-body">
-                    <p>PDFファイルがWordPressメディアライブラリにアップロードされている場合は、メディアライブラリのURLを使用する</p>
-                </div>
-            </div>
-            <div class="step">
-                <span class="step-number">3</span>
-                <div class="step-body">
-                    <p>外部URLを使用する場合は、CORSヘッダーが適切に設定されていることを確認する</p>
-                </div>
-            </div>
-            <div class="callout callout-note">
-                <p>PDFビューアは4段階のフォールバック機構（PDF.js → Google Docs → Microsoft Office Online → 直接埋め込み）を持ち、各ビューアで最大3回リトライします。すべて失敗した場合はダウンロードリンクが表示されます。</p>
-            </div>
-
-            <h3>Google Scholarにインデックスされない</h3>
-            <p>原因: Google Scholarのクローラーが論文ページを正しく認識できていない可能性があります。</p>
-            <div class="step">
-                <span class="step-number">1</span>
-                <div class="step-body">
-                    <p>必須フィールド（Author Name、Publication Date、Publisher、Keywords、Abstract、PDF File URL）がすべて入力されていることを確認する</p>
-                </div>
-            </div>
-            <div class="step">
-                <span class="step-number">2</span>
-                <div class="step-body">
-                    <p>ページのHTMLソースで <code>citation_*</code> メタタグが正しく出力されていることをブラウザの開発者ツールで確認する</p>
-                </div>
-            </div>
-            <div class="step">
-                <span class="step-number">3</span>
-                <div class="step-body">
-                    <p>PDFファイルが <code>/paper/{ID}.pdf</code> のURLでアクセスできることを確認する（301リダイレクトで実際のPDFに転送されます）</p>
-                </div>
-            </div>
-            <div class="callout callout-warning">
-                <p>Google Scholarのインデックスには数週間から数ヶ月かかる場合があります。技術的な基準を満たしていても、即座にインデックスされるとは限りません。</p>
-            </div>
-
-            <h3>論文一覧ページに論文が表示されない</h3>
-            <p>原因: 投稿が「公開」状態になっていないか、必須フィールドが不足している可能性があります。</p>
-            <div class="step">
-                <span class="step-number">1</span>
-                <div class="step-body">
-                    <p>管理画面の投稿一覧で、該当する論文のステータスが「Published」であることを確認する</p>
-                </div>
-            </div>
-            <div class="step">
-                <span class="step-number">2</span>
-                <div class="step-body">
-                    <p>必須フィールドが6つすべて入力されていることを確認する（投稿一覧のステータス列で緑の「Dynamic Template」が表示されていれば正常）</p>
-                </div>
-            </div>
-            <div class="callout callout-tip">
-                <p>投稿を保存すると自動的に「公開」状態に設定されます。下書きや非公開状態では一覧ページに表示されません。</p>
-            </div>
-
-            <h3>サイトマップが生成されない</h3>
-            <p>原因: サイトマップ機能が無効になっているか、WordPress標準のサイトマップAPIとの連携に問題があります。</p>
-            <div class="step">
-                <span class="step-number">1</span>
-                <div class="step-body">
-                    <p>管理画面の「基本設定」で「サイトマップ生成」チェックボックスが有効であることを確認する</p>
-                </div>
-            </div>
-            <div class="step">
-                <span class="step-number">2</span>
-                <div class="step-body">
-                    <p><code>/paper/paper-sitemap.xml</code> にアクセスして応答を確認する</p>
-                </div>
-            </div>
-            <div class="step">
-                <span class="step-number">3</span>
-                <div class="step-body">
-                    <p>「基本設定」ページの「サイトマップを再生成」ボタンをクリックする</p>
-                </div>
-            </div>
-            <div class="callout callout-note">
-                <p>サイトマップはWordPressのSitemap APIを使用して動的に生成されます。物理的なXMLファイルは作成されません。</p>
-            </div>
-        </section>
-
-        <section>
-            <h2>動作要件</h2>
-            <table>
-                <thead>
-                    <tr>
-                        <th style="width:35%;">項目</th>
-                        <th>要件</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>WordPress</td>
-                        <td>5.0 以上</td>
-                    </tr>
-                    <tr>
-                        <td>PHP</td>
-                        <td>7.2 以上</td>
-                    </tr>
-                    <tr>
-                        <td>ブラウザ</td>
-                        <td>Chrome, Firefox, Safari, Edge（最新版）</td>
-                    </tr>
-                    <tr>
-                        <td>WordPressメディアライブラリ</td>
-                        <td>必須（PDF管理に使用）</td>
-                    </tr>
-                    <tr>
-                        <td>jQuery</td>
-                        <td>WordPress同梱版（メディアアップローダーに使用）</td>
-                    </tr>
-                </tbody>
-            </table>
-        </section>
-
-        <section>
-            <h2>技術仕様</h2>
-            <ul>
-                <li><strong>データ保存:</strong> wp_postmeta テーブル（29個のカスタムフィールド）</li>
-                <li><strong>カスタム投稿タイプ:</strong> <code>preprint_page</code></li>
-                <li><strong>URL処理:</strong> WordPress Rewrite API（リライトルール優先度: -99999）</li>
-                <li><strong>テンプレート処理:</strong> <code>template_redirect</code> フック</li>
-                <li><strong>サイトマップ:</strong> WordPress wp_sitemaps API（PLPM_Sitemap_Provider）</li>
-                <li><strong>セキュリティ:</strong> nonce検証、capability チェック、sanitize_text_field / esc_url / wp_kses</li>
-                <li><strong>PDF配信:</strong> 301リダイレクト（実際のメディアURLへ転送）</li>
-                <li><strong>引用エクスポート:</strong> data:URI スキーム + rawurlencode（クライアントサイド処理）</li>
-                <li><strong>設定保存:</strong> wp_options（plpm_* キー）</li>
-                <li><strong>タイムゾーン:</strong> Asia/Tokyo（ISO8601日時生成時）</li>
-            </ul>
-        </section>
-
-        <figure class="infographic">
-            <img src="images/infographics/architecture.png" alt="プラグインのアーキテクチャ">
-            <figcaption>図: プラグインのアーキテクチャ</figcaption>
-        </figure>
-
+<h1>困ったとき</h1>
+<p>起きていることから、原因と直し方を探せます。上から順に試してください。</p>
+<figure class="infographic"><img src="images/infographics/trouble.png" alt="よくある 3 つの困りごと" width="768" height="512" class="lightbox-trigger" loading="lazy"><figcaption>よくある 3 つの困りごと</figcaption></figure>
+<div class="page-toc"><div class="page-toc-title">このページの内容</div><ol><li><a href="#s1">論文のページや一覧が開かない</a></li><li><a href="#s2">一覧だけが開かない・ファイルの一覧が出る</a></li><li><a href="#s3">公開したのに一覧に出ない</a></li><li><a href="#s4">直した内容がページに出ない</a></li><li><a href="#s5">PDF がページに出ない</a></li><li><a href="#s6">PDF を差し替えたのに前の PDF が出る</a></li><li><a href="#s7">保存しても入れた値が消える・前の値に戻る</a></li><li><a href="#s8">「公開」や「更新」を押しても進まない</a></li><li><a href="#s9">引用のボタンが出ない</a></li><li><a href="#s10">著者の枠が出ない</a></li><li><a href="#s11">サイトマップが開かない</a></li><li><a href="#s12">左のメニューに「基本設定」が無い</a></li><li><a href="#s13">Google Scholar や検索結果に出ない</a></li><li><a href="#s14">それでも直らないとき</a></li></ol></div>
+<h2 id="s1">論文のページや一覧が開かない</h2>
+<p>「ページが見つかりません」と出るときです。</p>
+<figure class="screenshot"><img src="images/screenshots/232-notfound.png" alt="開けないときの例。表示はテーマによって変わります" width="940" height="640" class="lightbox-trigger" loading="lazy"><figcaption>開けないときの例。表示はテーマによって変わります</figcaption></figure>
+<div class="table-wrap"><table>
+<thead><tr><th>確かめること</th><th>直し方</th></tr></thead>
+<tbody>
+<tr><td>1. パーマリンクが「基本」になっていないか</td><td>「設定」→「パーマリンク」で「投稿名」などに変えます</td></tr>
+<tr><td>2. 論文が公開済みか</td><td>下書きなら「公開」を押します</td></tr>
+<tr><td>3. 足りない項目が無いか</td><td>編集画面の上の知らせを見て、項目を入れます</td></tr>
+<tr><td>4. URL の番号が合っているか</td><td>管理画面の一覧の「論文のページ」の列のリンクから開きます</td></tr>
+<tr><td>5. ほかのプラグインや移転のあとか</td><td>「設定」→「パーマリンク」を開き、何も変えずに「変更を保存」を押します</td></tr>
+</tbody>
+</table></div>
+<figure class="screenshot"><img src="images/screenshots/05-permalink.png" alt="何も変えずに「変更を保存」を押すだけで直ることがあります" width="1106" height="760" class="lightbox-trigger" loading="lazy"><figcaption>何も変えずに「変更を保存」を押すだけで直ることがあります</figcaption></figure>
+<figure class="screenshot"><img src="images/screenshots/90-permalink-notice.png" alt="パーマリンクが原因のときは、論文の画面にこの知らせが出ます" width="1106" height="300" class="lightbox-trigger" loading="lazy"><figcaption>パーマリンクが原因のときは、論文の画面にこの知らせが出ます</figcaption></figure>
+<h2 id="s2">一覧だけが開かない・ファイルの一覧が出る</h2>
+<p>サーバーに <code>paper</code> という名前のフォルダが残っていると起こります。基本設定の「公開ページの確認」に「直したほうがよい点」が出ていないかを見てください。</p>
+<figure class="screenshot"><img src="images/screenshots/91-status-folder.png" alt="原因のフォルダの場所が出ます" width="920" height="86" class="lightbox-trigger" loading="lazy"><figcaption>原因のフォルダの場所が出ます</figcaption></figure>
+<p>直し方は<a href="settings-status.html">公開ページの確認</a>にあります。</p>
+<h2 id="s3">公開したのに一覧に出ない</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>管理画面の一覧の表示</th><th>原因と直し方</th></tr></thead>
+<tbody>
+<tr><td>足りない項目: 〜</td><td>その項目を入れて「更新」</td></tr>
+<tr><td>題名の横に「パスワード保護中」</td><td>パスワード付きは載りません。載せるなら公開範囲を「公開」に</td></tr>
+<tr><td>題名の横に「予約済み」</td><td>日時が来ると載ります</td></tr>
+<tr><td>リンクが出ていて、問題が無さそう</td><td>キャッシュが残っています。キャッシュを消してから、もう一度開きます</td></tr>
+</tbody>
+</table></div>
+<figure class="screenshot"><img src="images/screenshots/13-list-missing.png" alt="足りない項目があるとき" width="1096" height="155" class="lightbox-trigger" loading="lazy"><figcaption>足りない項目があるとき</figcaption></figure>
+<figure class="screenshot"><img src="images/screenshots/15-list-password.png" alt="パスワード付きのとき" width="1096" height="174" class="lightbox-trigger" loading="lazy"><figcaption>パスワード付きのとき</figcaption></figure>
+<h2 id="s4">直した内容がページに出ない</h2>
+<div class="step"><span class="step-number">1</span><div class="step-body"><p>編集画面で「更新」を押したかを見ます。「論文を更新しました。」が出ていれば保存されています。</p></div></div>
+<div class="step"><span class="step-number">2</span><div class="step-body"><p>ブラウザで、再読み込みをします（Ctrl キーと F5 キー）。</p></div></div>
+<div class="step"><span class="step-number">3</span><div class="step-body"><p>ページを一時的に保存しておくプラグイン（キャッシュ）を使っていれば、キャッシュを消します。</p></div></div>
+<figure class="screenshot"><img src="images/screenshots/75-flow-updated.png" alt="保存できていれば、この知らせが出ます" width="1102" height="64" class="lightbox-trigger" loading="lazy"><figcaption>保存できていれば、この知らせが出ます</figcaption></figure>
+<h2 id="s5">PDF がページに出ない</h2>
+<div class="step"><span class="step-number">1</span><div class="step-body"><p>「別の方法で表示」を押します。</p></div></div>
+<div class="step"><span class="step-number">2</span><div class="step-body"><p>「PDFをダウンロード」を押して、PDF そのものが開くかを見ます。</p></div></div>
+<div class="step"><span class="step-number">3</span><div class="step-body"><p>開かなければ PDF が消えています。編集画面で選び直します。</p></div></div>
+<figure class="screenshot"><img src="images/screenshots/222-pdf-buttons.png" alt="2 番が「別の方法で表示」、3 番が「PDFをダウンロード」です" width="796" height="192" class="lightbox-trigger" loading="lazy"><figcaption>2 番が「別の方法で表示」、3 番が「PDFをダウンロード」です</figcaption></figure>
+<p>くわしくは<a href="pdf-viewer.html">PDF の表示</a>を見てください。</p>
+<h2 id="s6">PDF を差し替えたのに前の PDF が出る</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>確かめること</th><th>直し方</th></tr></thead>
+<tbody>
+<tr><td>編集画面の欄が、新しい PDF になっているか</td><td>なっていなければ選び直して「更新」</td></tr>
+<tr><td>「更新」を押したか</td><td>選んだだけでは変わりません</td></tr>
+<tr><td>ブラウザが前の PDF を覚えていないか</td><td>再読み込みをします</td></tr>
+</tbody>
+</table></div>
+<figure class="screenshot"><img src="images/screenshots/65-pdf-chosen.png" alt="欄のファイル名が、新しい PDF になっているかを見ます" width="772" height="156" class="lightbox-trigger" loading="lazy"><figcaption>欄のファイル名が、新しい PDF になっているかを見ます</figcaption></figure>
+<h2 id="s7">保存しても入れた値が消える・前の値に戻る</h2>
+<p>URL の形が違うと、その欄だけ前の値に戻ります。画面の上に、欄の名前が出ます。</p>
+<figure class="screenshot"><img src="images/screenshots/78-badurl.png" alt="どの欄かが出ます" width="1106" height="330" class="lightbox-trigger" loading="lazy"><figcaption>どの欄かが出ます</figcaption></figure>
+<h2 id="s8">「公開」や「更新」を押しても進まない</h2>
+<p>DOI・引用のキー・連絡先メールアドレスの形が違うと、ブラウザがその欄の近くに理由を出して止めます。その欄まで画面を動かして、直してください。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>欄</th><th>正しい形</th></tr></thead>
+<tbody>
+<tr><td>DOI</td><td><code>10.1234/abc.xyz</code></td></tr>
+<tr><td>引用のキー（BibTeX）</td><td>半角の英数字と <code>-</code> <code>:</code> <code>_</code> <code>/</code></td></tr>
+<tr><td>連絡先メールアドレス</td><td><code>name@example.com</code></td></tr>
+</tbody>
+</table></div>
+<h2 id="s9">引用のボタンが出ない</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>症状</th><th>原因と直し方</th></tr></thead>
+<tbody>
+<tr><td>「Citation Export」の欄が無い</td><td>基本設定「引用の形式」で、全部の印が外れています。使う形式に印を付けます</td></tr>
+<tr><td>「ReDIF」だけが無い</td><td><a href="settings-citation.html">RePEc のシリーズ</a>が空です。登録している機関だけが使います</td></tr>
+</tbody>
+</table></div>
+<figure class="screenshot"><img src="images/screenshots/119-formats-none.png" alt="全部外したときの論文のページ" width="796" height="225" class="lightbox-trigger" loading="lazy"><figcaption>全部外したときの論文のページ</figcaption></figure>
+<h2 id="s10">著者の枠が出ない</h2>
+<p>基本設定「一般」の「著者情報」の印が外れています。印を付けて「設定を保存」を押します。</p>
+<figure class="screenshot"><img src="images/screenshots/109-author-off-single.png" alt="印を外したときの論文のページ" width="940" height="620" class="lightbox-trigger" loading="lazy"><figcaption>印を外したときの論文のページ</figcaption></figure>
+<h2 id="s11">サイトマップが開かない</h2>
+<p>基本設定「一般」の「サイトマップ」の印が外れていると、開けません。印が付いているのに開けないときは、「設定」→「パーマリンク」で「変更を保存」を押してください。</p>
+<figure class="screenshot"><img src="images/screenshots/131-status-nositemap.png" alt="サイトマップを切っているとき" width="1106" height="416" class="lightbox-trigger" loading="lazy"><figcaption>サイトマップを切っているとき</figcaption></figure>
+<h2 id="s12">左のメニューに「基本設定」が無い</h2>
+<p>「基本設定」は管理者だけに出ます。管理者に頼むか、管理者のアカウントでログインしてください。</p>
+<figure class="screenshot"><img src="images/screenshots/85-writer-menu.png" alt="寄稿者のメニュー" width="172" height="162" class="lightbox-trigger" loading="lazy"><figcaption>寄稿者のメニュー</figcaption></figure>
+<h2 id="s13">Google Scholar や検索結果に出ない</h2>
+<ul>
+<li>公開してから載るまでに、数週間以上かかることがあります。</li>
+<li>PDF の 1 ページ目に、題名と著者名がはっきり書いてあるかを見ます。</li>
+<li><a href="sitemap.html">サイトマップを登録</a>しておきます。</li>
+<li>載せるかどうかは検索エンジンが決めるため、必ず載るとは限りません。</li>
+</ul>
+<h2 id="s14">それでも直らないとき</h2>
+<p><a href="https://github.com/TsuyoshiKashiwazaki/wp-plugin-kashiwazaki-seo-preprint-landing-page-generator/issues" target="_blank" rel="noopener">配布のページの Issues</a>で知らせてください。次の 4 つがあると、原因を調べやすくなります。</p>
+<ul>
+<li>起きていること（出ている文をそのまま）</li>
+<li>WordPress と PHP の番号（「ツール」→「サイトヘルス」→「情報」で見られます）</li>
+<li>お使いのテーマの名前</li>
+<li>いつから起きているか（更新のあと、など）</li>
+</ul>
         <nav class="page-nav">
-            <a href="citation-seo.html" class="prev">&laquo; 引用エクスポート・SEO</a>
-            <span></span>
+            <a href="update-remove.html" class="prev">更新・停止・削除</a>
+            <a href="faq.html" class="next">よくある質問</a>
         </nav>
-
-        <footer class="manual-footer">
+        <footer class="footer">
             <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛（Tsuyoshi Kashiwazaki）</a></p>
-            <p>プラグイン: Kashiwazaki SEO Preprint Landing Page Generator v1.0.1</p>
+            <p>プラグイン: Kashiwazaki SEO Preprint Landing Page Generator v1.0.2</p>
         </footer>
     </main>
     <div class="lightbox"></div>
-    <script src="js/manual.js?v=1"></script>
+    <script src="js/manual.js?v=1.0.2"></script>
 </body>
 </html>

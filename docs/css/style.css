@@ -65,7 +65,11 @@ a:hover {
     border-bottom: 1px solid #3c434a;
 }
 
-.sidebar-header h1 {
+.sidebar-header h1,
+.sidebar-header h2 {
+    margin: 0;
+    padding: 0;
+    border: 0;
     font-size: 15px;
     font-weight: 600;
     line-height: 1.4;
@@ -198,11 +202,13 @@ p {
     line-height: 1;
 }
 
+.step-body,
 .step-content {
     flex: 1;
     padding-top: 4px;
 }
 
+.step-body p:last-child,
 .step-content p:last-child {
     margin-bottom: 0;
 }
@@ -214,8 +220,7 @@ p {
 .callout {
     padding: 16px 20px;
     margin: 24px 0;
-    border-left: 4px solid;
-    border-radius: 0 4px 4px 0;
+    border: 1px solid #dcdcde;
 }
 
 .callout-title {
@@ -228,7 +233,6 @@ p {
 }
 
 .callout-tip {
-    border-left-color: #46b450;
     background: #f0f9f1;
 }
 
@@ -237,7 +241,6 @@ p {
 }
 
 .callout-warning {
-    border-left-color: #ffb900;
     background: #fef8e7;
 }
 
@@ -246,7 +249,6 @@ p {
 }
 
 .callout-note {
-    border-left-color: #2271b1;
     background: #edf5fa;
 }
 
@@ -266,7 +268,6 @@ p {
 .screenshot img {
     max-width: 100%;
     border: 1px solid #dcdcde;
-    border-radius: 6px;
     cursor: zoom-in;
 }
 
@@ -312,11 +313,10 @@ p {
 
 .feature-card {
     background: #f6f7f7;
-    border-radius: 6px;
     padding: 24px 20px;
-    text-align: center;
 }
 
+.feature-card h3,
 .feature-card h4 {
     margin-top: 0;
     margin-bottom: 8px;
@@ -345,8 +345,7 @@ table.widefat {
     margin: 24px 0;
     font-size: 14px;
     border: 1px solid #dcdcde;
-    border-radius: 4px;
-    overflow: hidden;
+    overflow-wrap: anywhere;
 }
 
 table thead th,
@@ -651,5 +650,112 @@ li {
 
     h2 {
         font-size: 1.3rem;
+    }
+}
+
+/* ========================================
+   15. 目次・区切り・写真の並び
+   ======================================== */
+
+.sidebar-header img {
+    display: block;
+}
+
+.page-toc {
+    background: #f6f7f7;
+    border: 1px solid #dcdcde;
+    padding: 14px 20px 8px;
+    margin: 24px 0 32px;
+}
+
+.page-toc-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #50575e;
+    margin-bottom: 6px;
+}
+
+.page-toc ol {
+    margin: 0 0 8px 1.4em;
+    font-size: 14px;
+}
+
+.content > h2 {
+    margin-top: 48px;
+    scroll-margin-top: 16px;
+}
+
+.content > h3 {
+    margin-top: 28px;
+}
+
+.content ul,
+.content > ol {
+    margin: 0 0 16px 1.4em;
+}
+
+.content li {
+    margin-bottom: 4px;
+}
+
+.screenshot img,
+.shot-row img {
+    height: auto;
+}
+
+.screenshot figcaption {
+    font-style: normal;
+}
+
+.infographic img {
+    width: min(100%, 680px);
+    height: auto;
+    cursor: zoom-in;
+}
+
+.shot-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin: 16px 0 24px;
+}
+
+.shot-row figure {
+    margin: 0;
+    text-align: center;
+}
+
+.shot-row img {
+    max-width: 100%;
+    border: 1px solid #dcdcde;
+    cursor: zoom-in;
+}
+
+.shot-row figcaption {
+    font-size: 13px;
+    color: #646970;
+    margin-top: 4px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+    margin: 16px 0 24px;
+}
+
+.table-wrap table {
+    margin: 0;
+}
+
+.table-wrap th {
+    white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+    .shot-row {
+        grid-template-columns: 1fr;
+    }
+
+    .table-wrap td {
+        min-width: 7em;
     }
 }

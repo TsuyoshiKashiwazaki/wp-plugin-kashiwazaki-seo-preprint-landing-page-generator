@@ -38,3 +38,20 @@ Thumbs.db
 .idea/
 *.sublime-project
 *.sublime-workspace
+
+# Local tools
+CLAUDE.md
+.claude/
+.codex
+.cursor/
+.aider*
+.playwright-mcp/
+composer.json
+composer.lock
+/vendor/
+
+# Images at the root
+/*.png
+/*.jpg
+/*.jpeg
+/*.gif

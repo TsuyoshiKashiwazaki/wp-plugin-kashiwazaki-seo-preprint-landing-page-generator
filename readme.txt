@@ -1,93 +1,55 @@
 === Kashiwazaki SEO Preprint Landing Page Generator ===
 Contributors: kashiwazakitsuyoshi
-Tags: preprint, landing page, pdf, seo, academic, scholarly, static html, google scholar
-Requires at least: 5.0
-Tested up to: 6.4
-Requires PHP: 7.2
-Stable tag: 1.0.1
+Tags: preprint, landing page, pdf, academic, google scholar
+Requires at least: 5.5
+Tested up to: 7.2
+Requires PHP: 7.4
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-学術論文のプレプリント（査読前論文）のSEO最適化されたランディングページを自動生成するWordPressプラグイン。
+論文の情報と PDF を入力すると、論文ごとの紹介ページ・論文の一覧・サイトマップを作ります。
 
 == Description ==
 
-Kashiwazaki SEO Preprint Landing Page Generatorは、学術論文のプレプリントや研究成果物のための静的HTMLランディングページを生成するWordPressプラグインです。Google Scholar対応のメタタグ、Schema.org構造化データ、複数の引用形式エクスポートなど、学術コンテンツのSEOに必要な機能を網羅しています。
+論文の題名・著者・要旨などを入力欄に入れて公開すると、`/paper/` に一覧、`/paper/{投稿 ID}/` に論文のページができます。
 
-= 主な機能 =
+* 論文のページ（題名・著者情報・要旨・PDF・引用）
+* 共著の論文（著者を 1 人ずつ分けて入力）
+* 引用のファイル 最大 12 種類（BibTeX、RIS、ReDIF、JSON、APA、MLA、Chicago、IEEE、HTML、Plain Text と、要旨つきの 2 種類）
+* Google Scholar の citation タグ、Dublin Core、構造化データ、OGP、X（Twitter）カード
+* サイトマップ（`/paper/paper-sitemap.xml` と、WordPress 標準のサイトマップ）
+* 5 種類の色のテーマ
 
-* **カスタム投稿タイプ** - 専用の「Preprint Landing Page」投稿タイプで論文情報を管理
-* **静的HTMLページ生成** - パフォーマンスを重視した静的HTMLファイルの自動生成
-* **包括的なSEO対応** - Google Scholar、Dublin Core、Schema.org対応のメタタグを自動生成
-* **PDF管理機能** - WordPressメディアライブラリと連携したPDFファイル管理
-* **引用形式エクスポート** - BibTeX、RIS、ReDIF、JSON形式での引用情報エクスポート
-* **自動サイトマップ生成** - 検索エンジン向けXMLサイトマップの自動生成
-* **多言語対応** - 国際化対応済み（日本語・英語）
+= 外部のサービス =
 
-= 生成されるファイル =
-
-* 個別ページ: `/paper/[投稿ID].html`
-* 一覧ページ: `/paper/index.html`
-* サイトマップ: `/paper/paper-sitemap.xml`
-* PDFファイル: `/paper/[投稿ID].pdf`
-
-= 対応する学術メタデータ =
-
-* Google Scholar citation_* メタタグ
-* Dublin Core メタデータ
-* Schema.org JSON-LD（ScholarlyArticle等）
-* Open Graph Protocol (OGP)
-* Twitter Card
+論文のページで PDF を表示するとき、ブラウザの PDF 表示が使えなければ、公開中の論文に限り、PDF.js（mozilla.github.io）か Google ドキュメントのビューアー（docs.google.com）で表示します。このとき、PDF の URL がそのサービスに送られます。
 
 == Installation ==
 
-1. プラグインファイルを `/wp-content/plugins/kashiwazaki-seo-preprint-landing-page-generator/` ディレクトリにアップロード
-2. WordPressの「プラグイン」メニューからプラグインを有効化
-3. `/paper/` ディレクトリが自動的に作成されることを確認（書き込み権限が必要）
-4. 「Kashiwazaki SEO Preprint Landing Page Generator」メニューから新規投稿を作成
+1. `/wp-content/plugins/kashiwazaki-seo-preprint-landing-page-generator/` にアップロードします。
+2. 「プラグイン」で有効にします。
+3. 「設定」→「パーマリンク」が「基本」以外になっているか確かめます。
+4. 左のメニューの「Kashiwazaki SEO Preprint Landing Page Generator」→「論文を追加」で、1 件目を登録します。
 
 == Frequently Asked Questions ==
 
-= PDFファイルはどこに保存されますか？ =
+= Google Scholar に必ず載りますか？ =
 
-PDFファイルは `/paper/` ディレクトリに投稿IDをファイル名として保存されます（例: `/paper/123.pdf`）。
+載せるかどうかは Google が決めます。このプラグインは、Google Scholar の案内で求められている情報をページに用意します。
 
-= 生成されたHTMLファイルを手動で編集できますか？ =
+= 著者が 2 人以上の論文は登録できますか？ =
 
-生成されたHTMLファイルは投稿を更新するたびに上書きされるため、手動編集は推奨されません。カスタマイズが必要な場合は、プラグインのテンプレートファイルを編集してください。
+できます。「著者名」には 1 人目だけを入れ、2 人目からは「著者の情報」のいちばん下の「著者を追加」で、1 人ずつ足します。
 
-= Google Scholarに対応していますか？ =
+= 下書きは、ほかの人に見えますか？ =
 
-はい、Google Scholarが推奨するすべてのcitation_*メタタグに対応しています。
+見えません。編集できる人だけが、確認用のページで仕上がりを見られます。
 
-= DOIはサポートされていますか？ =
+= /paper/ が「見つかりません」になります。 =
 
-はい、DOI（Digital Object Identifier）の入力と表示に対応しています。
+「設定」→「パーマリンク」で「基本」以外を選び、「変更を保存」を押してください。
 
 == Changelog ==
 
-= 1.0.1 =
-* プラグイン名を「Kashiwazaki SEO Preprint Landing Page Generator」に統一
-* 内部的なコード整理とコメントの最適化
-* 投稿URLが `/paper/{ID}/` 形式で正しく返されるよう修正
-
-= 1.0.0 =
-* 初回リリース
-* Google Scholar完全対応（citation メタタグ全17種類）
-* 12種類の引用フォーマットエクスポート
-* 完全動的ランディングページ生成
-* XMLサイトマップ自動生成
-* PDFビューア統合
-* WordPressテーマ統合
-* レスポンシブUI
-
-== Requirements ==
-
-* WordPress 5.0以上
-* PHP 7.2以上
-* `/paper/` ディレクトリへの書き込み権限
-* WordPressメディアライブラリ機能
-
-== Support ==
-
-サポートやバグ報告については、作者のウェブサイト（https://www.tsuyoshikashiwazaki.jp/）までお問い合わせください。 
+変更履歴は、同梱の CHANGELOG.md にあります。

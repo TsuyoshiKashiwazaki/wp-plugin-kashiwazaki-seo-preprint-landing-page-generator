@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>公開したら確認すること - Kashiwazaki SEO Preprint Landing Page Generator マニュアル</title>
+    <link rel="stylesheet" href="css/style.css?v=1.0.2">
+</head>
+<body>
+    <button class="hamburger-btn" aria-label="メニューを開く">&#9776;</button>
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <h2 style="color:#fff;">Kashiwazaki SEO Preprint Landing Page Generator</h2>
+            <span class="version">v1.0.2</span>
+            <img src="images/main-visual.png" alt="" style="width:100%;margin-top:8px;">
+        </div>
+        <ul>
+            <li class="section-label">はじめに</li>
+            <li><a href="index.html">概要</a></li>
+            <li><a href="screens.html">画面の地図</a></li>
+            <li><a href="setup.html">インストールと初期設定</a></li>
+            <li><a href="quickstart.html">はじめての論文</a></li>
+            <li class="active"><a href="check.html">公開したら確認すること</a></li>
+            <li class="section-label">論文を登録する</li>
+            <li><a href="paper-management.html">論文を登録する画面</a></li>
+            <li><a href="required.html">必須の項目</a></li>
+            <li><a href="pdf.html">PDF を入れる</a></li>
+            <li><a href="type-version.html">論文の種類と版</a></li>
+            <li><a href="author.html">著者の情報</a></li>
+            <li><a href="coauthors.html">著者が 2 人以上のとき</a></li>
+            <li><a href="sns.html">SNS と構造化データ</a></li>
+            <li class="section-label">確かめる・公開する</li>
+            <li><a href="preview.html">仕上がりを確かめる</a></li>
+            <li><a href="status.html">下書き・予約・パスワード</a></li>
+            <li><a href="paper-list.html">論文の一覧（管理画面）</a></li>
+            <li class="section-label">基本設定</li>
+            <li><a href="settings-general.html">一般</a></li>
+            <li><a href="settings-citation.html">引用の形式</a></li>
+            <li><a href="settings-design.html">デザイン</a></li>
+            <li><a href="settings-status.html">公開ページの確認</a></li>
+            <li class="section-label">公開されるページ</li>
+            <li><a href="public-list.html">一覧ページの見方</a></li>
+            <li><a href="public-paper.html">論文のページの見方</a></li>
+            <li><a href="pdf-viewer.html">PDF の表示</a></li>
+            <li><a href="citation.html">引用のファイル</a></li>
+            <li><a href="citation-seo.html">検索エンジンに伝わる情報</a></li>
+            <li><a href="sitemap.html">サイトマップ</a></li>
+            <li class="section-label">使い方の例と困ったとき</li>
+            <li><a href="recipes.html">目的別の使い方</a></li>
+            <li><a href="messages.html">画面に出る知らせの一覧</a></li>
+            <li><a href="update-remove.html">更新・停止・削除</a></li>
+            <li><a href="troubleshooting.html">困ったとき</a></li>
+            <li><a href="faq.html">よくある質問</a></li>
+            <li><a href="glossary.html">用語集</a></li>
+        </ul>
+    </nav>
+    <main class="content">
+<h1>公開したら確認すること</h1>
+<p>論文を公開したら、次の 5 つを見ます。1 件目のときと、設定を変えたあとに見ておくと安心です。</p>
+<figure class="infographic"><img src="images/infographics/check.png" alt="確認する 5 つのこと" width="768" height="512" class="lightbox-trigger" loading="lazy"><figcaption>確認する 5 つのこと</figcaption></figure>
+<div class="page-toc"><div class="page-toc-title">このページの内容</div><ol><li><a href="#s1">1. 論文のページが開くか</a></li><li><a href="#s2">2. 一覧に載っているか</a></li><li><a href="#s3">3. PDF が出るか</a></li><li><a href="#s4">4. 引用のファイルが保存できるか</a></li><li><a href="#s5">5. スマートフォンで読めるか</a></li><li><a href="#s6">件数をまとめて確かめる</a></li></ol></div>
+<h2 id="s1">1. 論文のページが開くか</h2>
+<p>「論文を公開しました。」の横の「論文のページを見る」を押します。題名・著者情報・要旨が、入れたとおりに出ているかを見ます。</p>
+<figure class="screenshot"><img src="images/screenshots/210-single.png" alt="論文のページ" width="856" height="820" class="lightbox-trigger" loading="lazy"><figcaption>論文のページ</figcaption></figure>
+<div class="table-wrap"><table>
+<thead><tr><th>見る所</th><th>合わないときに直す場所</th></tr></thead>
+<tbody>
+<tr><td>題名</td><td>編集画面のいちばん上の欄</td></tr>
+<tr><td>著者・公開日・発行者</td><td><a href="required.html">必須の項目</a></td></tr>
+<tr><td>著者の枠そのものが無い</td><td>基本設定「一般」の<a href="settings-general.html">著者情報</a></td></tr>
+</tbody>
+</table></div>
+<h2 id="s2">2. 一覧に載っているか</h2>
+<p><code>/paper/</code> を開き、公開した論文があるかを見ます。更新が新しい論文ほど上に並びます。</p>
+<figure class="screenshot"><img src="images/screenshots/200-list.png" alt="論文の一覧" width="856" height="820" class="lightbox-trigger" loading="lazy"><figcaption>論文の一覧</figcaption></figure>
+<p>載っていないときは、必須の項目が足りないか、パスワードが付いています。管理画面の一覧の「論文のページ」の列に理由が出ます。</p>
+<figure class="screenshot"><img src="images/screenshots/13-list-missing.png" alt="足りない項目があると、赤い字で名前が出ます" width="1096" height="155" class="lightbox-trigger" loading="lazy"><figcaption>足りない項目があると、赤い字で名前が出ます</figcaption></figure>
+<h2 id="s3">3. PDF が出るか</h2>
+<p>論文のページの中ほどに、PDF が表示されているかを見ます。</p>
+<figure class="screenshot"><img src="images/screenshots/220-pdf.png" alt="PDF が表示された状態" width="771" height="820" class="lightbox-trigger" loading="lazy"><figcaption>PDF が表示された状態</figcaption></figure>
+<p>出ないときは「別の方法で表示」を押します。それでも出ないときは<a href="pdf-viewer.html">PDF の表示</a>を見てください。</p>
+<h2 id="s4">4. 引用のファイルが保存できるか</h2>
+<p>「Citation Export」のボタンを 1 つ押し、ファイルが保存されるかを見ます。</p>
+<figure class="screenshot"><img src="images/screenshots/26-apa.png" alt="APA Style を押したときに保存されるファイルの中身" width="868" height="130" class="lightbox-trigger" loading="lazy"><figcaption>APA Style を押したときに保存されるファイルの中身</figcaption></figure>
+<h2 id="s5">5. スマートフォンで読めるか</h2>
+<figure class="screenshot"><img src="images/screenshots/251-phone-single.png" alt="スマートフォンでは、著者情報が 1 列になります" width="390" height="780" class="lightbox-trigger" loading="lazy"><figcaption>スマートフォンでは、著者情報が 1 列になります</figcaption></figure>
+<figure class="screenshot"><img src="images/screenshots/252-phone-pdf.png" alt="PDF のボタンは縦に並びます" width="390" height="780" class="lightbox-trigger" loading="lazy"><figcaption>PDF のボタンは縦に並びます</figcaption></figure>
+<h2 id="s6">件数をまとめて確かめる</h2>
+<p>基本設定の「公開ページの確認」に、一覧の URL と載っている件数が出ます。公開した件数と合わないときは、ここから調べられます。</p>
+<figure class="screenshot"><img src="images/screenshots/130-status.png" alt="「公開ページの確認」のタブ" width="1106" height="431" class="lightbox-trigger" loading="lazy"><figcaption>「公開ページの確認」のタブ</figcaption></figure>
+        <nav class="page-nav">
+            <a href="quickstart.html" class="prev">はじめての論文</a>
+            <a href="paper-management.html" class="next">論文を登録する画面</a>
+        </nav>
+        <footer class="footer">
+            <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛（Tsuyoshi Kashiwazaki）</a></p>
+            <p>プラグイン: Kashiwazaki SEO Preprint Landing Page Generator v1.0.2</p>
+        </footer>
+    </main>
+    <div class="lightbox"></div>
+    <script src="js/manual.js?v=1.0.2"></script>
+</body>
+</html>

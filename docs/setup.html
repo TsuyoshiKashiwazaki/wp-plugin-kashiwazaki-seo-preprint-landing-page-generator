@@ -3,220 +3,111 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>インストール・初期設定 - Preprint LP Gen マニュアル</title>
-    <link rel="stylesheet" href="css/style.css?v=1">
+    <title>インストールと初期設定 - Kashiwazaki SEO Preprint Landing Page Generator マニュアル</title>
+    <link rel="stylesheet" href="css/style.css?v=1.0.2">
 </head>
 <body>
     <button class="hamburger-btn" aria-label="メニューを開く">&#9776;</button>
     <nav class="sidebar">
         <div class="sidebar-header">
-            <h2 style="color:#fff;">Preprint LP Gen</h2>
-            <span class="version">v1.0.1</span>
-            <img src="images/main-visual.png" alt="" style="width:100%;border-radius:4px;margin-top:8px;">
+            <h2 style="color:#fff;">Kashiwazaki SEO Preprint Landing Page Generator</h2>
+            <span class="version">v1.0.2</span>
+            <img src="images/main-visual.png" alt="" style="width:100%;margin-top:8px;">
         </div>
         <ul>
+            <li class="section-label">はじめに</li>
             <li><a href="index.html">概要</a></li>
-            <li><a href="setup.html">インストール・初期設定</a></li>
-            <li><a href="paper-management.html">論文管理</a></li>
-            <li><a href="citation-seo.html">引用エクスポート・SEO</a></li>
-            <li><a href="troubleshooting.html">トラブルシューティング</a></li>
+            <li><a href="screens.html">画面の地図</a></li>
+            <li class="active"><a href="setup.html">インストールと初期設定</a></li>
+            <li><a href="quickstart.html">はじめての論文</a></li>
+            <li><a href="check.html">公開したら確認すること</a></li>
+            <li class="section-label">論文を登録する</li>
+            <li><a href="paper-management.html">論文を登録する画面</a></li>
+            <li><a href="required.html">必須の項目</a></li>
+            <li><a href="pdf.html">PDF を入れる</a></li>
+            <li><a href="type-version.html">論文の種類と版</a></li>
+            <li><a href="author.html">著者の情報</a></li>
+            <li><a href="coauthors.html">著者が 2 人以上のとき</a></li>
+            <li><a href="sns.html">SNS と構造化データ</a></li>
+            <li class="section-label">確かめる・公開する</li>
+            <li><a href="preview.html">仕上がりを確かめる</a></li>
+            <li><a href="status.html">下書き・予約・パスワード</a></li>
+            <li><a href="paper-list.html">論文の一覧（管理画面）</a></li>
+            <li class="section-label">基本設定</li>
+            <li><a href="settings-general.html">一般</a></li>
+            <li><a href="settings-citation.html">引用の形式</a></li>
+            <li><a href="settings-design.html">デザイン</a></li>
+            <li><a href="settings-status.html">公開ページの確認</a></li>
+            <li class="section-label">公開されるページ</li>
+            <li><a href="public-list.html">一覧ページの見方</a></li>
+            <li><a href="public-paper.html">論文のページの見方</a></li>
+            <li><a href="pdf-viewer.html">PDF の表示</a></li>
+            <li><a href="citation.html">引用のファイル</a></li>
+            <li><a href="citation-seo.html">検索エンジンに伝わる情報</a></li>
+            <li><a href="sitemap.html">サイトマップ</a></li>
+            <li class="section-label">使い方の例と困ったとき</li>
+            <li><a href="recipes.html">目的別の使い方</a></li>
+            <li><a href="messages.html">画面に出る知らせの一覧</a></li>
+            <li><a href="update-remove.html">更新・停止・削除</a></li>
+            <li><a href="troubleshooting.html">困ったとき</a></li>
+            <li><a href="faq.html">よくある質問</a></li>
+            <li><a href="glossary.html">用語集</a></li>
         </ul>
     </nav>
     <main class="content">
-        <h1>インストール・初期設定</h1>
-        <p class="lead">プラグインのインストールから初期設定まで、ステップバイステップで解説します。</p>
-
-        <section>
-            <h2>インストール手順</h2>
-            <div class="step">
-                <span class="step-number">1</span>
-                <div class="step-body">
-                    <p>プラグインファイルを <code>/wp-content/plugins/kashiwazaki-seo-preprint-landing-page-generator/</code> にアップロードします。</p>
-                </div>
-            </div>
-            <div class="step">
-                <span class="step-number">2</span>
-                <div class="step-body">
-                    <p>WordPress管理画面の「プラグイン」メニューから有効化します。</p>
-                </div>
-            </div>
-            <div class="step">
-                <span class="step-number">3</span>
-                <div class="step-body">
-                    <p>左メニューに「Preprint Landing Page」が追加されます（dashicons-media-documentアイコン、「固定ページ」の下に表示）。</p>
-                </div>
-            </div>
-
-            <div class="callout callout-tip">
-                <p>有効化すると自動的にリライトルールが設定され、<code>/paper/</code> 配下のURLが動的に処理されます。物理的なディレクトリやファイルは一切作成されません。</p>
-            </div>
-        </section>
-
-        <section>
-            <h2>管理画面の構成</h2>
-            <figure class="screenshot">
-                <img src="images/screenshots/01-post-list.png" alt="投稿一覧画面" class="lightbox-trigger">
-                <figcaption>投稿一覧画面</figcaption>
-            </figure>
-            <p>投稿一覧では、各論文のPDF URL、生成状態、キーワード、公開日、更新日がカラムで確認できます。</p>
-        </section>
-
-        <section>
-            <h2>基本設定</h2>
-            <figure class="screenshot">
-                <img src="images/screenshots/02-basic-settings.png" alt="基本設定画面" class="lightbox-trigger">
-                <figcaption>基本設定画面</figcaption>
-            </figure>
-            <table>
-                <thead>
-                    <tr>
-                        <th style="width:30%;">設定項目</th>
-                        <th>説明</th>
-                        <th style="width:20%;">デフォルト値</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>リストページタイトル</td>
-                        <td>/paper/ ページのタイトル</td>
-                        <td>投稿論文一覧</td>
-                    </tr>
-                    <tr>
-                        <td>著者情報の表示</td>
-                        <td>論文ページに著者情報ボックスを表示</td>
-                        <td>有効</td>
-                    </tr>
-                    <tr>
-                        <td>サイトマップ生成</td>
-                        <td>論文ページ用XMLサイトマップを自動生成</td>
-                        <td>有効</td>
-                    </tr>
-                </tbody>
-            </table>
-        </section>
-
-        <section>
-            <h2>Citation Export設定</h2>
-            <p>個別論文ページのCitation Exportセクションに表示する引用形式を選択できます。</p>
-            <table>
-                <thead>
-                    <tr>
-                        <th style="width:35%;">形式名</th>
-                        <th>カテゴリ</th>
-                        <th>用途</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>BibTeX</td>
-                        <td>書誌ツール</td>
-                        <td>LaTeX/Overleaf</td>
-                    </tr>
-                    <tr>
-                        <td>RIS</td>
-                        <td>書誌ツール</td>
-                        <td>EndNote/Mendeley/Zotero</td>
-                    </tr>
-                    <tr>
-                        <td>ReDIF</td>
-                        <td>書誌ツール</td>
-                        <td>RePEc（経済学）</td>
-                    </tr>
-                    <tr>
-                        <td>JSON</td>
-                        <td>書誌ツール</td>
-                        <td>カスタムツール</td>
-                    </tr>
-                    <tr>
-                        <td>HTML</td>
-                        <td>Web形式</td>
-                        <td>基本引用</td>
-                    </tr>
-                    <tr>
-                        <td>HTML + Abstract</td>
-                        <td>Web形式</td>
-                        <td>引用＋要約</td>
-                    </tr>
-                    <tr>
-                        <td>Plain Text</td>
-                        <td>Web形式</td>
-                        <td>基本テキスト</td>
-                    </tr>
-                    <tr>
-                        <td>Plain Text + Abstract</td>
-                        <td>Web形式</td>
-                        <td>テキスト＋要約</td>
-                    </tr>
-                    <tr>
-                        <td>APA Style</td>
-                        <td>引用スタイル</td>
-                        <td>心理学・社会科学</td>
-                    </tr>
-                    <tr>
-                        <td>MLA Style</td>
-                        <td>引用スタイル</td>
-                        <td>人文科学</td>
-                    </tr>
-                    <tr>
-                        <td>Chicago Style</td>
-                        <td>引用スタイル</td>
-                        <td>歴史学・出版</td>
-                    </tr>
-                    <tr>
-                        <td>IEEE Style</td>
-                        <td>引用スタイル</td>
-                        <td>工学・情報科学</td>
-                    </tr>
-                </tbody>
-            </table>
-        </section>
-
-        <section>
-            <h2>デザインテーマ</h2>
-            <p>5種類のカラーテーマから選択可能です。論文ランディングページの外観をサイトに合わせてカスタマイズできます。</p>
-            <table>
-                <thead>
-                    <tr>
-                        <th style="width:35%;">テーマ名</th>
-                        <th>説明</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>デフォルト（ブルー）</td>
-                        <td>標準のブルー系カラースキーム</td>
-                    </tr>
-                    <tr>
-                        <td>オレンジ</td>
-                        <td>オレンジ系のアクセントカラー</td>
-                    </tr>
-                    <tr>
-                        <td>グリーン</td>
-                        <td>グリーン系のアクセントカラー</td>
-                    </tr>
-                    <tr>
-                        <td>パープル</td>
-                        <td>パープル系のアクセントカラー</td>
-                    </tr>
-                    <tr>
-                        <td>ダーク</td>
-                        <td>ダークモード対応カラースキーム</td>
-                    </tr>
-                </tbody>
-            </table>
-        </section>
-
+<h1>インストールと初期設定</h1>
+<p>プラグインを入れて、使い始めるまでの手順です。必ず確かめるのは「パーマリンク」の 1 か所だけです。</p>
+<figure class="infographic"><img src="images/infographics/setup.png" alt="使い始めるまでの 4 つの手順" width="768" height="512" class="lightbox-trigger" loading="lazy"><figcaption>使い始めるまでの 4 つの手順</figcaption></figure>
+<div class="page-toc"><div class="page-toc-title">このページの内容</div><ol><li><a href="#s1">プラグインを入れる</a></li><li><a href="#s2">有効になったか確かめる</a></li><li><a href="#s3">パーマリンクを確かめる</a></li><li><a href="#s4">基本設定のはじめの値</a></li><li><a href="#s5">一覧ページを開いてみる</a></li><li><a href="#s6">次にすること</a></li></ol></div>
+<h2 id="s1">プラグインを入れる</h2>
+<div class="step"><span class="step-number">1</span><div class="step-body"><p><a href="https://github.com/TsuyoshiKashiwazaki/wp-plugin-kashiwazaki-seo-preprint-landing-page-generator" target="_blank" rel="noopener">配布のページ</a>を開き、「Code」→「Download ZIP」で ZIP ファイルを保存します。</p></div></div>
+<div class="step"><span class="step-number">2</span><div class="step-body"><p>WordPress の管理画面で「プラグイン」→「プラグインを追加」を開き、「プラグインのアップロード」を押します。</p></div></div>
+<div class="step"><span class="step-number">3</span><div class="step-body"><p>「ファイルを選択」で ZIP ファイルを選び、「今すぐインストール」を押します。</p></div></div>
+<div class="step"><span class="step-number">4</span><div class="step-body"><p>終わったら「プラグインを有効化」を押します。</p></div></div>
+<figure class="screenshot"><img src="images/screenshots/03-plugin-upload.png" alt="「プラグインのアップロード」を押すと、ファイルを選ぶ欄が出ます" width="1118" height="372" class="lightbox-trigger" loading="lazy"><figcaption>「プラグインのアップロード」を押すと、ファイルを選ぶ欄が出ます</figcaption></figure>
+<h2 id="s2">有効になったか確かめる</h2>
+<p>「プラグイン」の一覧で、このプラグインの行に「設定」と「停止」が出ていれば有効です。</p>
+<figure class="screenshot"><img src="images/screenshots/04-plugin-row.png" alt="プラグインの一覧の行。「設定」を押すと、基本設定が開きます" width="1106" height="194" class="lightbox-trigger" loading="lazy"><figcaption>プラグインの一覧の行。「設定」を押すと、基本設定が開きます</figcaption></figure>
+<p>左のメニューにも「Kashiwazaki SEO Preprint Landing Page Generator」が増えます。</p>
+<figure class="screenshot"><img src="images/screenshots/01-menu.png" alt="左のメニューに増えた項目" width="170" height="158" class="lightbox-trigger" loading="lazy"><figcaption>左のメニューに増えた項目</figcaption></figure>
+<h2 id="s3">パーマリンクを確かめる</h2>
+<p>論文のページは <code>/paper/</code> という URL で開きます。WordPress のパーマリンクが「基本」のままだと、この URL が使えません。</p>
+<div class="step"><span class="step-number">1</span><div class="step-body"><p>「設定」→「パーマリンク」を開きます。</p></div></div>
+<div class="step"><span class="step-number">2</span><div class="step-body"><p>「基本」以外（「投稿名」など）が選ばれていれば、何もしなくて構いません。</p></div></div>
+<div class="step"><span class="step-number">3</span><div class="step-body"><p>「基本」になっていたら、「投稿名」などを選び、「変更を保存」を押します。</p></div></div>
+<figure class="screenshot"><img src="images/screenshots/05-permalink.png" alt="「投稿名」を選んだ状態" width="1106" height="760" class="lightbox-trigger" loading="lazy"><figcaption>「投稿名」を選んだ状態</figcaption></figure>
+<div class="callout callout-warning"><p><strong>注意</strong> すでに記事があるサイトでパーマリンクを変えると、記事の URL も変わります。運用中のサイトでは、影響を確かめてから変えてください。</p></div>
+<p>「基本」のままで論文の画面を開くと、赤い知らせが出ます。</p>
+<figure class="screenshot"><img src="images/screenshots/90-permalink-notice.png" alt="パーマリンクが「基本」のときの知らせ。「パーマリンクの設定を開く」から直せます" width="1106" height="300" class="lightbox-trigger" loading="lazy"><figcaption>パーマリンクが「基本」のときの知らせ。「パーマリンクの設定を開く」から直せます</figcaption></figure>
+<h2 id="s4">基本設定のはじめの値</h2>
+<p>有効にした時点で、次の値が入っています。このままでも使えます。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>項目</th><th>はじめの値</th><th>変える場所</th></tr></thead>
+<tbody>
+<tr><td>一覧ページの題名</td><td>投稿論文一覧</td><td><a href="settings-general.html">一般</a></td></tr>
+<tr><td>著者情報</td><td>表示する</td><td><a href="settings-general.html">一般</a></td></tr>
+<tr><td>サイトマップ</td><td>載せる</td><td><a href="settings-general.html">一般</a></td></tr>
+<tr><td>引用の形式</td><td>12 種類すべて（ReDIF だけは、シリーズを入れるまで出ません）</td><td><a href="settings-citation.html">引用の形式</a></td></tr>
+<tr><td>RePEc のシリーズ</td><td>空</td><td><a href="settings-citation.html">引用の形式</a></td></tr>
+<tr><td>デザイン</td><td>デフォルト（ブルー）</td><td><a href="settings-design.html">デザイン</a></td></tr>
+</tbody>
+</table></div>
+<figure class="screenshot"><img src="images/screenshots/100-general.png" alt="基本設定の「一般」のタブ。はじめの値のまま" width="1106" height="560" class="lightbox-trigger" loading="lazy"><figcaption>基本設定の「一般」のタブ。はじめの値のまま</figcaption></figure>
+<h2 id="s5">一覧ページを開いてみる</h2>
+<p>この時点で <code>/paper/</code> を開くと、題名と「公開中の論文はまだありません。」が出ます。これで準備は終わりです。</p>
+<figure class="screenshot"><img src="images/screenshots/93-list-empty.png" alt="論文がまだ無いときの一覧ページ" width="940" height="340" class="lightbox-trigger" loading="lazy"><figcaption>論文がまだ無いときの一覧ページ</figcaption></figure>
+<h2 id="s6">次にすること</h2>
+<p><a href="quickstart.html">はじめての論文</a>に進み、1 件目を登録します。</p>
         <nav class="page-nav">
-            <a href="index.html" class="prev">&laquo; 概要</a>
-            <a href="paper-management.html" class="next">論文管理 &raquo;</a>
+            <a href="screens.html" class="prev">画面の地図</a>
+            <a href="quickstart.html" class="next">はじめての論文</a>
         </nav>
-
-        <footer class="manual-footer">
+        <footer class="footer">
             <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛（Tsuyoshi Kashiwazaki）</a></p>
-            <p>プラグイン: Kashiwazaki SEO Preprint Landing Page Generator v1.0.1</p>
+            <p>プラグイン: Kashiwazaki SEO Preprint Landing Page Generator v1.0.2</p>
         </footer>
     </main>
     <div class="lightbox"></div>
-    <script src="js/manual.js?v=1"></script>
+    <script src="js/manual.js?v=1.0.2"></script>
 </body>
 </html>

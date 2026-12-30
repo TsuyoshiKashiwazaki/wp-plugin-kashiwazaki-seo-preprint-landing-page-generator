@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>論文の種類と版 - Kashiwazaki SEO Preprint Landing Page Generator マニュアル</title>
+    <link rel="stylesheet" href="css/style.css?v=1.0.2">
+</head>
+<body>
+    <button class="hamburger-btn" aria-label="メニューを開く">&#9776;</button>
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <h2 style="color:#fff;">Kashiwazaki SEO Preprint Landing Page Generator</h2>
+            <span class="version">v1.0.2</span>
+            <img src="images/main-visual.png" alt="" style="width:100%;margin-top:8px;">
+        </div>
+        <ul>
+            <li class="section-label">はじめに</li>
+            <li><a href="index.html">概要</a></li>
+            <li><a href="screens.html">画面の地図</a></li>
+            <li><a href="setup.html">インストールと初期設定</a></li>
+            <li><a href="quickstart.html">はじめての論文</a></li>
+            <li><a href="check.html">公開したら確認すること</a></li>
+            <li class="section-label">論文を登録する</li>
+            <li><a href="paper-management.html">論文を登録する画面</a></li>
+            <li><a href="required.html">必須の項目</a></li>
+            <li><a href="pdf.html">PDF を入れる</a></li>
+            <li class="active"><a href="type-version.html">論文の種類と版</a></li>
+            <li><a href="author.html">著者の情報</a></li>
+            <li><a href="coauthors.html">著者が 2 人以上のとき</a></li>
+            <li><a href="sns.html">SNS と構造化データ</a></li>
+            <li class="section-label">確かめる・公開する</li>
+            <li><a href="preview.html">仕上がりを確かめる</a></li>
+            <li><a href="status.html">下書き・予約・パスワード</a></li>
+            <li><a href="paper-list.html">論文の一覧（管理画面）</a></li>
+            <li class="section-label">基本設定</li>
+            <li><a href="settings-general.html">一般</a></li>
+            <li><a href="settings-citation.html">引用の形式</a></li>
+            <li><a href="settings-design.html">デザイン</a></li>
+            <li><a href="settings-status.html">公開ページの確認</a></li>
+            <li class="section-label">公開されるページ</li>
+            <li><a href="public-list.html">一覧ページの見方</a></li>
+            <li><a href="public-paper.html">論文のページの見方</a></li>
+            <li><a href="pdf-viewer.html">PDF の表示</a></li>
+            <li><a href="citation.html">引用のファイル</a></li>
+            <li><a href="citation-seo.html">検索エンジンに伝わる情報</a></li>
+            <li><a href="sitemap.html">サイトマップ</a></li>
+            <li class="section-label">使い方の例と困ったとき</li>
+            <li><a href="recipes.html">目的別の使い方</a></li>
+            <li><a href="messages.html">画面に出る知らせの一覧</a></li>
+            <li><a href="update-remove.html">更新・停止・削除</a></li>
+            <li><a href="troubleshooting.html">困ったとき</a></li>
+            <li><a href="faq.html">よくある質問</a></li>
+            <li><a href="glossary.html">用語集</a></li>
+        </ul>
+    </nav>
+    <main class="content">
+<h1>論文の種類と版</h1>
+<p>プレプリントの表示・DOI・版・ライセンスなどの欄です。どれも空のまま公開できます。</p>
+<figure class="infographic"><img src="images/infographics/version.png" alt="改訂したら、版と改訂日をそろえて直します" width="768" height="512" class="lightbox-trigger" loading="lazy"><figcaption>改訂したら、版と改訂日をそろえて直します</figcaption></figure>
+<div class="page-toc"><div class="page-toc-title">このページの内容</div><ol><li><a href="#s1">プレプリント</a></li><li><a href="#s2">DOI</a></li><li><a href="#s3">引用のキー（BibTeX）</a></li><li><a href="#s4">版</a></li><li><a href="#s5">改訂日</a></li><li><a href="#s6">言語コード</a></li><li><a href="#s7">参考文献</a></li><li><a href="#s8">ライセンス名とライセンスの URL</a></li></ol></div>
+<h2 id="s1">プレプリント</h2>
+<p>印を付けると、査読前の論文として表示します。</p>
+<figure class="screenshot"><img src="images/screenshots/5-in-is_preprint.png" alt="「プレプリント」の印" width="772" height="79" class="lightbox-trigger" loading="lazy"><figcaption>「プレプリント」の印</figcaption></figure>
+<figure class="screenshot"><img src="images/screenshots/6-out-is_preprint.png" alt="印を付けると、「Type: Preprint」の行が出ます" width="788" height="352" class="lightbox-trigger" loading="lazy"><figcaption>印を付けると、「Type: Preprint」の行が出ます</figcaption></figure>
+<div class="table-wrap"><table>
+<thead><tr><th>印</th><th>論文のページ</th><th>引用のファイル（BibTeX・JSON）</th></tr></thead>
+<tbody>
+<tr><td>付ける</td><td>「Type: Preprint」が出ます</td><td>種類が「Preprint」になります</td></tr>
+<tr><td>付けない</td><td>「Type:」の行は出ません</td><td>種類が「Text」になります</td></tr>
+</tbody>
+</table></div>
+<p>はじめは印なしです。査読を通ったら、印を外して更新します。</p>
+<h2 id="s2">DOI</h2>
+<p>DOI は、論文に付く世界共通の番号です。取得しているときだけ入れます。</p>
+<figure class="screenshot"><img src="images/screenshots/5-in-doi.png" alt="「DOI」の欄" width="772" height="105" class="lightbox-trigger" loading="lazy"><figcaption>「DOI」の欄</figcaption></figure>
+<figure class="screenshot"><img src="images/screenshots/6-out-doi.png" alt="DOI のページへのリンクになります" width="788" height="352" class="lightbox-trigger" loading="lazy"><figcaption>DOI のページへのリンクになります</figcaption></figure>
+<div class="table-wrap"><table>
+<thead><tr><th>入れ方</th><th>保存される値</th></tr></thead>
+<tbody>
+<tr><td><code>10.1234/abc.xyz</code></td><td>そのまま</td></tr>
+<tr><td><code>https://doi.org/10.1234/abc.xyz</code></td><td><code>10.1234/abc.xyz</code> に整えます</td></tr>
+<tr><td><code>doi:10.1234/abc.xyz</code></td><td><code>10.1234/abc.xyz</code> に整えます</td></tr>
+<tr><td><code>abc.xyz</code></td><td>「10.1234/abc.xyz の形で入力してください。」と出て、保存できません</td></tr>
+</tbody>
+</table></div>
+<p>DOI を入れると、引用のファイルにも DOI が入ります。</p>
+<div class="callout callout-warning"><p><strong>注意</strong> このプラグインは DOI を発行しません。DOI は、DOI を発行しているサービスで取得してください。</p></div>
+<h2 id="s3">引用のキー（BibTeX）</h2>
+<p>BibTeX で論文を見分けるための、短い名前です。</p>
+<figure class="screenshot"><img src="images/screenshots/5-in-bibtex_key.png" alt="「引用のキー（BibTeX）」の欄" width="772" height="126" class="lightbox-trigger" loading="lazy"><figcaption>「引用のキー（BibTeX）」の欄</figcaption></figure>
+<ul>
+<li>使える文字は、半角の英数字と <code>-</code> <code>:</code> <code>_</code> <code>/</code> です。</li>
+<li>空なら「paper と投稿 ID」（例: <code>paper121</code>）になります。</li>
+<li>引用のファイルの名前にも使います（例: <code>Yamada2026Headline.bib</code>）。</li>
+</ul>
+<figure class="screenshot"><img src="images/screenshots/26-bibtex.png" alt="はじめの行の「Yamada2026Headline」が引用のキーです" width="868" height="344" class="lightbox-trigger" loading="lazy"><figcaption>はじめの行の「Yamada2026Headline」が引用のキーです</figcaption></figure>
+<div class="callout callout-tip"><p><strong>おすすめ</strong> 「著者の姓 + 年 + 題名の 1 語」（例: <code>Yamada2026Headline</code>）にすると、読む人の文献の一覧でも見分けやすくなります。</p></div>
+<div class="callout callout-warning"><p><strong>注意</strong> 公開したあとは、なるべく変えないでください。すでに引用した人の文献の一覧と、キーが合わなくなります。</p></div>
+<h2 id="s4">版</h2>
+<p>論文の版の番号です。はじめの値は <code>1.0</code> です。</p>
+<figure class="screenshot"><img src="images/screenshots/5-in-version.png" alt="「版」の欄" width="772" height="80" class="lightbox-trigger" loading="lazy"><figcaption>「版」の欄</figcaption></figure>
+<figure class="screenshot"><img src="images/screenshots/6-out-version.png" alt="論文のページの「Version:」に出ます" width="788" height="352" class="lightbox-trigger" loading="lazy"><figcaption>論文のページの「Version:」に出ます</figcaption></figure>
+<p>番号の決め方に決まりはありません。小さな直しは <code>1.1</code>、大きな書き直しは <code>2.0</code> のようにすると伝わりやすくなります。</p>
+<h2 id="s5">改訂日</h2>
+<p>論文を改訂した日です。改訂したときだけ入れます。</p>
+<figure class="screenshot"><img src="images/screenshots/5-in-modified_date.png" alt="「改訂日」の欄" width="772" height="105" class="lightbox-trigger" loading="lazy"><figcaption>「改訂日」の欄</figcaption></figure>
+<figure class="screenshot"><img src="images/screenshots/6-out-modified_date.png" alt="入れると「Modified:」の行が出ます" width="788" height="352" class="lightbox-trigger" loading="lazy"><figcaption>入れると「Modified:」の行が出ます</figcaption></figure>
+<p>空のままなら「Modified:」の行は出ません。</p>
+<h2 id="s6">言語コード</h2>
+<p>論文の言語を、2 文字の記号で入れます。</p>
+<figure class="screenshot"><img src="images/screenshots/5-in-language.png" alt="「言語コード」の欄" width="772" height="105" class="lightbox-trigger" loading="lazy"><figcaption>「言語コード」の欄</figcaption></figure>
+<div class="table-wrap"><table>
+<thead><tr><th>言語</th><th>入れる値</th></tr></thead>
+<tbody>
+<tr><td>日本語</td><td><code>ja</code></td></tr>
+<tr><td>英語</td><td><code>en</code></td></tr>
+<tr><td>中国語</td><td><code>zh</code></td></tr>
+<tr><td>韓国語</td><td><code>ko</code></td></tr>
+</tbody>
+</table></div>
+<p>はじめの値は、サイトの言語です。日本語のサイトに英語の論文を載せるときは <code>en</code> に直してください。検索エンジン向けの情報に使います。ページの見た目は変わりません。</p>
+<h2 id="s7">参考文献</h2>
+<p>論文で引用した文献の一覧です。1 行に 1 件ずつ入れます。</p>
+<figure class="screenshot"><img src="images/screenshots/5-in-references.png" alt="「参考文献」の欄" width="772" height="306" class="lightbox-trigger" loading="lazy"><figcaption>「参考文献」の欄</figcaption></figure>
+<div class="callout callout-note"><p><strong>補足</strong> 参考文献は、ページの本文には出ません。検索エンジン向けの情報としてだけ出力します。読む人に見せたい文献の一覧は、PDF に入れてください。</p></div>
+<h2 id="s8">ライセンス名とライセンスの URL</h2>
+<p>論文をどう使ってよいかを示します。</p>
+<figure class="screenshot"><img src="images/screenshots/5-in-license.png" alt="「ライセンス名」の欄" width="772" height="80" class="lightbox-trigger" loading="lazy"><figcaption>「ライセンス名」の欄</figcaption></figure>
+<figure class="screenshot"><img src="images/screenshots/5-in-license_url.png" alt="「ライセンスの URL」の欄" width="772" height="80" class="lightbox-trigger" loading="lazy"><figcaption>「ライセンスの URL」の欄</figcaption></figure>
+<figure class="screenshot"><img src="images/screenshots/6-out-license.png" alt="論文のページの「License:」に出ます" width="788" height="352" class="lightbox-trigger" loading="lazy"><figcaption>論文のページの「License:」に出ます</figcaption></figure>
+<p>はじめから「CC BY 4.0」（著者を示せば、だれでも使ってよい）が入っています。<strong>この条件でよいか、公開の前に必ず確かめてください。</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th>条件</th><th>ライセンス名</th><th>ライセンスの URL</th></tr></thead>
+<tbody>
+<tr><td>著者を示せば自由に使ってよい</td><td><code>CC BY 4.0</code></td><td><code>https://creativecommons.org/licenses/by/4.0/</code></td></tr>
+<tr><td>著者を示し、営利目的では使わない</td><td><code>CC BY-NC 4.0</code></td><td><code>https://creativecommons.org/licenses/by-nc/4.0/</code></td></tr>
+<tr><td>著者を示し、手を加えずに使う</td><td><code>CC BY-ND 4.0</code></td><td><code>https://creativecommons.org/licenses/by-nd/4.0/</code></td></tr>
+<tr><td>使うときは必ず連絡がほしい</td><td><code>All rights reserved</code></td><td>空にする</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li>名前だけを入れて URL を空にすると、リンクの無い文字だけが出ます。</li>
+<li>両方を空にして保存すると、「License:」の行が消えます。</li>
+</ul>
+        <nav class="page-nav">
+            <a href="pdf.html" class="prev">PDF を入れる</a>
+            <a href="author.html" class="next">著者の情報</a>
+        </nav>
+        <footer class="footer">
+            <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛（Tsuyoshi Kashiwazaki）</a></p>
+            <p>プラグイン: Kashiwazaki SEO Preprint Landing Page Generator v1.0.2</p>
+        </footer>
+    </main>
+    <div class="lightbox"></div>
+    <script src="js/manual.js?v=1.0.2"></script>
+</body>
+</html>

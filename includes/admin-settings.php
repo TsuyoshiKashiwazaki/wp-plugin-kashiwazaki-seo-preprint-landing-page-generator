@@ -9,544 +9,269 @@ if ( ! defined( 'ABSPATH' ) ) {
 function plpm_add_admin_menu() {
     add_submenu_page(
         'edit.php?post_type=preprint_page',
-        __('基本設定', PLPM_TEXT_DOMAIN),
-        __('基本設定', PLPM_TEXT_DOMAIN),
+        __( '基本設定', PLPM_TEXT_DOMAIN ),
+        __( '基本設定', PLPM_TEXT_DOMAIN ),
         'manage_options',
         'plpm-basic-settings',
         'plpm_basic_settings_page'
     );
 }
-add_action('admin_menu', 'plpm_add_admin_menu');
+add_action( 'admin_menu', 'plpm_add_admin_menu' );
+
+/**
+ * 設定を保存する。形の合わない RePEc のシリーズだけは保存せず、false を返す
+ */
+function plpm_save_basic_settings() {
+    check_admin_referer( 'plpm_settings_action', 'plpm_settings_nonce' );
+
+    if ( isset( $_POST['list_page_title'] ) && is_string( $_POST['list_page_title'] ) ) {
+        update_option( 'plpm_list_page_title', plpm_sanitize_plain( wp_unslash( $_POST['list_page_title'] ) ) );
+    }
+    update_option( 'plpm_show_author_info', isset( $_POST['show_author_info'] ) ? 1 : 0 );
+    update_option( 'plpm_enable_sitemap', isset( $_POST['enable_sitemap'] ) ? 1 : 0 );
+
+    $formats = isset( $_POST['citation_formats'] ) ? (array) wp_unslash( $_POST['citation_formats'] ) : array();
+    update_option( 'plpm_citation_formats', array_values( array_intersect( array_keys( plpm_get_citation_format_labels() ), $formats ) ) );
+
+    $theme = isset( $_POST['design_theme'] ) && is_string( $_POST['design_theme'] ) ? sanitize_key( $_POST['design_theme'] ) : '';
+    if ( array_key_exists( $theme, plpm_get_design_themes() ) ) {
+        update_option( 'plpm_design_theme', $theme );
+    }
+
+    if ( isset( $_POST['repec_series'] ) && is_string( $_POST['repec_series'] ) ) {
+        // 機関のコード（英字 3 文字）と、シリーズ（英数字 6 文字）。頭の「RePEc:」はあってもよい
+        $series = strtolower( trim( wp_unslash( $_POST['repec_series'] ) ) );
+        if ( $series !== '' && ! preg_match( '/^(?:repec:)?([a-z]{3}:[a-z0-9]{6})$/D', $series, $m ) ) {
+            return false;
+        }
+        update_option( 'plpm_repec_series', $series === '' ? '' : $m[1] );
+    }
+    return true;
+}
 
 /**
  * 基本設定ページの表示
  */
 function plpm_basic_settings_page() {
-    // サイトマップ再生成処理
-    if (isset($_POST['regenerate_sitemap'])) {
-        if (!wp_verify_nonce($_POST['plpm_sitemap_nonce'], 'plpm_sitemap_action')) {
-            wp_die(__('Security check failed.', PLPM_TEXT_DOMAIN));
-        }
-
-        $result = plpm_generate_sitemap_file();
-        if ($result) {
-            echo '<div class="notice notice-success is-dismissible"><p>' . __('サイトマップを再生成しました！', PLPM_TEXT_DOMAIN) . '</p></div>';
-        } else {
-            echo '<div class="notice notice-error is-dismissible"><p>' . __('サイトマップの生成に失敗しました。', PLPM_TEXT_DOMAIN) . '</p></div>';
-        }
+    if ( ! current_user_can( 'manage_options' ) ) {
+        return;
     }
+    $saved    = isset( $_POST['plpm_settings_nonce'] );
+    $repec_ok = ! $saved || plpm_save_basic_settings();
 
-    if (isset($_POST['submit'])) {
-        // nonce検証
-        if (!wp_verify_nonce($_POST['plpm_settings_nonce'], 'plpm_settings_action')) {
-            wp_die(__('Security check failed.', PLPM_TEXT_DOMAIN));
-        }
-
-        // 設定を保存
-        update_option('plpm_list_page_title', sanitize_text_field($_POST['list_page_title']));
-        update_option('plpm_show_author_info', isset($_POST['show_author_info']) ? 1 : 0);
-        update_option('plpm_enable_sitemap', isset($_POST['enable_sitemap']) ? 1 : 0);
-
-        // Citation形式の設定を保存
-        $citation_formats = array();
-        $available_formats = array('html_basic', 'html_abstract', 'plain_basic', 'plain_abstract', 'bibtex', 'ris', 'redif', 'json', 'apa', 'mla', 'chicago', 'ieee');
-        foreach ($available_formats as $format) {
-            if (isset($_POST['citation_formats']) && in_array($format, $_POST['citation_formats'])) {
-                $citation_formats[] = $format;
-            }
-        }
-        update_option('plpm_citation_formats', $citation_formats);
-
-        // デザインテーマ設定
-        if (isset($_POST['design_theme'])) {
-            $selected_theme = sanitize_text_field($_POST['design_theme']);
-            update_option('plpm_design_theme', $selected_theme);
-
-            // 選択されたテーマの色設定を取得して保存
-            $theme_colors = plpm_get_theme_colors($selected_theme);
-            if ($theme_colors) {
-                foreach ($theme_colors as $color_key => $color_value) {
-                    update_option('plpm_' . $color_key, $color_value);
-                }
-            }
-        }
-
-        echo '<div class="notice notice-success is-dismissible"><p>' . __('Settings saved successfully!', PLPM_TEXT_DOMAIN) . '</p></div>';
+    $formats       = plpm_get_enabled_citation_formats();
+    $themes        = plpm_get_design_themes();
+    $current_theme = plpm_get_option( 'design_theme', 'default' );
+    if ( ! isset( $themes[ $current_theme ] ) ) {
+        $current_theme = 'default';
     }
-
-    // 現在の設定値を取得
-    $list_page_title = plpm_get_option('list_page_title', '投稿論文一覧');
-    $show_author_info = plpm_get_option('show_author_info', 1);
-    $enable_sitemap = plpm_get_option('enable_sitemap', 1);
-    // Citation形式のデフォルト（全12形式）
-    $all_citation_formats = array('html_basic', 'html_abstract', 'plain_basic', 'plain_abstract', 'bibtex', 'ris', 'redif', 'json', 'apa', 'mla', 'chicago', 'ieee');
-    $citation_formats = plpm_get_option('citation_formats', $all_citation_formats);
-
-    // 設定が空の場合、または古い設定の場合は全形式をデフォルトに設定
-    if (empty($citation_formats) || count($citation_formats) < count($all_citation_formats)) {
-        $citation_formats = $all_citation_formats;
-        plpm_update_option('citation_formats', $citation_formats);
-    }
-
-    // カラーテーマのデフォルト値
-    $primary_color = plpm_get_option('primary_color', '#0073aa');
-    $secondary_color = plpm_get_option('secondary_color', '#005177');
-    $border_color = plpm_get_option('border_color', '#dddddd');
-    $bg_color = plpm_get_option('bg_color', '#ffffff');
-    $text_color = plpm_get_option('text_color', '#333333');
-    $accent_color = plpm_get_option('accent_color', '#f0f0f0');
-        ?>
+    $tabs = array(
+        'general'  => __( '一般', PLPM_TEXT_DOMAIN ),
+        'citation' => __( '引用の形式', PLPM_TEXT_DOMAIN ),
+        'design'   => __( 'デザイン', PLPM_TEXT_DOMAIN ),
+        'status'   => __( '公開ページの確認', PLPM_TEXT_DOMAIN ),
+    );
+    ?>
+    <style>
+        .plpm-panel { max-width: 900px; margin: 16px 0; padding: 4px 20px 16px; background: #fff; border: 1px solid #c3c4c7; }
+        .plpm-panel .form-table th { width: 200px; }
+        .plpm-panel fieldset > label { display: block; margin: 0 0 8px; }
+        .plpm-themes { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+        .plpm-panel .plpm-themes > label { margin: 0; padding: 12px; border: 1px solid #c3c4c7; }
+        .plpm-panel .plpm-themes > label:has(input:checked) { border-color: #2271b1; box-shadow: 0 0 0 1px #2271b1; }
+        .plpm-swatches { display: flex; gap: 4px; margin-top: 10px; }
+        .plpm-swatches span { width: 24px; height: 24px; border: 1px solid #8c8f94; }
+        .plpm-panel td code { overflow-wrap: anywhere; }
+    </style>
     <div class="wrap">
-        <h1><?php echo esc_html__('基本設定', PLPM_TEXT_DOMAIN); ?></h1>
+        <h1><?php esc_html_e( 'Kashiwazaki SEO Preprint Landing Page Generator の基本設定', PLPM_TEXT_DOMAIN ); ?></h1>
+        <?php if ( $saved ) : ?>
+            <div class="notice notice-success is-dismissible"><p><?php esc_html_e( '設定を保存しました。', PLPM_TEXT_DOMAIN ); ?></p></div>
+        <?php endif; ?>
+        <?php if ( ! $repec_ok ) : ?>
+            <div class="notice notice-error"><p><?php esc_html_e( '「RePEc のシリーズ」だけは保存していません。「機関のコード（英字 3 文字）:シリーズ（英数字 6 文字）」の形で入れてください（例: aaa:wpaper）。', PLPM_TEXT_DOMAIN ); ?></p></div>
+        <?php endif; ?>
+
+        <nav class="nav-tab-wrapper" id="plpm-tabs" hidden>
+            <?php foreach ( $tabs as $key => $label ) : ?>
+                <a href="#plpm-<?php echo esc_attr( $key ); ?>" class="nav-tab"><?php echo esc_html( $label ); ?></a>
+            <?php endforeach; ?>
+        </nav>
 
         <form method="post" action="">
-            <?php wp_nonce_field('plpm_settings_action', 'plpm_settings_nonce'); ?>
+            <?php wp_nonce_field( 'plpm_settings_action', 'plpm_settings_nonce' ); ?>
 
-            <h2><?php echo esc_html__('一般設定', PLPM_TEXT_DOMAIN); ?></h2>
-            <table class="form-table">
-                <tr>
-                    <th scope="row">
-                        <label for="list_page_title"><?php echo esc_html__('リストページタイトル', PLPM_TEXT_DOMAIN); ?></label>
-                    </th>
-                    <td>
-                        <input type="text" id="list_page_title" name="list_page_title"
-                               value="<?php echo esc_attr($list_page_title); ?>" class="regular-text" />
-                        <p class="description">
-                            <?php echo esc_html__('/paper/ ページのタイトルとパンくずリストに表示されます。', PLPM_TEXT_DOMAIN); ?><br>
-                            <?php echo esc_html__('例：「投稿論文一覧」「論文アーカイブ」「Publications」など', PLPM_TEXT_DOMAIN); ?>
-                        </p>
-                    </td>
-                </tr>
+            <div class="plpm-panel" id="plpm-general">
+                <h2><?php echo esc_html( $tabs['general'] ); ?></h2>
+                <table class="form-table" role="presentation">
+                    <tr>
+                        <th scope="row"><label for="list_page_title"><?php esc_html_e( '一覧ページの題名', PLPM_TEXT_DOMAIN ); ?></label></th>
+                        <td>
+                            <input type="text" id="list_page_title" name="list_page_title" value="<?php echo plpm_esc( plpm_get_list_page_title() ); ?>" class="regular-text" aria-describedby="list_page_title_desc">
+                            <p class="description" id="list_page_title_desc"><?php esc_html_e( '/paper/ のページの見出しとブラウザの題名に出ます。例: 投稿論文一覧、Publications', PLPM_TEXT_DOMAIN ); ?></p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><?php esc_html_e( '著者情報', PLPM_TEXT_DOMAIN ); ?></th>
+                        <td>
+                            <label><input type="checkbox" name="show_author_info" <?php checked( plpm_get_option( 'show_author_info', 1 ), 1 ); ?>> <?php esc_html_e( '一覧の著者名と、論文のページの著者情報の枠を表示する', PLPM_TEXT_DOMAIN ); ?></label>
+                            <p class="description"><?php esc_html_e( '外しても、検索エンジン向けの情報（meta タグ・構造化データ）には著者名と所属が入ります。連絡先は入りません。', PLPM_TEXT_DOMAIN ); ?></p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><?php esc_html_e( 'サイトマップ', PLPM_TEXT_DOMAIN ); ?></th>
+                        <td>
+                            <label><input type="checkbox" name="enable_sitemap" <?php checked( plpm_get_option( 'enable_sitemap', 1 ), 1 ); ?>> <?php esc_html_e( '論文のページをサイトマップに載せる', PLPM_TEXT_DOMAIN ); ?></label>
+                            <p class="description"><?php esc_html_e( '専用のサイトマップ（/paper/paper-sitemap.xml）と、WordPress 標準のサイトマップ（/wp-sitemap.xml）に載ります。', PLPM_TEXT_DOMAIN ); ?></p>
+                        </td>
+                    </tr>
+                </table>
+            </div>
 
-                <tr>
-                    <th scope="row">
-                        <label for="show_author_info"><?php echo esc_html__('著者情報の表示', PLPM_TEXT_DOMAIN); ?></label>
-                    </th>
-                    <td>
+            <div class="plpm-panel" id="plpm-citation">
+                <h2><?php echo esc_html( $tabs['citation'] ); ?></h2>
+                <p><?php esc_html_e( '論文のページの「Citation Export」に出す形式を選びます。全部外すと、この欄ごと出なくなります。', PLPM_TEXT_DOMAIN ); ?></p>
+                <fieldset>
+                    <legend class="screen-reader-text"><?php echo esc_html( $tabs['citation'] ); ?></legend>
+                    <?php foreach ( plpm_get_citation_format_labels() as $key => $label ) : ?>
+                        <label><input type="checkbox" name="citation_formats[]" value="<?php echo esc_attr( $key ); ?>" <?php checked( in_array( $key, $formats, true ) ); ?>> <?php echo esc_html( $label ); ?></label>
+                    <?php endforeach; ?>
+                </fieldset>
+                <table class="form-table" role="presentation">
+                    <tr>
+                        <th scope="row"><label for="repec_series"><?php esc_html_e( 'RePEc のシリーズ', PLPM_TEXT_DOMAIN ); ?></label></th>
+                        <td>
+                            <input type="text" id="repec_series" name="repec_series" value="<?php echo esc_attr( plpm_get_option( 'repec_series', '' ) ); ?>" class="regular-text" placeholder="aaa:wpaper" aria-describedby="repec_series_desc">
+                            <p class="description" id="repec_series_desc"><?php esc_html_e( 'RePEc に登録している機関だけ入れます。空のときは、上で選んでいても ReDIF は論文のページに出ません。論文の番号（Handle）に投稿 ID を使うので、このサイトの論文だけに使うシリーズにします。', PLPM_TEXT_DOMAIN ); ?></p>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="plpm-panel" id="plpm-design">
+                <h2><?php echo esc_html( $tabs['design'] ); ?></h2>
+                <p><?php esc_html_e( '一覧と論文のページの色を選びます。', PLPM_TEXT_DOMAIN ); ?></p>
+                <fieldset class="plpm-themes">
+                    <legend class="screen-reader-text"><?php echo esc_html( $tabs['design'] ); ?></legend>
+                    <?php foreach ( $themes as $key => $theme ) : ?>
                         <label>
-                            <input type="checkbox" id="show_author_info" name="show_author_info"
-                                   <?php checked($show_author_info, 1); ?> />
-                            <?php echo esc_html__('リストページと詳細ページで著者情報を表示する', PLPM_TEXT_DOMAIN); ?>
+                            <input type="radio" name="design_theme" value="<?php echo esc_attr( $key ); ?>" <?php checked( $current_theme, $key ); ?>>
+                            <strong><?php echo esc_html( $theme['name'] ); ?></strong><br>
+                            <?php echo esc_html( $theme['description'] ); ?>
+                            <span class="plpm-swatches" aria-hidden="true">
+                                <?php foreach ( array_slice( $theme['colors'], 0, 6 ) as $color ) : ?>
+                                    <span style="background-color:<?php echo esc_attr( $color ); ?>"></span>
+                                <?php endforeach; ?>
+                            </span>
                         </label>
-                    </td>
-                </tr>
+                    <?php endforeach; ?>
+                </fieldset>
+            </div>
 
-                <tr>
-                    <th scope="row">
-                        <label for="enable_sitemap"><?php echo esc_html__('サイトマップ生成', PLPM_TEXT_DOMAIN); ?></label>
-                    </th>
-                    <td>
-                        <label>
-                            <input type="checkbox" id="enable_sitemap" name="enable_sitemap"
-                                   <?php checked($enable_sitemap, 1); ?> />
-                            <?php echo esc_html__('論文ページ用のXMLサイトマップを自動生成する', PLPM_TEXT_DOMAIN); ?>
-                        </label>
-                    </td>
-                </tr>
-            </table>
-
-            <h2><?php echo esc_html__('Citation Export設定', PLPM_TEXT_DOMAIN); ?></h2>
-            <table class="form-table">
-                <tr>
-                    <th scope="row">
-                        <label><?php echo esc_html__('表示するCitation形式', PLPM_TEXT_DOMAIN); ?></label>
-                    </th>
-                    <td>
-                        <fieldset>
-                            <legend class="screen-reader-text"><?php echo esc_html__('Citation形式を選択', PLPM_TEXT_DOMAIN); ?></legend>
-
-                            <label>
-                                <input type="checkbox" name="citation_formats[]" value="bibtex"
-                                       <?php checked(in_array('bibtex', $citation_formats)); ?> />
-                                <?php echo esc_html__('BibTeX', PLPM_TEXT_DOMAIN); ?>
-                            </label><br>
-
-                            <label>
-                                <input type="checkbox" name="citation_formats[]" value="ris"
-                                       <?php checked(in_array('ris', $citation_formats)); ?> />
-                                <?php echo esc_html__('RIS', PLPM_TEXT_DOMAIN); ?>
-                            </label><br>
-
-                            <label>
-                                <input type="checkbox" name="citation_formats[]" value="redif"
-                                       <?php checked(in_array('redif', $citation_formats)); ?> />
-                                <?php echo esc_html__('ReDIF', PLPM_TEXT_DOMAIN); ?>
-                            </label><br>
-
-                            <label>
-                                <input type="checkbox" name="citation_formats[]" value="html_basic"
-                                       <?php checked(in_array('html_basic', $citation_formats)); ?> />
-                                <?php echo esc_html__('HTML', PLPM_TEXT_DOMAIN); ?>
-                            </label><br>
-
-                            <label>
-                                <input type="checkbox" name="citation_formats[]" value="html_abstract"
-                                       <?php checked(in_array('html_abstract', $citation_formats)); ?> />
-                                <?php echo esc_html__('HTML + Abstract', PLPM_TEXT_DOMAIN); ?>
-                            </label><br>
-
-                            <label>
-                                <input type="checkbox" name="citation_formats[]" value="plain_basic"
-                                       <?php checked(in_array('plain_basic', $citation_formats)); ?> />
-                                <?php echo esc_html__('Plain Text', PLPM_TEXT_DOMAIN); ?>
-                            </label><br>
-
-                            <label>
-                                <input type="checkbox" name="citation_formats[]" value="plain_abstract"
-                                       <?php checked(in_array('plain_abstract', $citation_formats)); ?> />
-                                <?php echo esc_html__('Plain Text + Abstract', PLPM_TEXT_DOMAIN); ?>
-                            </label><br>
-
-                            <label>
-                                <input type="checkbox" name="citation_formats[]" value="json"
-                                       <?php checked(in_array('json', $citation_formats)); ?> />
-                                <?php echo esc_html__('JSON', PLPM_TEXT_DOMAIN); ?>
-                            </label><br>
-
-                            <label>
-                                <input type="checkbox" name="citation_formats[]" value="apa"
-                                       <?php checked(in_array('apa', $citation_formats)); ?> />
-                                <?php echo esc_html__('APA Style', PLPM_TEXT_DOMAIN); ?>
-                            </label><br>
-
-                            <label>
-                                <input type="checkbox" name="citation_formats[]" value="mla"
-                                       <?php checked(in_array('mla', $citation_formats)); ?> />
-                                <?php echo esc_html__('MLA Style', PLPM_TEXT_DOMAIN); ?>
-                            </label><br>
-
-                            <label>
-                                <input type="checkbox" name="citation_formats[]" value="chicago"
-                                       <?php checked(in_array('chicago', $citation_formats)); ?> />
-                                <?php echo esc_html__('Chicago Style', PLPM_TEXT_DOMAIN); ?>
-                            </label><br>
-
-                            <label>
-                                <input type="checkbox" name="citation_formats[]" value="ieee"
-                                       <?php checked(in_array('ieee', $citation_formats)); ?> />
-                                <?php echo esc_html__('IEEE Style', PLPM_TEXT_DOMAIN); ?>
-                            </label>
-
-                            <p class="description">
-                                <?php echo esc_html__('個別論文ページのCitation Exportセクションに表示する形式を選択してください。', PLPM_TEXT_DOMAIN); ?>
-                            </p>
-                        </fieldset>
-                    </td>
-                </tr>
-            </table>
-
-            <h2><?php echo esc_html__('デザインテーマ選択', PLPM_TEXT_DOMAIN); ?></h2>
-
-            <?php
-            // デザインテーマの定義
-            $design_themes = array(
-                'default' => array(
-                    'name' => 'デフォルト（ブルー）',
-                    'description' => '清潔感のあるブルー系テーマ',
-                    'colors' => array(
-                        'primary_color' => '#007cba',
-                        'secondary_color' => '#f8f9fa',
-                        'border_color' => '#ddd',
-                        'bg_color' => '#ffffff',
-                        'text_color' => '#333333',
-                        'accent_color' => '#0073aa'
-                    )
-                ),
-                'orange' => array(
-                    'name' => 'オレンジテーマ',
-                    'description' => '暖かみのあるオレンジ系テーマ',
-                    'colors' => array(
-                        'primary_color' => '#ff6600',
-                        'secondary_color' => '#fff7f0',
-                        'border_color' => '#ffcc99',
-                        'bg_color' => '#ffffff',
-                        'text_color' => '#333333',
-                        'accent_color' => '#e55a00'
-                    )
-                ),
-                'green' => array(
-                    'name' => 'グリーンテーマ',
-                    'description' => '自然をイメージしたグリーン系テーマ',
-                    'colors' => array(
-                        'primary_color' => '#28a745',
-                        'secondary_color' => '#f8fff8',
-                        'border_color' => '#c3e6cb',
-                        'bg_color' => '#ffffff',
-                        'text_color' => '#333333',
-                        'accent_color' => '#1e7e34'
-                    )
-                ),
-                'purple' => array(
-                    'name' => 'パープルテーマ',
-                    'description' => '上品で知的なパープル系テーマ',
-                    'colors' => array(
-                        'primary_color' => '#6f42c1',
-                        'secondary_color' => '#f8f6ff',
-                        'border_color' => '#d1c4e9',
-                        'bg_color' => '#ffffff',
-                        'text_color' => '#333333',
-                        'accent_color' => '#5a32a3'
-                    )
-                ),
-                'dark' => array(
-                    'name' => 'ダークテーマ',
-                    'description' => 'モダンなダーク系テーマ（高コントラスト）',
-                    'colors' => array(
-                        'primary_color' => '#66d9ff',
-                        'secondary_color' => '#2d3748',
-                        'border_color' => '#4a5568',
-                        'bg_color' => '#1a202c',
-                        'text_color' => '#ffffff',
-                        'accent_color' => '#ffd700'
-                    )
-                )
-            );
-
-            $current_theme = plpm_get_option('design_theme', 'default');
-            ?>
-
-            <table class="form-table">
-                <tr>
-                    <th scope="row">
-                        <label for="design_theme"><?php echo esc_html__('デザインテーマ', PLPM_TEXT_DOMAIN); ?></label>
-                    </th>
-                    <td>
-                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; margin-bottom: 20px;">
-                            <?php foreach ($design_themes as $theme_key => $theme_data): ?>
-                                <div class="theme-option" style="border: 2px solid #ddd; border-radius: 8px; padding: 15px; position: relative;">
-                                    <label style="display: block; cursor: pointer;">
-                                        <input type="radio" name="design_theme" value="<?php echo esc_attr($theme_key); ?>"
-                                               <?php checked($current_theme, $theme_key); ?>
-                                               style="margin-bottom: 10px;" />
-                                        <strong><?php echo esc_html($theme_data['name']); ?></strong>
-                                        <br><small style="color: #666;"><?php echo esc_html($theme_data['description']); ?></small>
-                                    </label>
-
-                                    <!-- カラーパレット表示 -->
-                                    <div style="display: flex; gap: 5px; margin-top: 10px; flex-wrap: wrap;">
-                                        <?php foreach ($theme_data['colors'] as $color_key => $color_value): ?>
-                                            <div style="width: 25px; height: 25px; background-color: <?php echo esc_attr($color_value); ?>; border: 1px solid #ccc; border-radius: 3px;"
-                                                 title="<?php echo esc_attr($color_key . ': ' . $color_value); ?>"></div>
-                                        <?php endforeach; ?>
-                                    </div>
-                                </div>
-                            <?php endforeach; ?>
-                        </div>
-                        <p class="description"><?php echo esc_html__('お好みのデザインテーマを選択してください。選択したテーマの色設定が自動的に適用されます。', PLPM_TEXT_DOMAIN); ?></p>
-
-                        <script type="text/javascript">
-                        jQuery(document).ready(function($) {
-                            $('input[name="design_theme"]').change(function() {
-                                $('.theme-option').css('border-color', '#ddd');
-                                $(this).closest('.theme-option').css('border-color', '#007cba');
-                            });
-
-                            // 初期状態で選択されているテーマをハイライト
-                            $('input[name="design_theme"]:checked').closest('.theme-option').css('border-color', '#007cba');
-                        });
-                        </script>
-                    </td>
-                </tr>
-            </table>
-
-            <?php submit_button(); ?>
+            <?php submit_button( __( '設定を保存', PLPM_TEXT_DOMAIN ) ); ?>
         </form>
 
-        <hr>
-
-        <h2><?php echo esc_html__('Current Settings Status', PLPM_TEXT_DOMAIN); ?></h2>
-        <table class="widefat">
-            <thead>
-                <tr>
-                    <th><?php echo esc_html__('Setting', PLPM_TEXT_DOMAIN); ?></th>
-                    <th><?php echo esc_html__('Current Value', PLPM_TEXT_DOMAIN); ?></th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><?php echo esc_html__('List Page Title', PLPM_TEXT_DOMAIN); ?></td>
-                    <td><code><?php echo esc_html($list_page_title); ?></code></td>
-                </tr>
-                <tr>
-                    <td><?php echo esc_html__('Show Author Info', PLPM_TEXT_DOMAIN); ?></td>
-                    <td><code><?php echo $show_author_info ? 'Enabled' : 'Disabled'; ?></code></td>
-                </tr>
-                <tr>
-                    <td><?php echo esc_html__('Generate Sitemap', PLPM_TEXT_DOMAIN); ?></td>
-                    <td><code><?php echo $enable_sitemap ? 'Enabled' : 'Disabled'; ?></code></td>
-                </tr>
-                <tr>
-                    <td><?php echo esc_html__('Paper Directory', PLPM_TEXT_DOMAIN); ?></td>
-                    <td><code><?php echo esc_html(PLPM_PAPER_DIR); ?></code></td>
-                </tr>
-                <tr>
-                    <td><?php echo esc_html__('List Page URL', PLPM_TEXT_DOMAIN); ?></td>
-                    <td><code><?php echo esc_url(home_url('/paper/')); ?></code></td>
-                </tr>
-                                <tr>
-                    <td><?php echo esc_html__('Sitemap URL', PLPM_TEXT_DOMAIN); ?></td>
-                    <td>
-                        <?php if ($enable_sitemap):
-                            $sitemap_url = home_url('/paper/paper-sitemap.xml');
-                        ?>
-                            <code><a href="<?php echo esc_url($sitemap_url); ?>" target="_blank"><?php echo esc_html($sitemap_url); ?></a></code>
-                            <br><small>
-                                <?php if (plpm_sitemap_exists()): ?>
-                                    <span style="color: green;">✓ <?php echo esc_html__('サイトマップが生成されています', PLPM_TEXT_DOMAIN); ?></span>
-                                <?php else: ?>
-                                    <span style="color: orange;">⚠ <?php echo esc_html__('サイトマップが見つかりません', PLPM_TEXT_DOMAIN); ?></span>
-                                <?php endif; ?>
-                            </small>
-                        <?php else: ?>
-                            <code><?php echo esc_html__('無効', PLPM_TEXT_DOMAIN); ?></code>
-                        <?php endif; ?>
-                    </td>
-                </tr>
-                <tr>
-                    <td><?php echo esc_html__('Citation Formats', PLPM_TEXT_DOMAIN); ?></td>
-                    <td>
-                        <code>
-                            <?php
-                            if (!empty($citation_formats)) {
-                                $format_names = array(
-                                    'html_basic' => 'HTML',
-                                    'html_abstract' => 'HTML + Abstract',
-                                    'plain_basic' => 'Plain Text',
-                                    'plain_abstract' => 'Plain Text + Abstract',
-                                    'bibtex' => 'BibTeX',
-                                    'ris' => 'RIS',
-                                    'redif' => 'ReDIF',
-                                    'json' => 'JSON',
-                                    'apa' => 'APA Style',
-                                    'mla' => 'MLA Style',
-                                    'chicago' => 'Chicago Style',
-                                    'ieee' => 'IEEE Style'
-                                );
-                                $active_formats = array();
-                                foreach ($citation_formats as $format) {
-                                    if (isset($format_names[$format])) {
-                                        $active_formats[] = $format_names[$format];
-                                    }
-                                }
-                                echo esc_html(implode(', ', $active_formats));
-                            } else {
-                                echo esc_html__('なし', PLPM_TEXT_DOMAIN);
-                            }
-                            ?>
-                        </code>
-                    </td>
-                </tr>
-                <tr>
-                    <td><?php echo esc_html__('動的処理状況', PLPM_TEXT_DOMAIN); ?></td>
-                    <td>
-                        <code><?php echo esc_html__('完全動的モード', PLPM_TEXT_DOMAIN); ?></code>
-                        <br><small><?php echo esc_html__('静的ファイルを生成せず、WordPressのリライトルールで処理', PLPM_TEXT_DOMAIN); ?></small>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
-
-        <?php if ($enable_sitemap): ?>
-        <h3><?php echo esc_html__('サイトマップ管理', PLPM_TEXT_DOMAIN); ?></h3>
-        <table class="widefat">
-            <tbody>
-                <tr>
-                    <td style="width: 200px;"><strong><?php echo esc_html__('サイトマップURL', PLPM_TEXT_DOMAIN); ?></strong></td>
-                    <td>
-                        <a href="<?php echo esc_url($sitemap_url); ?>" target="_blank" class="button button-secondary">
-                            <?php echo esc_html__('サイトマップを表示', PLPM_TEXT_DOMAIN); ?>
-                        </a>
-                    </td>
-                </tr>
-                <tr>
-                    <td><strong><?php echo esc_html__('再生成', PLPM_TEXT_DOMAIN); ?></strong></td>
-                    <td>
-                        <form method="post" action="" style="display: inline;">
-                            <?php wp_nonce_field('plpm_sitemap_action', 'plpm_sitemap_nonce'); ?>
-                            <input type="hidden" name="regenerate_sitemap" value="1" />
-                            <button type="submit" class="button button-primary">
-                                <?php echo esc_html__('サイトマップを再生成', PLPM_TEXT_DOMAIN); ?>
-                            </button>
-                        </form>
-                        <p class="description"><?php echo esc_html__('論文が更新された場合にサイトマップを手動で再生成できます。', PLPM_TEXT_DOMAIN); ?></p>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
-        <?php endif; ?>
+        <div class="plpm-panel" id="plpm-status">
+            <h2><?php echo esc_html( $tabs['status'] ); ?></h2>
+            <?php plpm_render_status_table(); ?>
+        </div>
     </div>
+    <script>
+    (function () {
+        var nav = document.getElementById('plpm-tabs');
+        var tabs = Array.prototype.slice.call(nav.querySelectorAll('a'));
+        var submit = document.querySelector('.wrap form .submit');
+        var form = document.querySelector('.wrap form');
+
+        function open(hash) {
+            var active = tabs.filter(function (tab) { return tab.hash === hash; })[0] || tabs[0];
+            tabs.forEach(function (tab) {
+                var on = tab === active;
+                tab.classList.toggle('nav-tab-active', on);
+                on ? tab.setAttribute('aria-current', 'page') : tab.removeAttribute('aria-current');
+                document.querySelector(tab.hash).hidden = !on;
+            });
+            submit.hidden = active.hash === '#plpm-status';
+            // 保存した後も、同じタブを開く
+            form.action = location.pathname + location.search + active.hash;
+        }
+
+        nav.hidden = false;
+        nav.addEventListener('click', function (event) {
+            var tab = event.target.closest('a');
+            if (tab) {
+                event.preventDefault();
+                history.replaceState(null, '', tab.hash);
+                open(tab.hash);
+            }
+        });
+        window.addEventListener('hashchange', function () { open(location.hash); });
+        open(location.hash);
+    }());
+    </script>
     <?php
 }
 
 /**
- * サイトマップが存在するかチェック
+ * 公開ページの確認
  */
-function plpm_sitemap_exists() {
-    $sitemap_url = home_url('/paper/paper-sitemap.xml');
-    $response = wp_remote_head($sitemap_url, array('sslverify' => false));
-    return (!is_wp_error($response) && wp_remote_retrieve_response_code($response) == 200);
-}
-
-/**
- * サイトマップの再生成（動的生成なので実際にはキャッシュクリアのみ）
- */
-function plpm_generate_sitemap_file() {
-    if (!plpm_get_option('enable_sitemap', 1)) {
-        return false;
-    }
-
-    // 動的サイトマップなのでキャッシュをクリア
-    wp_cache_flush();
-
-    return true; // 動的生成なので常に成功
-}
-
-/**
- * テーマの色設定を取得
- */
-function plpm_get_theme_colors($theme_key) {
-    $design_themes = array(
-        'default' => array(
-            'primary_color' => '#007cba',
-            'secondary_color' => '#f8f9fa',
-            'border_color' => '#ddd',
-            'bg_color' => '#ffffff',
-            'text_color' => '#333333',
-            'accent_color' => '#0073aa'
-        ),
-        'orange' => array(
-            'primary_color' => '#ff6600',
-            'secondary_color' => '#fff7f0',
-            'border_color' => '#ffcc99',
-            'bg_color' => '#ffffff',
-            'text_color' => '#333333',
-            'accent_color' => '#e55a00'
-        ),
-        'green' => array(
-            'primary_color' => '#28a745',
-            'secondary_color' => '#f8fff8',
-            'border_color' => '#c3e6cb',
-            'bg_color' => '#ffffff',
-            'text_color' => '#333333',
-            'accent_color' => '#1e7e34'
-        ),
-        'purple' => array(
-            'primary_color' => '#6f42c1',
-            'secondary_color' => '#f8f6ff',
-            'border_color' => '#d1c4e9',
-            'bg_color' => '#ffffff',
-            'text_color' => '#333333',
-            'accent_color' => '#5a32a3'
-        ),
-        'dark' => array(
-            'primary_color' => '#66d9ff',
-            'secondary_color' => '#2d3748',
-            'border_color' => '#4a5568',
-            'bg_color' => '#1a202c',
-            'text_color' => '#ffffff',
-            'accent_color' => '#ffd700'
-        )
-    );
-
-    return isset($design_themes[$theme_key]) ? $design_themes[$theme_key] : $design_themes['default'];
+function plpm_render_status_table() {
+    $link = function ( $url ) {
+        return '<a href="' . esc_url( $url ) . '" target="_blank" rel="noopener">' . esc_html( $url ) . '</a>';
+    };
+    $listed    = count( plpm_get_listed_papers() );
+    $published = (int) wp_count_posts( 'preprint_page' )->publish;
+    $hidden    = max( 0, $published - $listed );
+    $list_url  = admin_url( 'edit.php?post_type=preprint_page&post_status=publish' );
+    ?>
+    <table class="form-table" role="presentation">
+        <tr>
+            <th scope="row"><?php esc_html_e( '一覧ページ', PLPM_TEXT_DOMAIN ); ?></th>
+            <td><?php echo $link( home_url( '/paper/' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></td>
+        </tr>
+        <tr>
+            <th scope="row"><?php esc_html_e( '一覧に載っている論文', PLPM_TEXT_DOMAIN ); ?></th>
+            <td>
+                <?php
+                /* translators: %d: 件数 */
+                echo esc_html( sprintf( __( '%d 件', PLPM_TEXT_DOMAIN ), $listed ) );
+                if ( $hidden ) {
+                    /* translators: %d: 件数 */
+                    echo '<p class="description">' . esc_html( sprintf( __( '公開済みのうち %d 件は、必須の項目が足りないか、パスワード付きのため、一覧に載っていません。', PLPM_TEXT_DOMAIN ), $hidden ) ) . ' <a href="' . esc_url( $list_url ) . '">' . esc_html__( '論文の一覧で確かめる', PLPM_TEXT_DOMAIN ) . '</a></p>';
+                }
+                ?>
+            </td>
+        </tr>
+        <tr>
+            <th scope="row"><?php esc_html_e( 'サイトマップ', PLPM_TEXT_DOMAIN ); ?></th>
+            <td>
+                <?php
+                if ( plpm_get_option( 'enable_sitemap', 1 ) ) {
+                    echo $link( home_url( '/paper/' . PLPM_SITEMAP_FILENAME ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+                    echo '<p class="description">' . esc_html__( '開くたびに、そのときの内容で作られます。', PLPM_TEXT_DOMAIN ) . '</p>';
+                } else {
+                    esc_html_e( '「一般」のタブで切ってあります。', PLPM_TEXT_DOMAIN );
+                }
+                ?>
+            </td>
+        </tr>
+        <?php if ( is_dir( PLPM_PAPER_DIR ) ) : ?>
+            <tr>
+                <th scope="row"><?php esc_html_e( '直したほうがよい点', PLPM_TEXT_DOMAIN ); ?></th>
+                <td>
+                    <?php
+                    /* translators: %s: フォルダの場所 */
+                    echo esc_html( sprintf( __( 'サーバーに %s のフォルダがあります。このフォルダがあると、一覧ページが開けないことがあります。中を確かめて、使っていなければ名前を変えてください。', PLPM_TEXT_DOMAIN ), PLPM_PAPER_DIR ) );
+                    ?>
+                </td>
+            </tr>
+        <?php endif; ?>
+        <?php if ( get_page_by_path( 'paper' ) ) : ?>
+            <tr>
+                <th scope="row"><?php esc_html_e( '同じ URL の固定ページ', PLPM_TEXT_DOMAIN ); ?></th>
+                <td><?php esc_html_e( '/paper/ の固定ページがありますが、論文の一覧が優先して表示されます。固定ページも見せたいときは、固定ページの URL を変えてください。', PLPM_TEXT_DOMAIN ); ?></td>
+            </tr>
+        <?php endif; ?>
+    </table>
+    <?php
 }

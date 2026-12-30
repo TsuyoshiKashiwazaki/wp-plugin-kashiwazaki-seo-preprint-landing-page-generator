@@ -2,237 +2,454 @@
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
+
 function plpm_add_meta_boxes() {
     add_meta_box(
         'plpm_preprint_details',
-        __( 'Preprint Landing Page Metadata', PLPM_TEXT_DOMAIN ),
+        __( '論文の情報', PLPM_TEXT_DOMAIN ),
         'plpm_details_meta_box_html',
         'preprint_page',
         'normal',
         'high'
     );
 }
+
+/**
+ * 入力欄の一覧。並びと区切りは、そのまま入力画面の並びになる。
+ */
+function plpm_get_meta_box_sections() {
+    return array(
+        array(
+            'title'  => __( '必須の項目', PLPM_TEXT_DOMAIN ),
+            'desc'   => __( '上のタイトルと、次の 6 つが入ると、論文のページが開けるようになります。', PLPM_TEXT_DOMAIN ),
+            'fields' => array(
+                'author'    => array( __( '著者名', PLPM_TEXT_DOMAIN ), 'text', __( '1 人だけ入れます。著者が 2 人以上のときは、2 人目からを、下の「著者の情報」の「著者を追加」で足します。', PLPM_TEXT_DOMAIN ) ),
+                'pub_date'  => array( __( '公開日', PLPM_TEXT_DOMAIN ), 'date', '' ),
+                'publisher' => array( __( '発行者', PLPM_TEXT_DOMAIN ), 'text', __( '論文を公開している組織または個人。SNS で共有されたときのサイト名にも使います。', PLPM_TEXT_DOMAIN ) ),
+                'keywords'  => array( __( 'キーワード', PLPM_TEXT_DOMAIN ), 'large', __( '半角カンマ（,）で区切ります。', PLPM_TEXT_DOMAIN ) ),
+                'abstract'  => array( __( '要旨', PLPM_TEXT_DOMAIN ), 'textarea', __( 'ページの本文と、検索結果の説明文に使います。', PLPM_TEXT_DOMAIN ) ),
+                'pdf_url'   => array( __( 'PDF の URL', PLPM_TEXT_DOMAIN ), 'pdf', __( 'ボタンでメディアから選ぶか、URL を入力します。最後に入れたほうが使われます。', PLPM_TEXT_DOMAIN ) ),
+            ),
+        ),
+        array(
+            'title'  => __( '論文の種類と版', PLPM_TEXT_DOMAIN ),
+            'fields' => array(
+                'is_preprint'   => array( __( 'プレプリント', PLPM_TEXT_DOMAIN ), 'checkbox', __( '査読前の論文（プレプリント）として表示する', PLPM_TEXT_DOMAIN ) ),
+                'doi'           => array( __( 'DOI', PLPM_TEXT_DOMAIN ), 'text', __( '例: 10.1234/abc.xyz（https://doi.org/ から始まる形でも入れられます）', PLPM_TEXT_DOMAIN ), 'pattern="\s*(https?:\/\/(dx\.)?doi\.org\/|doi:\s*)?10\.[0-9]{4,9}\/\S+\s*" title="' . esc_attr__( '10.1234/abc.xyz の形で入力してください。', PLPM_TEXT_DOMAIN ) . '"' ),
+                'bibtex_key'    => array( __( '引用のキー（BibTeX）', PLPM_TEXT_DOMAIN ), 'text', __( '例: Kashiwazaki2025SEO。半角の英数字と - : _ / が使えます。空なら「paper と投稿 ID」になります。', PLPM_TEXT_DOMAIN ), 'pattern="[a-zA-Z0-9\-:_\/]+" title="' . esc_attr__( '半角の英数字と - : _ / だけが使えます。', PLPM_TEXT_DOMAIN ) . '"' ),
+                'version'       => array( __( '版', PLPM_TEXT_DOMAIN ), 'short', '' ),
+                'modified_date' => array( __( '改訂日', PLPM_TEXT_DOMAIN ), 'date', __( '改訂したときだけ入れます。', PLPM_TEXT_DOMAIN ) ),
+                'language'      => array( __( '言語コード', PLPM_TEXT_DOMAIN ), 'short', __( '論文の言語。日本語は ja、英語は en。', PLPM_TEXT_DOMAIN ) ),
+                'references'    => array( __( '参考文献', PLPM_TEXT_DOMAIN ), 'textarea', __( '1 行に 1 件ずつ。検索エンジン向けの情報（citation_reference）として出力します。ページの本文には表示しません。', PLPM_TEXT_DOMAIN ) ),
+                'license'       => array( __( 'ライセンス名', PLPM_TEXT_DOMAIN ), 'text', '' ),
+                'license_url'   => array( __( 'ライセンスの URL', PLPM_TEXT_DOMAIN ), 'url', '' ),
+            ),
+        ),
+        array(
+            'title'  => __( '著者の情報', PLPM_TEXT_DOMAIN ),
+            'desc'   => __( '次の 5 つは、上の「著者名」に入れた 1 人目の著者の情報です。', PLPM_TEXT_DOMAIN ),
+            'id'     => 'authors',
+            'fields' => array(
+                'email'              => array( __( '連絡先メールアドレス', PLPM_TEXT_DOMAIN ), 'email', __( '入れると、論文のページに公開されます。', PLPM_TEXT_DOMAIN ) ),
+                'affiliation_name'   => array( __( '所属', PLPM_TEXT_DOMAIN ), 'text', '' ),
+                'affiliation_url'    => array( __( '所属の URL', PLPM_TEXT_DOMAIN ), 'url', '' ),
+                'author_url'         => array( __( '著者の URL', PLPM_TEXT_DOMAIN ), 'url', __( '検索エンジン向けの情報（構造化データ）に使います。', PLPM_TEXT_DOMAIN ) ),
+                'google_scholar_url' => array( __( 'Google Scholar の URL', PLPM_TEXT_DOMAIN ), 'url', __( '入れると、著者名がこの URL へのリンクになります。', PLPM_TEXT_DOMAIN ) ),
+            ),
+        ),
+        array(
+            'title'  => __( 'SNS と構造化データ', PLPM_TEXT_DOMAIN ),
+            'fields' => array(
+                'og_image_url'    => array( __( '共有用の画像の URL', PLPM_TEXT_DOMAIN ), 'url', __( 'SNS で共有されたときに出る画像。', PLPM_TEXT_DOMAIN ) ),
+                'twitter_site'    => array( __( 'X（Twitter）のサイトのアカウント', PLPM_TEXT_DOMAIN ), 'text', __( '例: @example', PLPM_TEXT_DOMAIN ) ),
+                'twitter_creator' => array( __( 'X（Twitter）の著者のアカウント', PLPM_TEXT_DOMAIN ), 'text', __( '例: @example', PLPM_TEXT_DOMAIN ) ),
+                'site_logo_url'   => array( __( '発行者のロゴの URL', PLPM_TEXT_DOMAIN ), 'url', __( '構造化データに使います。', PLPM_TEXT_DOMAIN ) ),
+                'schema_type'     => array( __( '構造化データの種類', PLPM_TEXT_DOMAIN ), 'schema', __( '論文なら ScholarlyArticle のままで構いません。', PLPM_TEXT_DOMAIN ) ),
+            ),
+        ),
+    );
+}
+
+function plpm_get_schema_types() {
+    return array( 'ScholarlyArticle', 'TechArticle', 'Report', 'Article', 'WebPage' );
+}
+
 function plpm_details_meta_box_html( $post ) {
     wp_nonce_field( 'plpm_save_meta_box_data', 'plpm_meta_box_nonce' );
-    $is_preprint       = get_post_meta( $post->ID, '_plpm_is_preprint', true );
-    $author            = get_post_meta( $post->ID, '_plpm_author', true ) ?: '';
-    $email             = get_post_meta( $post->ID, '_plpm_email', true );
-    $affiliation_name  = get_post_meta( $post->ID, '_plpm_affiliation_name', true ) ?: '';
-    $affiliation_url   = get_post_meta( $post->ID, '_plpm_affiliation_url', true ) ?: '';
-    $author_url        = get_post_meta( $post->ID, '_plpm_author_url', true ) ?: '';
-    $google_scholar_url = get_post_meta( $post->ID, '_plpm_google_scholar_url', true );
-    $doi               = get_post_meta( $post->ID, '_plpm_doi', true );
-    $pub_date          = get_post_meta( $post->ID, '_plpm_pub_date', true );
-    $modified_date     = get_post_meta( $post->ID, '_plpm_modified_date', true );
-    $publisher         = get_post_meta( $post->ID, '_plpm_publisher', true ) ?: '';
-    $language          = get_post_meta( $post->ID, '_plpm_language', true ) ?: 'en';
-    $keywords          = get_post_meta( $post->ID, '_plpm_keywords', true );
-    $abstract          = get_post_meta( $post->ID, '_plpm_abstract', true );
-    $pdf_url           = get_post_meta( $post->ID, '_plpm_pdf_url', true );
-    $pdf_attachment_id = get_post_meta( $post->ID, '_plpm_pdf_attachment_id', true );
-    $bibtex_key        = get_post_meta( $post->ID, '_plpm_bibtex_key', true );
-    $references        = get_post_meta( $post->ID, '_plpm_references', true );
-    $version           = get_post_meta( $post->ID, '_plpm_version', true ) ?: '1.0';
-    $license_name      = get_post_meta( $post->ID, '_plpm_license', true ) ?: 'CC BY 4.0';
-    $license_url       = get_post_meta( $post->ID, '_plpm_license_url', true ) ?: 'https://creativecommons.org/licenses/by/4.0/';
-    $schema_type       = get_post_meta( $post->ID, '_plpm_schema_type', true ) ?: 'ScholarlyArticle';
-    $site_logo_url     = get_post_meta( $post->ID, '_plpm_site_logo_url', true );
-    $og_image_url      = get_post_meta( $post->ID, '_plpm_og_image_url', true );
-    $twitter_site      = get_post_meta( $post->ID, '_plpm_twitter_site', true );
-    $twitter_creator   = get_post_meta( $post->ID, '_plpm_twitter_creator', true );
-    $generated_url     = get_post_meta( $post->ID, '_plpm_generated_url', true );
-    $generation_status = get_post_meta( $post->ID, '_plpm_generation_status', true );
+    $defaults = array(
+        // 新しい論文は、サイトの言語を初期値にする
+        'language'    => $post->post_status === 'auto-draft' ? strtok( get_bloginfo( 'language' ), '-' ) : 'en',
+        'version'     => '1.0',
+        'license'     => 'CC BY 4.0',
+        'license_url' => 'https://creativecommons.org/licenses/by/4.0/',
+        'schema_type' => 'ScholarlyArticle',
+    );
+    $required = plpm_get_required_fields();
+    $page_url = home_url( '/paper/' . $post->ID . '/' );
     ?>
-<p><strong><?php _e('Instructions:', PLPM_TEXT_DOMAIN); ?></strong> <?php _e('Fill in the metadata for your Preprint Landing Page. The HTML landing page will be automatically generated or updated in the <code>/paper/</code> directory when you save or update this entry. The HTML filename is the Post ID.', PLPM_TEXT_DOMAIN); ?></p>
-<?php if ($generated_url && strpos($generation_status, 'Success') !== false): ?>
-    <p style="background: #e7f7e7; border-left: 4px solid #4caf50; padding: 10px;"><strong><?php _e('Generated Page URL:', PLPM_TEXT_DOMAIN); ?></strong> <a href="<?php echo esc_url($generated_url); ?>" target="_blank"><?php echo esc_html($generated_url); ?></a><br><small><?php printf(__('Last generated: %s', PLPM_TEXT_DOMAIN), esc_html(str_replace('Success: ', '', $generation_status))); ?></small></p>
-<?php elseif (strpos($generation_status, 'Error') !== false): ?>
-     <p style="background: #fff1f1; border-left: 4px solid #d9534f; padding: 10px;"><strong><?php _e('Generation Error:', PLPM_TEXT_DOMAIN); ?></strong> <?php echo esc_html($generation_status); ?></p>
-<?php endif; ?>
-<table class="form-table">
-    <tr><th><label for="plpm_is_preprint"><?php _e('Is this a Preprint Landing Page?', PLPM_TEXT_DOMAIN); ?></label></th><td><input name="plpm_is_preprint" type="checkbox" id="plpm_is_preprint" value="1" <?php checked($is_preprint, '1'); ?>></td></tr>
-    <tr><th><label for="plpm_author"><?php _e('Author Name', PLPM_TEXT_DOMAIN); ?></label> <span class="description">(recommended)</span></th><td><input type="text" id="plpm_author" name="plpm_author" value="<?php echo esc_attr($author); ?>" class="regular-text" /></td></tr>
-    <tr><th><label for="plpm_email"><?php _e('Contact Email (Optional)', PLPM_TEXT_DOMAIN); ?></label></th><td><input type="email" id="plpm_email" name="plpm_email" value="<?php echo esc_attr($email); ?>" class="regular-text" /></td></tr>
-    <tr><th><label for="plpm_affiliation_name"><?php _e('Author Affiliation Name', PLPM_TEXT_DOMAIN); ?></label></th><td><input type="text" id="plpm_affiliation_name" name="plpm_affiliation_name" value="<?php echo esc_attr($affiliation_name); ?>" class="regular-text" /><p class="description"><?php _e('Used for citation_author_institution meta tag and Schema.org publisher name.', PLPM_TEXT_DOMAIN); ?></p></td></tr>
-    <tr><th><label for="plpm_affiliation_url"><?php _e('Affiliation URL', PLPM_TEXT_DOMAIN); ?></label></th><td><input type="url" id="plpm_affiliation_url" name="plpm_affiliation_url" value="<?php echo esc_url($affiliation_url); ?>" class="regular-text" /><p class="description"><?php _e('Used for Schema.org publisher URL and author affiliation URL.', PLPM_TEXT_DOMAIN); ?></p></td></tr>
-    <tr><th><label for="plpm_author_url"><?php _e('Author URL (Optional)', PLPM_TEXT_DOMAIN); ?></label></th><td><input type="url" id="plpm_author_url" name="plpm_author_url" value="<?php echo esc_url($author_url); ?>" class="regular-text" /><p class="description"><?php _e('Used for Schema.org author URL.', PLPM_TEXT_DOMAIN); ?></p></td></tr>
-    <tr>
-        <th><label for="plpm_google_scholar_url"><?php _e('Google Scholar URL (Optional)', PLPM_TEXT_DOMAIN); ?></label></th>
-        <td>
-            <input type="url" id="plpm_google_scholar_url" name="plpm_google_scholar_url" value="<?php echo esc_url($google_scholar_url); ?>" class="regular-text" />
-            <p class="description"><?php _e('Enter the URL to the author\'s Google Scholar profile to link it from the author name on the landing page.', PLPM_TEXT_DOMAIN); ?></p>
-        </td>
-    </tr>
-    <tr>
-        <th><label for="plpm_doi"><?php _e('DOI (Digital Object Identifier) (Optional)', PLPM_TEXT_DOMAIN); ?></label></th>
-        <td>
-            <input type="text" id="plpm_doi" name="plpm_doi" value="<?php echo esc_attr($doi); ?>" class="regular-text" pattern="^10\.\d{4,9}\/[-._;()/:A-Z0-9]+$" title="<?php esc_attr_e('Enter a valid DOI (e.g., 10.xxxx/yyyy). Case insensitive.', PLPM_TEXT_DOMAIN); ?>" />
-            <p class="description"><?php _e('Enter the DOI for this paper (e.g., 10.1234/abc.xyz).', PLPM_TEXT_DOMAIN); ?></p>
-        </td>
-    </tr>
-    <tr><th><label for="plpm_pub_date"><?php _e('Publication Date', PLPM_TEXT_DOMAIN); ?></label> <span class="description">(recommended)</span></th><td><input type="date" id="plpm_pub_date" name="plpm_pub_date" value="<?php echo esc_attr($pub_date); ?>" /></td></tr>
-    <tr><th><label for="plpm_modified_date"><?php _e('Modified Date', PLPM_TEXT_DOMAIN); ?></label></th><td><input type="date" id="plpm_modified_date" name="plpm_modified_date" value="<?php echo esc_attr($modified_date); ?>" /><p class="description"><?php _e('Optional. If this paper is revised, enter the date of modification.', PLPM_TEXT_DOMAIN); ?></p></td></tr>
-    <tr><th><label for="plpm_publisher"><?php _e('Publisher', PLPM_TEXT_DOMAIN); ?></label> <span class="description">(recommended)</span></th><td><input type="text" id="plpm_publisher" name="plpm_publisher" value="<?php echo esc_attr($publisher); ?>" class="regular-text" /><p class="description"><?php _e('Used for citation_publisher meta tag and OGP site_name.', PLPM_TEXT_DOMAIN); ?></p></td></tr>
-    <tr><th><label for="plpm_language"><?php _e('Language Code (e.g., en, ja)', PLPM_TEXT_DOMAIN); ?></label> <span class="description">(recommended)</span></th><td><input type="text" id="plpm_language" name="plpm_language" value="<?php echo esc_attr($language); ?>" size="5" /></td></tr>
-    <tr><th><label for="plpm_keywords"><?php _e('Keywords (comma-separated)', PLPM_TEXT_DOMAIN); ?></label> <span class="description">(recommended)</span></th><td><input type="text" id="plpm_keywords" name="plpm_keywords" value="<?php echo esc_attr($keywords); ?>" class="large-text" /></td></tr>
-    <tr><th><label for="plpm_abstract"><?php _e('Abstract', PLPM_TEXT_DOMAIN); ?></label> <span class="description">(recommended)</span></th><td><textarea id="plpm_abstract" name="plpm_abstract" rows="10" class="large-text"><?php echo esc_textarea($abstract); ?></textarea></td></tr>
-    <tr>
-        <th><label for="plpm_pdf_url"><?php _e('PDF File URL', PLPM_TEXT_DOMAIN); ?></label> <span class="description">(recommended)</span></th>
-        <td>
-            <input type="url" id="plpm_pdf_url" name="plpm_pdf_url" value="<?php echo esc_url($pdf_url); ?>" class="regular-text plpm_pdf_url_field" />
-            <input type="hidden" id="plpm_pdf_attachment_id" name="plpm_pdf_attachment_id" value="<?php echo esc_attr($pdf_attachment_id); ?>" class="plpm_pdf_attachment_id_field" />
-            <button type="button" class="button plpm_upload_pdf_button"><?php _e('Select PDF from Media', PLPM_TEXT_DOMAIN); ?></button>
-            <p class="description"><?php _e('Select or enter the URL of the PDF file. The PDF file will be copied to the /paper/ directory to match the HTML location for Google Scholar.', PLPM_TEXT_DOMAIN); ?></p>
-        </td>
-    </tr>
-    <tr>
-        <th><label for="plpm_bibtex_key"><?php _e('BibTeX Key', PLPM_TEXT_DOMAIN); ?></label> <span class="description">(recommended)</span></th>
-        <td>
-            <input type="text" id="plpm_bibtex_key" name="plpm_bibtex_key" value="<?php echo esc_attr($bibtex_key); ?>" class="regular-text" pattern="[a-zA-Z0-9\-:_\/]+" title="<?php esc_attr_e('Only alphanumeric characters, hyphen, colon, underscore, slash allowed.', PLPM_TEXT_DOMAIN); ?>" />
-            <p class="description"><?php _e('Enter a unique key for BibTeX citation (e.g., Kashiwazaki2025SEO). Avoid spaces and special characters like %. Used as ReDIF Handle as well.', PLPM_TEXT_DOMAIN); ?></p>
-        </td>
-    </tr>
-    <tr><th><label for="plpm_references"><?php _e('References (One per line)', PLPM_TEXT_DOMAIN); ?></label></th><td><textarea id="plpm_references" name="plpm_references" rows="10" class="large-text"><?php echo esc_textarea($references); ?></textarea><p class="description"><?php _e('Enter each reference on a new line. These will be added as citation_reference meta tags.', PLPM_TEXT_DOMAIN); ?></p></td></tr>
-    <tr><th><label for="plpm_version"><?php _e('Version', PLPM_TEXT_DOMAIN); ?></label></th><td><input type="text" id="plpm_version" name="plpm_version" value="<?php echo esc_attr($version); ?>" size="5" /></td></tr>
-    <tr><th><label for="plpm_license"><?php _e('License Name', PLPM_TEXT_DOMAIN); ?></label></th><td><input type="text" id="plpm_license" name="plpm_license" value="<?php echo esc_attr($license_name); ?>" class="regular-text" /></td></tr>
-    <tr><th><label for="plpm_license_url"><?php _e('License URL', PLPM_TEXT_DOMAIN); ?></label></th><td><input type="url" id="plpm_license_url" name="plpm_license_url" value="<?php echo esc_url($license_url); ?>" class="regular-text" /></td></tr>
-    <tr><th><label for="plpm_schema_type"><?php _e('Schema.org Base Type', PLPM_TEXT_DOMAIN); ?></label></th><td><select name="plpm_schema_type" id="plpm_schema_type"><option value="ScholarlyArticle" <?php selected($schema_type, 'ScholarlyArticle'); ?>>ScholarlyArticle</option><option value="TechArticle" <?php selected($schema_type, 'TechArticle'); ?>>TechArticle</option><option value="Report" <?php selected($schema_type, 'Report'); ?>>Report</option><option value="Article" <?php selected($schema_type, 'Article'); ?>>Article</option><option value="WebPage" <?php selected($schema_type, 'WebPage'); ?>>WebPage</option></select></td></tr>
-    <tr><th><label for="plpm_site_logo_url"><?php _e('Site Logo URL (Optional)', PLPM_TEXT_DOMAIN); ?></label></th><td><input type="url" id="plpm_site_logo_url" name="plpm_site_logo_url" value="<?php echo esc_url($site_logo_url); ?>" class="regular-text" /></td></tr>
-    <tr><th><label for="plpm_og_image_url"><?php _e('OG/Twitter Image URL (Optional)', PLPM_TEXT_DOMAIN); ?></label></th><td><input type="url" id="plpm_og_image_url" name="plpm_og_image_url" value="<?php echo esc_url($og_image_url); ?>" class="regular-text" /></td></tr>
-    <tr><th><label for="plpm_twitter_site"><?php _e('Twitter Site Handle (Optional, include @)', PLPM_TEXT_DOMAIN); ?></label></th><td><input type="text" id="plpm_twitter_site" name="plpm_twitter_site" value="<?php echo esc_attr($twitter_site); ?>" class="regular-text" /></td></tr>
-    <tr><th><label for="plpm_twitter_creator"><?php _e('Twitter Creator Handle (Optional, include @)', PLPM_TEXT_DOMAIN); ?></label></th><td><input type="text" id="plpm_twitter_creator" name="plpm_twitter_creator" value="<?php echo esc_attr($twitter_creator); ?>" class="regular-text" /></td></tr>
-</table>
-<?php
-}
-function plpm_save_meta_box_data( $post_id ) {
-    if ( ! isset( $_POST['plpm_meta_box_nonce'] ) || ! wp_verify_nonce( $_POST['plpm_meta_box_nonce'], 'plpm_save_meta_box_data' ) ) return;
-    if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) return;
-    if ( ! current_user_can( 'edit_post', $post_id ) && ! current_user_can( 'manage_options' ) ) return;
-    if ( 'preprint_page' !== get_post_type($post_id) ) return;
-
-    // デバッグログ削除済み
-
-    // 無限ループ防止フラグ（固定IDベース）
-    static $processed_posts = array();
-    if ( isset($processed_posts[$post_id]) ) return;
-    $processed_posts[$post_id] = true;
-    $fields = [
-        'plpm_is_preprint', 'plpm_author', 'plpm_email', 'plpm_affiliation_name', 'plpm_affiliation_url', 'plpm_author_url',
-        'plpm_google_scholar_url', 'plpm_doi',
-        'plpm_pub_date', 'plpm_modified_date',
-        'plpm_publisher', 'plpm_language', 'plpm_keywords', 'plpm_abstract',
-        'plpm_pdf_attachment_id',
-        'plpm_bibtex_key',
-        'plpm_references', 'plpm_version', 'plpm_license', 'plpm_license_url', 'plpm_schema_type', 'plpm_site_logo_url',
-        'plpm_og_image_url', 'plpm_twitter_site', 'plpm_twitter_creator'
-    ];
-    $new_pdf_url = '';
-    $pdf_attachment_id = isset($_POST['plpm_pdf_attachment_id']) ? absint($_POST['plpm_pdf_attachment_id']) : 0;
-    $original_pdf_url_input = isset($_POST['plpm_pdf_url']) ? esc_url_raw($_POST['plpm_pdf_url']) : '';
-    if ($pdf_attachment_id > 0) {
-        // 動的テンプレートシステムではWordPressメディアライブラリのURLをそのまま使用
-        $new_pdf_url = wp_get_attachment_url($pdf_attachment_id);
-        if ($new_pdf_url) {
-            update_post_meta($post_id, '_plpm_pdf_attachment_id', $pdf_attachment_id);
-
-        } else {
-            $new_pdf_url = get_post_meta($post_id, '_plpm_pdf_url', true);
-            update_post_meta($post_id, '_plpm_generation_status', 'Error: Failed to get PDF URL from media library.');
-            // エラーログ削除済み
+    <style>
+        .plpm-required { display: inline-block; margin-left: 6px; padding: 0 6px; background: #b32d2e; color: #fff; font-size: 11px; line-height: 18px; font-weight: 600; }
+        .plpm-meta-section { margin: 24px 0 0; padding-top: 16px; border-top: 1px solid #dcdcde; }
+        #poststuff #plpm_preprint_details h3.plpm-meta-section { font-size: 14px; }
+        #plpm_preprint_details .form-table td input.regular-text { width: 100%; max-width: 40em; }
+        .plpm-coauthor { margin: 16px 0 0; padding-top: 12px; border-top: 1px solid #dcdcde; }
+        #poststuff #plpm_preprint_details .plpm-coauthor h4 { margin: 0; font-size: 13px; }
+        .plpm-coauthor-tools { margin-left: 4px; font-weight: 400; }
+        #plpm_preprint_details .plpm-coauthor-tools button { margin-left: 12px; }
+        #plpm_preprint_details .plpm-coauthor-tools button:disabled { color: #a7aaad; text-decoration: none; cursor: default; }
+        .plpm-coauthor-add { margin: 16px 0 0; padding-top: 12px; border-top: 1px solid #dcdcde; }
+        .plpm-coauthor-add .description { margin-left: 8px; }
+    </style>
+    <?php if ( $post->post_status !== 'auto-draft' ) : ?>
+        <p>
+            <?php if ( plpm_is_public_paper( $post ) ) : ?>
+                <?php esc_html_e( '論文のページ:', PLPM_TEXT_DOMAIN ); ?>
+                <a href="<?php echo esc_url( $page_url ); ?>" target="_blank" rel="noopener"><?php echo esc_html( $page_url ); ?></a>
+            <?php else : ?>
+                <a href="<?php echo esc_url( $page_url ); ?>" class="button" target="_blank" rel="noopener"><?php esc_html_e( '保存した内容をページの形で確かめる', PLPM_TEXT_DOMAIN ); ?></a>
+                <span class="description"><?php esc_html_e( 'まだ、ほかの人には見えません。', PLPM_TEXT_DOMAIN ); ?></span>
+            <?php endif; ?>
+        </p>
+    <?php endif; ?>
+    <?php
+    foreach ( plpm_get_meta_box_sections() as $section ) {
+        echo '<h3 class="plpm-meta-section">' . esc_html( $section['title'] ) . '</h3>';
+        if ( ! empty( $section['desc'] ) ) {
+            echo '<p class="description">' . esc_html( $section['desc'] ) . '</p>';
         }
-    } elseif (!empty($original_pdf_url_input) && filter_var($original_pdf_url_input, FILTER_VALIDATE_URL)) {
-         // 動的システムでは /paper/ URLは無効なので、一般的な外部URLのみ受け付ける
-         $new_pdf_url = $original_pdf_url_input;
-         update_post_meta($post_id, '_plpm_pdf_attachment_id', '');
-          if (strpos(get_post_meta($post_id, '_plpm_generation_status', true), 'Error: Failed to copy PDF file') !== false) {
-              update_post_meta($post_id, '_plpm_generation_status', '');
-          }
+        echo '<table class="form-table" role="presentation">';
+        foreach ( $section['fields'] as $field => $def ) {
+            list( $label, $type, $desc ) = $def;
+            $attr  = isset( $def[3] ) ? ' ' . $def[3] : '';
+            $id    = 'plpm_' . $field;
+            $value = $field === 'pdf_url' ? plpm_get_actual_pdf_url( $post->ID ) : get_post_meta( $post->ID, '_plpm_' . $field, true );
+            // ライセンスは、空にして保存したら空のまま
+            $keep_empty = in_array( $field, array( 'license', 'license_url' ), true ) && metadata_exists( 'post', $post->ID, '_plpm_' . $field );
+            if ( (string) $value === '' && isset( $defaults[ $field ] ) && ! $keep_empty ) {
+                $value = $defaults[ $field ];
+            }
+            $value = plpm_plain( $value );
+            if ( $desc !== '' && $type !== 'checkbox' ) {
+                $attr .= ' aria-describedby="' . esc_attr( $id ) . '_desc"';
+            }
 
+            echo '<tr><th scope="row"><label for="' . esc_attr( $id ) . '">' . esc_html( $label ) . '</label>';
+            if ( isset( $required[ $field ] ) ) {
+                echo '<span class="plpm-required">' . esc_html__( '必須', PLPM_TEXT_DOMAIN ) . '</span>';
+            }
+            echo '</th><td>';
+            $name = 'id="' . esc_attr( $id ) . '" name="' . esc_attr( $id ) . '"' . $attr;
+            // $attr は、上の一覧に書いた決まった文字だけ。
+            // phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped
+            switch ( $type ) {
+                case 'textarea':
+                    echo '<textarea ' . $name . ' rows="10" class="large-text">' . esc_textarea( $value ) . '</textarea>';
+                    break;
+                case 'checkbox':
+                    echo '<label><input type="checkbox" ' . $name . ' value="1"' . checked( $value, '1', false ) . '> ' . esc_html( $desc ) . '</label>';
+                    break;
+                case 'schema':
+                    echo '<select ' . $name . '>';
+                    foreach ( plpm_get_schema_types() as $schema ) {
+                        echo '<option' . selected( $value, $schema, false ) . '>' . esc_html( $schema ) . '</option>';
+                    }
+                    echo '</select>';
+                    break;
+                case 'pdf':
+                    echo '<input type="text" inputmode="url" ' . $name . ' value="' . plpm_esc( $value ) . '" class="regular-text plpm_pdf_url_field">';
+                    echo '<input type="hidden" id="plpm_pdf_attachment_id" name="plpm_pdf_attachment_id" value="' . esc_attr( get_post_meta( $post->ID, '_plpm_pdf_attachment_id', true ) ) . '" class="plpm_pdf_attachment_id_field"> ';
+                    echo '<button type="button" class="button plpm_upload_pdf_button">' . esc_html__( 'メディアから PDF を選ぶ', PLPM_TEXT_DOMAIN ) . '</button>';
+                    break;
+                default:
+                    // URL の欄を type="url" にすると、打ち間違えたときに更新のボタンが効かなくなる。形は、保存するときに確かめる
+                    $class = array( 'large' => 'large-text', 'short' => 'small-text', 'date' => '' );
+                    echo '<input type="' . esc_attr( in_array( $type, array( 'email', 'date' ), true ) ? $type : 'text' ) . '" ' . ( $type === 'url' ? 'inputmode="url" ' : '' ) . $name . ' value="' . plpm_esc( $value ) . '" class="' . esc_attr( isset( $class[ $type ] ) ? $class[ $type ] : 'regular-text' ) . '">';
+            }
+            // phpcs:enable
+            if ( $desc !== '' && $type !== 'checkbox' ) {
+                echo '<p class="description" id="' . esc_attr( $id ) . '_desc">' . esc_html( $desc ) . '</p>';
+            }
+            echo '</td></tr>';
+        }
+        echo '</table>';
+        if ( isset( $section['id'] ) && $section['id'] === 'authors' ) {
+            plpm_coauthors_html( $post );
+        }
+    }
+}
+
+/**
+ * 2 人目からの著者 1 人分の入力欄。$index は欄の名前に使う番号、$number は「何人目か」。
+ */
+function plpm_coauthor_block_html( $index, $number, array $row, $original = '' ) {
+    $id = 'plpm_coauthors_' . $index;
+    echo '<div class="plpm-coauthor">';
+    /* translators: %s: 何人目の著者か */
+    echo '<h4><span class="plpm-coauthor-title">' . esc_html( sprintf( __( '%s 人目の著者', PLPM_TEXT_DOMAIN ), $number ) ) . '</span>';
+    echo '<span class="plpm-coauthor-tools">';
+    echo '<button type="button" class="button-link plpm-coauthor-up">' . esc_html__( '上へ', PLPM_TEXT_DOMAIN ) . '</button>';
+    echo '<button type="button" class="button-link plpm-coauthor-down">' . esc_html__( '下へ', PLPM_TEXT_DOMAIN ) . '</button>';
+    echo '<button type="button" class="button-link button-link-delete plpm-coauthor-remove">' . esc_html__( 'この著者を削除', PLPM_TEXT_DOMAIN ) . '</button>';
+    echo '</span></h4>';
+    // 保存してあった著者の番号。URL の形が正しくないときに、前の値を残すのに使う
+    echo '<input type="hidden" name="plpm_coauthors[' . esc_attr( $index ) . '][original]" value="' . esc_attr( $original ) . '">';
+    echo '<table class="form-table" role="presentation">';
+    foreach ( plpm_get_coauthor_fields() as $field => $def ) {
+        echo '<tr><th scope="row"><label for="' . esc_attr( $id . '_' . $field ) . '">' . esc_html( $def[0] ) . '</label></th><td>';
+        echo '<input type="text" ' . ( $def[1] === 'url' ? 'inputmode="url" ' : '' ) . 'id="' . esc_attr( $id . '_' . $field ) . '" name="plpm_coauthors[' . esc_attr( $index ) . '][' . esc_attr( $field ) . ']" value="' . plpm_esc( plpm_plain( isset( $row[ $field ] ) ? $row[ $field ] : '' ) ) . '" class="regular-text">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+        echo '</td></tr>';
+    }
+    echo '</table></div>';
+}
+
+/**
+ * 2 人目からの著者の入力欄と、「著者を追加」のボタン。
+ */
+function plpm_coauthors_html( $post ) {
+    $rows = plpm_get_coauthors( $post->ID );
+    echo '<div id="plpm-coauthors" data-next="' . esc_attr( count( $rows ) ) . '">';
+    foreach ( $rows as $index => $row ) {
+        plpm_coauthor_block_html( $index, $index + 2, $row, $index );
+    }
+    echo '</div>';
+    echo '<p class="plpm-coauthor-add"><button type="button" class="button" id="plpm-add-coauthor">' . esc_html__( '著者を追加', PLPM_TEXT_DOMAIN ) . '</button> ';
+    echo '<span class="description">' . esc_html__( '2 人目からの著者を、1 人ずつ足します。並べた順に、ページと引用に出ます。', PLPM_TEXT_DOMAIN ) . '</span></p>';
+    // この印が届いたときだけ、2 人目からの著者を保存する（送れる項目の数の上限で途中が切れたときは、前の値を残す）
+    echo '<input type="hidden" name="plpm_coauthors_sent" value="1">';
+    // 保存のときに、画面の側で著者の欄を 1 つにまとめて入れる。空なら、欄ごとに送られた値を使う
+    echo '<input type="hidden" id="plpm-coauthors-json" name="plpm_coauthors_json" value="">';
+    echo '<script type="text/html" id="tmpl-plpm-coauthor">';
+    plpm_coauthor_block_html( '__i__', '__n__', array() );
+    echo '</script>';
+}
+
+/**
+ * 形の正しくない URL は保存せず、前の値を残す。どの欄かを、次に開く編集画面で知らせる。
+ */
+function plpm_report_bad_url( $field ) {
+    static $fields = array();
+    $fields[] = $field;
+    if ( count( $fields ) === 1 ) {
+        add_filter( 'redirect_post_location', function ( $location ) use ( &$fields ) {
+            return add_query_arg( 'plpm_bad_url', implode( ',', $fields ), $location );
+        } );
+    }
+}
+
+/**
+ * 保存した PDF。画面で選んだ添付ファイルか、手で入れた URL の、どちらか一方。
+ */
+function plpm_save_pdf_field( $post_id ) {
+    if ( ! isset( $_POST['plpm_pdf_url'] ) ) {
+        return;
+    }
+    $raw = is_string( $_POST['plpm_pdf_url'] ) ? trim( wp_unslash( $_POST['plpm_pdf_url'] ) ) : '';
+    $url = plpm_sanitize_http_url( $raw );
+    if ( $raw !== '' && $url === '' ) {
+        plpm_report_bad_url( 'pdf_url' );
+        return;
+    }
+    if ( $url === home_url( '/paper/' . $post_id . '.pdf' ) ) {
+        return; // このページ自身の短い URL。前に入れた PDF をそのまま使う
+    }
+    $attachment_id = isset( $_POST['plpm_pdf_attachment_id'] ) ? absint( $_POST['plpm_pdf_attachment_id'] ) : 0;
+    // URL が添付ファイルのものと違えば、手で書き換えたもの。添付ファイルとの結び付きを外す。
+    if ( $attachment_id && ( $url === '' || esc_url_raw( (string) wp_get_attachment_url( $attachment_id ) ) !== $url ) ) {
+        $attachment_id = 0;
+    }
+    update_post_meta( $post_id, '_plpm_pdf_url', wp_slash( $url ) );
+    update_post_meta( $post_id, '_plpm_pdf_attachment_id', $attachment_id ? $attachment_id : '' );
+}
+
+/**
+ * 2 人目からの著者を保存する。全部の欄が空の著者は保存しない。
+ */
+function plpm_save_coauthors( $post_id ) {
+    if ( empty( $_POST['plpm_coauthors_sent'] ) ) {
+        // 送れる項目の数の上限で途中が切れたときは、前の内容を残して知らせる
+        if ( isset( $_POST['plpm_coauthors'] ) ) {
+            plpm_report_bad_url( 'coauthors_cut' );
+        }
+        return;
+    }
+    $before = plpm_get_coauthors( $post_id );
+    $posted = isset( $_POST['plpm_coauthors'] ) && is_array( $_POST['plpm_coauthors'] ) ? wp_unslash( $_POST['plpm_coauthors'] ) : array();
+    // 画面の側で 1 つにまとめて送られてきたときは、そちらを使う
+    if ( isset( $_POST['plpm_coauthors_json'] ) && is_string( $_POST['plpm_coauthors_json'] ) && $_POST['plpm_coauthors_json'] !== '' ) {
+        $packed = json_decode( wp_unslash( $_POST['plpm_coauthors_json'] ), true );
+        if ( ! is_array( $packed ) ) {
+            // 読み取れない形で届いたときは、前の内容を残して知らせる
+            plpm_report_bad_url( 'coauthors_cut' );
+            return;
+        }
+        $posted = $packed;
+    }
+    $rows   = array();
+    foreach ( $posted as $row ) {
+        if ( ! is_array( $row ) ) {
+            continue;
+        }
+        $original = isset( $row['original'] ) && is_string( $row['original'] ) && ctype_digit( $row['original'] ) && isset( $before[ (int) $row['original'] ] ) ? $before[ (int) $row['original'] ] : array();
+        $clean    = array();
+        foreach ( plpm_get_coauthor_fields() as $field => $def ) {
+            $raw = isset( $row[ $field ] ) && is_string( $row[ $field ] ) ? $row[ $field ] : '';
+            if ( $def[1] !== 'url' ) {
+                $clean[ $field ] = plpm_sanitize_plain( $raw );
+                continue;
+            }
+            $clean[ $field ] = plpm_sanitize_http_url( $raw );
+            if ( $clean[ $field ] === '' && trim( $raw ) !== '' ) {
+                // 形の正しくない URL は保存せず、前の値を残す
+                $clean[ $field ] = isset( $original[ $field ] ) ? $original[ $field ] : '';
+                plpm_report_bad_url( 'coauthor_' . ( count( $rows ) + 2 ) . '_' . $field );
+            }
+        }
+        if ( implode( '', $clean ) !== '' ) {
+            $rows[] = $clean;
+        }
+    }
+    if ( $rows ) {
+        update_post_meta( $post_id, '_plpm_coauthors', wp_slash( $rows ) );
     } else {
-        $new_pdf_url = '';
-        update_post_meta($post_id, '_plpm_pdf_attachment_id', '');
-         if (strpos(get_post_meta($post_id, '_plpm_generation_status', true), 'Error: Failed to copy PDF file') !== false) {
-              update_post_meta($post_id, '_plpm_generation_status', '');
-          }
+        delete_post_meta( $post_id, '_plpm_coauthors' );
     }
-    update_post_meta($post_id, '_plpm_pdf_url', $new_pdf_url);
-    // Abstract保存用の変数を初期化
-    $abstract_value = '';
+}
 
-    foreach ($fields as $field) {
-        $meta_key = '_' . $field;
-        if ($field === 'plpm_pdf_url' || $field === 'plpm_pdf_attachment_id') {
-             continue;
-        }
-        if (isset($_POST[$field])) {
-            $value = $_POST[$field];
-            if ($field === 'plpm_email') $sanitized_value = sanitize_email($value);
-            elseif ($field === 'plpm_abstract' || $field === 'plpm_references') {
-                $sanitized_value = sanitize_textarea_field(stripslashes($value));
-                // Abstractの場合は後で抜粋にコピーするために保存
-                if ($field === 'plpm_abstract') {
-                    $abstract_value = $sanitized_value;
-                }
+function plpm_save_meta_box_data( $post_id ) {
+    static $saving = false;
+    if ( $saving ) {
+        return;
+    }
+    if ( ! isset( $_POST['plpm_meta_box_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['plpm_meta_box_nonce'] ) ), 'plpm_save_meta_box_data' ) ) {
+        return;
+    }
+    if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
+        return;
+    }
+    if ( ! current_user_can( 'edit_post', $post_id ) || get_post_type( $post_id ) !== 'preprint_page' ) {
+        return;
+    }
+
+    plpm_save_pdf_field( $post_id );
+
+    foreach ( plpm_get_meta_box_sections() as $section ) {
+        foreach ( $section['fields'] as $field => $def ) {
+            $name = 'plpm_' . $field;
+            $key  = '_' . $name;
+            if ( $field === 'pdf_url' ) {
+                continue;
             }
-            elseif (in_array($field, ['plpm_google_scholar_url', 'plpm_affiliation_url', 'plpm_author_url', 'plpm_license_url', 'plpm_site_logo_url', 'plpm_og_image_url'])) $sanitized_value = esc_url_raw($value);
-            elseif ($field === 'plpm_bibtex_key') $sanitized_value = preg_replace('/[^a-zA-Z0-9\-:_\/]/', '', $value);
-            elseif ($field === 'plpm_doi') $sanitized_value = preg_replace('/[^a-zA-Z0-9-*:;()\/. ]/', '', $value);
-            elseif ($field === 'plpm_pub_date' || $field === 'plpm_modified_date') {
-                $sanitized_value = sanitize_text_field($value);
-                if (!empty($sanitized_value) && !preg_match('/^\d{4}-\d{2}-\d{2}$/', $sanitized_value)) {
-                    $sanitized_value = '';
-                }
+            if ( $field === 'is_preprint' ) {
+                empty( $_POST[ $name ] ) ? delete_post_meta( $post_id, $key ) : update_post_meta( $post_id, $key, '1' );
+                continue;
             }
-            else $sanitized_value = sanitize_text_field($value);
-            if ( empty($sanitized_value) && $field === 'plpm_modified_date' ) {
-                delete_post_meta($post_id, $meta_key);
+            // 送られてこなかった欄（送れる項目の数の上限で切れたときなど）は、前の値を残す。
+            if ( ! isset( $_POST[ $name ] ) || ! is_string( $_POST[ $name ] ) ) {
+                continue;
+            }
+            $raw = wp_unslash( $_POST[ $name ] );
+            switch ( $def[1] ) {
+                case 'email':
+                    $value = sanitize_email( $raw );
+                    break;
+                case 'url':
+                    $value = plpm_sanitize_http_url( $raw );
+                    if ( $value === '' && trim( $raw ) !== '' ) {
+                        plpm_report_bad_url( $field );
+                        continue 2;
+                    }
+                    break;
+                case 'date':
+                    $value = preg_match( '/^(\d{4})-(\d{2})-(\d{2})$/', trim( $raw ), $m ) && checkdate( (int) $m[2], (int) $m[3], (int) $m[1] ) ? $m[0] : '';
+                    break;
+                case 'textarea':
+                    $value = plpm_sanitize_plain( $raw, true );
+                    break;
+                case 'schema':
+                    $value = in_array( $raw, plpm_get_schema_types(), true ) ? $raw : 'ScholarlyArticle';
+                    break;
+                default:
+                    $value = plpm_sanitize_plain( $raw );
+            }
+            if ( $field === 'doi' ) {
+                $value = plpm_sanitize_doi( $raw );
+            } elseif ( $field === 'bibtex_key' ) {
+                $value = preg_replace( '/[^a-zA-Z0-9\-:_\/]/', '', $raw );
+            }
+            if ( $value === '' && $field === 'modified_date' ) {
+                delete_post_meta( $post_id, $key );
             } else {
-                update_post_meta($post_id, $meta_key, $sanitized_value);
-            }
-        } else {
-            if ($field === 'plpm_is_preprint') {
-                delete_post_meta($post_id, $meta_key);
-            }
-            if ( $field === 'plpm_modified_date' ) {
-                 delete_post_meta($post_id, $meta_key);
+                update_post_meta( $post_id, $key, wp_slash( $value ) );
             }
         }
     }
 
-    // Abstractを投稿の抜粋（Description）にもコピー
-    if (isset($_POST['plpm_abstract'])) {
-        wp_update_post(array(
-            'ID' => $post_id,
-            'post_excerpt' => $abstract_value
-        ));
+    plpm_save_coauthors( $post_id );
+
+    // 要旨を、投稿の抜粋にも写す（検索結果やほかのプラグインが使う）。
+    if ( isset( $_POST['plpm_abstract'] ) && is_string( $_POST['plpm_abstract'] ) ) {
+        $excerpt = plpm_sanitize_plain( wp_unslash( $_POST['plpm_abstract'] ), true );
+        if ( $excerpt !== get_post( $post_id )->post_excerpt ) {
+            $saving = true;
+            wp_update_post( wp_slash( array( 'ID' => $post_id, 'post_excerpt' => $excerpt ) ) );
+            $saving = false;
+        }
     }
+}
 
-    // 投稿の状態を公開に設定（新規投稿または下書きの場合）
-    $post = get_post($post_id);
-    if ($post && in_array($post->post_status, ['auto-draft', 'draft'])) {
-        wp_update_post(array(
-            'ID' => $post_id,
-            'post_status' => 'publish'
-        ));
+/**
+ * 編集画面で、足りない必須項目を知らせる。
+ */
+function plpm_missing_fields_notice() {
+    $screen = get_current_screen();
+    if ( ! $screen || $screen->id !== 'preprint_page' ) {
+        return;
     }
-
-    // 静的ファイル生成を無効化 - 動的テンプレートシステムを使用
-    // $post = get_post($post_id);
-    // if ($post && $post->post_status === 'publish' && !empty($new_pdf_url)) {
-    //     plpm_generate_html_file($post_id);
-    // } else {
-    //     plpm_delete_html_file_by_id($post_id);
-    //     delete_post_meta($post_id, '_plpm_generated_url');
-    //     delete_post_meta($post_id, '_plpm_generation_status');
-    // }
-    // plpm_generate_list_page();
-    // plpm_generate_sitemap();
-
-    // 処理完了でフラグをリセット（投稿ID単位）
-    unset($processed_posts[$post_id]);
+    $post = get_post();
+    if ( ! $post || in_array( $post->post_status, array( 'auto-draft', 'trash' ), true ) ) {
+        return;
+    }
+    if ( isset( $_GET['plpm_bad_url'] ) && is_string( $_GET['plpm_bad_url'] ) ) {
+        $names = array();
+        foreach ( plpm_get_meta_box_sections() as $section ) {
+            foreach ( array_intersect_key( $section['fields'], array_flip( explode( ',', sanitize_text_field( wp_unslash( $_GET['plpm_bad_url'] ) ) ) ) ) as $def ) {
+                $names[] = $def[0];
+            }
+        }
+        $coauthor_fields = plpm_get_coauthor_fields();
+        foreach ( explode( ',', sanitize_text_field( wp_unslash( $_GET['plpm_bad_url'] ) ) ) as $key ) {
+            if ( preg_match( '/^coauthor_(\d+)_([a-z_]+)$/', $key, $m ) && isset( $coauthor_fields[ $m[2] ] ) ) {
+                /* translators: 1: 何人目の著者か 2: 欄の名前 */
+                $names[] = sprintf( __( '%1$s 人目の著者の%2$s', PLPM_TEXT_DOMAIN ), (int) $m[1], $coauthor_fields[ $m[2] ][0] );
+            }
+        }
+        if ( in_array( 'coauthors_cut', explode( ',', sanitize_text_field( wp_unslash( $_GET['plpm_bad_url'] ) ) ), true ) ) {
+            echo '<div class="notice notice-error"><p>' . esc_html__( '「著者を追加」で足した著者を、サーバーで受け取れなかったため、保存していません（前の内容のままです）。もう一度保存してください。著者がとても多いときは、数を減らしてください。', PLPM_TEXT_DOMAIN ) . '</p></div>';
+        }
+        if ( $names ) {
+            /* translators: %s: 欄の名前 */
+            echo '<div class="notice notice-error"><p>' . esc_html( sprintf( __( 'URL の形が正しくないため、次の欄は前の値のままです: %s。https:// から始まる URL を入れてください。', PLPM_TEXT_DOMAIN ), implode( '、', $names ) ) ) . '</p></div>';
+        }
+    }
+    $nameless = array();
+    foreach ( plpm_get_coauthors( $post->ID ) as $index => $row ) {
+        if ( trim( plpm_plain( $row['name'] ) ) === '' ) {
+            $nameless[] = $index + 2;
+        }
+    }
+    if ( $nameless ) {
+        /* translators: %s: 何人目の著者か */
+        echo '<div class="notice notice-warning"><p>' . esc_html( sprintf( __( '著者名が空の著者がいます（%s 人目）。著者名を入れるまで、その著者はページにも引用にも出ません。', PLPM_TEXT_DOMAIN ), implode( '、', $nameless ) ) ) . '</p></div>';
+    }
+    $missing = plpm_get_missing_fields( $post->ID );
+    if ( ! $missing ) {
+        return;
+    }
+    $text = $post->post_status === 'publish'
+        /* translators: %s: 足りない項目の名前 */
+        ? __( '必須の項目が足りないため、論文のページはまだ開けません。一覧にも載りません。足りない項目: %s', PLPM_TEXT_DOMAIN )
+        /* translators: %s: 足りない項目の名前 */
+        : __( '公開するには、次の項目が要ります: %s', PLPM_TEXT_DOMAIN );
+    echo '<div class="notice notice-' . ( $post->post_status === 'publish' ? 'error' : 'warning' ) . '"><p>' . esc_html( sprintf( $text, implode( '、', $missing ) ) ) . '</p></div>';
 }
-function plpm_regenerate_list_and_sitemap_after_delete( $post_id ) {
-    // 静的ファイル生成を無効化 - 動的テンプレートシステムを使用
-    // plpm_generate_list_page();
-    // plpm_generate_sitemap();
-}
+add_action( 'admin_notices', 'plpm_missing_fields_notice' );

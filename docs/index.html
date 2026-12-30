@@ -3,108 +3,132 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>概要 - Preprint LP Gen マニュアル</title>
-    <link rel="stylesheet" href="css/style.css?v=1">
+    <title>概要 - Kashiwazaki SEO Preprint Landing Page Generator マニュアル</title>
+    <link rel="stylesheet" href="css/style.css?v=1.0.2">
 </head>
 <body>
     <button class="hamburger-btn" aria-label="メニューを開く">&#9776;</button>
     <nav class="sidebar">
         <div class="sidebar-header">
-            <h2 style="color:#fff;">Preprint LP Gen</h2>
-            <span class="version">v1.0.1</span>
-            <img src="images/main-visual.png" alt="" style="width:100%;border-radius:4px;margin-top:8px;">
+            <h2 style="color:#fff;">Kashiwazaki SEO Preprint Landing Page Generator</h2>
+            <span class="version">v1.0.2</span>
+            <img src="images/main-visual.png" alt="" style="width:100%;margin-top:8px;">
         </div>
         <ul>
-            <li><a href="index.html">概要</a></li>
-            <li><a href="setup.html">インストール・初期設定</a></li>
-            <li><a href="paper-management.html">論文管理</a></li>
-            <li><a href="citation-seo.html">引用エクスポート・SEO</a></li>
-            <li><a href="troubleshooting.html">トラブルシューティング</a></li>
+            <li class="section-label">はじめに</li>
+            <li class="active"><a href="index.html">概要</a></li>
+            <li><a href="screens.html">画面の地図</a></li>
+            <li><a href="setup.html">インストールと初期設定</a></li>
+            <li><a href="quickstart.html">はじめての論文</a></li>
+            <li><a href="check.html">公開したら確認すること</a></li>
+            <li class="section-label">論文を登録する</li>
+            <li><a href="paper-management.html">論文を登録する画面</a></li>
+            <li><a href="required.html">必須の項目</a></li>
+            <li><a href="pdf.html">PDF を入れる</a></li>
+            <li><a href="type-version.html">論文の種類と版</a></li>
+            <li><a href="author.html">著者の情報</a></li>
+            <li><a href="coauthors.html">著者が 2 人以上のとき</a></li>
+            <li><a href="sns.html">SNS と構造化データ</a></li>
+            <li class="section-label">確かめる・公開する</li>
+            <li><a href="preview.html">仕上がりを確かめる</a></li>
+            <li><a href="status.html">下書き・予約・パスワード</a></li>
+            <li><a href="paper-list.html">論文の一覧（管理画面）</a></li>
+            <li class="section-label">基本設定</li>
+            <li><a href="settings-general.html">一般</a></li>
+            <li><a href="settings-citation.html">引用の形式</a></li>
+            <li><a href="settings-design.html">デザイン</a></li>
+            <li><a href="settings-status.html">公開ページの確認</a></li>
+            <li class="section-label">公開されるページ</li>
+            <li><a href="public-list.html">一覧ページの見方</a></li>
+            <li><a href="public-paper.html">論文のページの見方</a></li>
+            <li><a href="pdf-viewer.html">PDF の表示</a></li>
+            <li><a href="citation.html">引用のファイル</a></li>
+            <li><a href="citation-seo.html">検索エンジンに伝わる情報</a></li>
+            <li><a href="sitemap.html">サイトマップ</a></li>
+            <li class="section-label">使い方の例と困ったとき</li>
+            <li><a href="recipes.html">目的別の使い方</a></li>
+            <li><a href="messages.html">画面に出る知らせの一覧</a></li>
+            <li><a href="update-remove.html">更新・停止・削除</a></li>
+            <li><a href="troubleshooting.html">困ったとき</a></li>
+            <li><a href="faq.html">よくある質問</a></li>
+            <li><a href="glossary.html">用語集</a></li>
         </ul>
     </nav>
     <main class="content">
-        <h1>Kashiwazaki SEO Preprint Landing Page Generator マニュアル</h1>
-        <img src="images/main-visual.png" alt="Preprint Landing Page Generator メインビジュアル" style="width:100%; border-radius:8px; margin-bottom:24px;">
-        <p class="lead">学術論文のプレプリント（査読前論文）のためのSEO最適化されたランディングページを、WordPressの動的ルーティングで自動生成するプラグインです。研究者や学術機関のWeb担当者を対象に、Google Scholar対応メタタグ、Schema.org構造化データ、複数引用形式エクスポートなど、学術コンテンツのSEOに必要な機能を網羅しています。</p>
-        <p>カスタム投稿タイプ <code>preprint_page</code> に論文メタデータを登録するだけで、JSON-LD構造化データ（ScholarlyArticle等5種類）、Google Scholar citation_*メタタグ（全17種類）、Dublin Core、OGP/Twitter Cardを含むランディングページが動的に生成されます。PDFリダイレクトやXMLサイトマップも自動で提供され、学術コンテンツの検索エンジン最適化とAI検索対応を同時に実現します。</p>
-
-        <section>
-            <h2>主要機能</h2>
-            <div class="feature-cards">
-                <div class="feature-card">
-                    <h3>動的ランディングページ</h3>
-                    <p>WordPressのリライトルールにより、静的ファイルを一切生成せずに論文の個別ページ・一覧ページ・PDFリダイレクト・サイトマップをすべて動的に提供します。</p>
-                </div>
-                <div class="feature-card">
-                    <h3>引用エクスポート</h3>
-                    <p>BibTeX、RIS、ReDIF、JSON、APA、MLA、Chicago、IEEEなど12種類の引用形式をワンクリックでエクスポート可能。data:URIスキームでサーバー負荷ゼロ。</p>
-                </div>
-                <div class="feature-card">
-                    <h3>学術SEO対応</h3>
-                    <p>Google Scholar citation_*メタタグ全17種類、Dublin Core、Schema.org JSON-LD、OGP、Twitter Cardを自動生成し、学術検索エンジンからの発見性を最大化します。</p>
-                </div>
-            </div>
-        </section>
-
-        <figure class="infographic">
-            <img src="images/infographics/overview-flow.png" alt="プラグイン全体のワークフロー">
-            <figcaption>図: プラグインの全体ワークフロー</figcaption>
-        </figure>
-
-        <section>
-            <h2>目次</h2>
-            <ul>
-                <li><a href="index.html">概要</a> - プラグインの概要と主要機能の紹介</li>
-                <li><a href="setup.html">インストール・初期設定</a> - インストール手順と基本設定の方法</li>
-                <li><a href="paper-management.html">論文管理</a> - カスタム投稿タイプでの論文情報の登録・管理</li>
-                <li><a href="citation-seo.html">引用エクスポート・SEO</a> - 12種類の引用形式とSEOメタデータの詳細</li>
-                <li><a href="troubleshooting.html">トラブルシューティング</a> - よくある問題と解決方法</li>
-            </ul>
-        </section>
-
-        <section>
-            <h2>SEO / GEO における強み</h2>
-            <p>本プラグインは、学術コンテンツの検索エンジン最適化（SEO）とGenerative Engine Optimization（GEO）の両面で効果を発揮する機能を実装しています。論文メタデータを登録するだけで、以下の構造化データとメタタグが自動的にHTMLへ出力されます。</p>
-
-            <h3>JSON-LD構造化データによるリッチリザルト対応</h3>
-            <p>Schema.orgに準拠したJSON-LD構造化データを各論文ページに自動出力します。ScholarlyArticle、TechArticle、Report、Article、WebPageの5種類のスキーマタイプに対応しており、論文の性質に応じて選択できます。著者情報（Person）、所属組織（Organization）、DOI（identifier）、要約、PDFファイル（MediaObject）など25以上のプロパティを含む詳細な構造化データにより、Google検索でのリッチリザルト表示の可能性が高まります。</p>
-
-            <h3>Google Scholar citation_*メタタグ</h3>
-            <p>Google Scholarのクローラーが論文を正確に認識するために必要なcitation_*メタタグを全17種類自動生成します。citation_title、citation_author、citation_publication_date、citation_pdf_url、citation_doi等の主要タグに加え、citation_keywords、citation_language、citation_publisher等も出力されます。これにより、論文がGoogle Scholarのインデックスに登録され、学術検索から発見される可能性が高まります。</p>
-
-            <h3>Dublin Coreメタデータ</h3>
-            <p>Dublin Core（DC.*）メタタグを自動出力することで、学術リポジトリやデジタルアーカイブとの互換性を確保します。DC.title、DC.creator、DC.date、DC.identifier等の標準的なメタデータにより、OAI-PMHなどのメタデータハーベスティングプロトコルからも論文情報が取得可能になります。</p>
-
-            <h3>OGP / Twitter Cardによるソーシャル共有最適化</h3>
-            <p>Open Graph Protocol（OGP）およびTwitter Cardメタタグを自動出力し、SNSでの論文共有時にタイトル・要約・画像が適切にプレビュー表示されるようにします。研究成果のソーシャルメディアでの拡散を促進します。</p>
-
-            <h3>動的XMLサイトマップ</h3>
-            <p>WordPress Sitemap APIを利用して、公開済みの論文ページを含む専用XMLサイトマップ（<code>/paper/paper-sitemap.xml</code>）を動的に生成します。新しい論文を公開するたびにサイトマップが自動更新され、検索エンジンのクローラーが論文ページを効率的に発見・インデックスできます。</p>
-
-            <h3>GEO（Generative Engine Optimization）への対応</h3>
-            <p>AI検索エンジン（Google AI Overview、Perplexity、ChatGPT検索等）は、構造化データを活用してコンテンツの意味を理解します。本プラグインが出力するJSON-LD構造化データには、著者名、所属、DOI、要約、キーワード、出版日、ライセンス情報など、論文の学術的メタデータが機械可読な形式で含まれています。これにより、AIが論文の内容・著者・引用関係を正確に把握しやすくなり、AI生成の回答において引用・参照される可能性が高まります。</p>
-        </section>
-
-        <section>
-            <h2>動作要件</h2>
-            <ul>
-                <li>WordPress 5.0 以上</li>
-                <li>PHP 7.2 以上</li>
-                <li>WordPressメディアライブラリ機能</li>
-            </ul>
-        </section>
-
+<h1>Kashiwazaki SEO Preprint Landing Page Generator マニュアル</h1>
+<img src="images/main-visual.png" alt="" style="width:100%; margin-bottom:24px;">
+<p>論文の情報と PDF を入力すると、論文ごとの紹介ページ・論文の一覧・サイトマップを作る WordPress プラグインです。</p>
+<p>論文の題名・著者・要旨などを入力欄に入れて公開すると、<code>/paper/</code> に論文の一覧、<code>/paper/</code> の後ろに番号が付いた URL に論文のページができます。HTML や CSS を書く必要はありません。</p>
+<figure class="infographic"><img src="images/infographics/overview.png" alt="論文の情報と PDF を入れると、3 つのものができます" width="768" height="512" class="lightbox-trigger" loading="lazy"><figcaption>論文の情報と PDF を入れると、3 つのものができます</figcaption></figure>
+<figure class="screenshot"><img src="images/screenshots/210-single.png" alt="できあがる論文のページ。題名・著者情報・要旨・PDF が順に並びます" width="856" height="820" class="lightbox-trigger" loading="lazy"><figcaption>できあがる論文のページ。題名・著者情報・要旨・PDF が順に並びます</figcaption></figure>
+<div class="page-toc"><div class="page-toc-title">このページの内容</div><ol><li><a href="#s1">できること</a></li><li><a href="#s2">できあがるページ</a></li><li><a href="#s3">はじめて使うとき</a></li><li><a href="#s4">目的から探す</a></li><li><a href="#s5">動作に必要なもの</a></li></ol></div>
+<h2 id="s1">できること</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>できること</th><th>内容</th><th>くわしい説明</th></tr></thead>
+<tbody>
+<tr><td>論文のページを作る</td><td>題名・著者情報・要旨・PDF・キーワード・引用を 1 ページにまとめます</td><td><a href="public-paper.html">論文のページの見方</a></td></tr>
+<tr><td>論文の一覧を作る</td><td>公開中の論文を 1 ページに並べます。論文を足すと自動で増えます</td><td><a href="public-list.html">一覧ページの見方</a></td></tr>
+<tr><td>PDF をページの中に出す</td><td>読む人は、ダウンロードしなくても中身を読めます</td><td><a href="pdf-viewer.html">PDF の表示</a></td></tr>
+<tr><td>引用のファイルを配る</td><td>BibTeX・RIS・APA など、最大 12 種類の形で保存できます</td><td><a href="citation.html">引用のファイル</a></td></tr>
+<tr><td>検索エンジン向けの情報を付ける</td><td>Google Scholar 用のタグ・構造化データ・SNS 用のタグを出します</td><td><a href="citation-seo.html">検索エンジンに伝わる情報</a></td></tr>
+<tr><td>サイトマップに載せる</td><td>専用のサイトマップと、WordPress 標準のサイトマップの両方に載ります</td><td><a href="sitemap.html">サイトマップ</a></td></tr>
+<tr><td>見た目の色を変える</td><td>5 種類の色から選べます</td><td><a href="settings-design.html">デザイン</a></td></tr>
+<tr><td>公開する前に確かめる</td><td>下書きのまま、ページの形で仕上がりを見られます</td><td><a href="preview.html">仕上がりを確かめる</a></td></tr>
+</tbody>
+</table></div>
+<h2 id="s2">できあがるページ</h2>
+<h3>論文の一覧</h3>
+<figure class="screenshot"><img src="images/screenshots/200-list.png" alt="論文の一覧。著者・公開日・要旨のはじめの部分と、2 つのリンクが並びます" width="856" height="820" class="lightbox-trigger" loading="lazy"><figcaption>論文の一覧。著者・公開日・要旨のはじめの部分と、2 つのリンクが並びます</figcaption></figure>
+<h3>論文のページの中の PDF</h3>
+<figure class="screenshot"><img src="images/screenshots/220-pdf.png" alt="PDF はページの中で読めます" width="771" height="820" class="lightbox-trigger" loading="lazy"><figcaption>PDF はページの中で読めます</figcaption></figure>
+<h3>引用のボタン</h3>
+<figure class="screenshot"><img src="images/screenshots/214-citation.png" alt="読む人は、使いたい形のボタンを押してファイルを保存します" width="792" height="293" class="lightbox-trigger" loading="lazy"><figcaption>読む人は、使いたい形のボタンを押してファイルを保存します</figcaption></figure>
+<h3>スマートフォン</h3>
+<figure class="screenshot"><img src="images/screenshots/250-phone-list.png" alt="スマートフォンでは、画面の幅に合わせて並びます" width="390" height="780" class="lightbox-trigger" loading="lazy"><figcaption>スマートフォンでは、画面の幅に合わせて並びます</figcaption></figure>
+<h2 id="s3">はじめて使うとき</h2>
+<div class="step"><span class="step-number">1</span><div class="step-body"><p><a href="setup.html">インストールと初期設定</a>を読み、プラグインを有効にします。</p></div></div>
+<div class="step"><span class="step-number">2</span><div class="step-body"><p><a href="quickstart.html">はじめての論文</a>のとおりに、1 件目を登録して公開します。</p></div></div>
+<div class="step"><span class="step-number">3</span><div class="step-body"><p><a href="check.html">公開したら確認すること</a>で、ページと一覧を見ます。</p></div></div>
+<h2 id="s4">目的から探す</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>したいこと</th><th>読むページ</th></tr></thead>
+<tbody>
+<tr><td>どの画面に何があるか知りたい</td><td><a href="screens.html">画面の地図</a></td></tr>
+<tr><td>必須の項目の書き方を知りたい</td><td><a href="required.html">必須の項目</a></td></tr>
+<tr><td>PDF を差し替えたい・別のサイトの PDF を使いたい</td><td><a href="pdf.html">PDF を入れる</a></td></tr>
+<tr><td>プレプリントと表示したい・版を上げたい</td><td><a href="type-version.html">論文の種類と版</a></td></tr>
+<tr><td>著者が 2 人以上の論文を登録したい</td><td><a href="coauthors.html">著者が 2 人以上のとき</a></td></tr>
+<tr><td>査読者だけに見せたい・公開日を予約したい</td><td><a href="status.html">下書き・予約・パスワード</a></td></tr>
+<tr><td>一覧の題名を変えたい・著者を出したくない</td><td><a href="settings-general.html">基本設定「一般」</a></td></tr>
+<tr><td>引用の形式を減らしたい</td><td><a href="settings-citation.html">基本設定「引用の形式」</a></td></tr>
+<tr><td>実際の使い方の例を見たい</td><td><a href="recipes.html">目的別の使い方</a></td></tr>
+<tr><td>画面に出た文の意味を知りたい</td><td><a href="messages.html">画面に出る知らせの一覧</a></td></tr>
+<tr><td>うまくいかない</td><td><a href="troubleshooting.html">困ったとき</a></td></tr>
+<tr><td>言葉の意味を知りたい</td><td><a href="glossary.html">用語集</a></td></tr>
+</tbody>
+</table></div>
+<h2 id="s5">動作に必要なもの</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>項目</th><th>必要なもの</th></tr></thead>
+<tbody>
+<tr><td>WordPress</td><td>5.5 以上</td></tr>
+<tr><td>PHP</td><td>7.4 以上</td></tr>
+<tr><td>パーマリンク</td><td>「基本」以外の設定（<a href="setup.html">確かめ方</a>）</td></tr>
+<tr><td>基本設定を変える人</td><td>管理者の権限</td></tr>
+<tr><td>論文を登録する人</td><td>投稿を書ける権限（寄稿者・投稿者・編集者・管理者）</td></tr>
+</tbody>
+</table></div>
+<div class="callout callout-note"><p><strong>補足</strong> 論文が検索結果や Google Scholar に載るかどうかは、それぞれのサービスが決めます。このプラグインは、そのための情報をページに用意します。</p></div>
         <nav class="page-nav">
             <span></span>
-            <a href="setup.html" class="next">インストール・初期設定 &raquo;</a>
+            <a href="screens.html" class="next">画面の地図</a>
         </nav>
-
-        <footer class="manual-footer">
+        <footer class="footer">
             <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛（Tsuyoshi Kashiwazaki）</a></p>
-            <p>プラグイン: Kashiwazaki SEO Preprint Landing Page Generator v1.0.1</p>
+            <p>プラグイン: Kashiwazaki SEO Preprint Landing Page Generator v1.0.2</p>
         </footer>
     </main>
     <div class="lightbox"></div>
-    <script src="js/manual.js?v=1"></script>
+    <script src="js/manual.js?v=1.0.2"></script>
 </body>
 </html>

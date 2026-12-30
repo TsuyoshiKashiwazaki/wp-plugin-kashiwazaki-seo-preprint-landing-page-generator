@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>一覧ページの見方 - Kashiwazaki SEO Preprint Landing Page Generator マニュアル</title>
+    <link rel="stylesheet" href="css/style.css?v=1.0.2">
+</head>
+<body>
+    <button class="hamburger-btn" aria-label="メニューを開く">&#9776;</button>
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <h2 style="color:#fff;">Kashiwazaki SEO Preprint Landing Page Generator</h2>
+            <span class="version">v1.0.2</span>
+            <img src="images/main-visual.png" alt="" style="width:100%;margin-top:8px;">
+        </div>
+        <ul>
+            <li class="section-label">はじめに</li>
+            <li><a href="index.html">概要</a></li>
+            <li><a href="screens.html">画面の地図</a></li>
+            <li><a href="setup.html">インストールと初期設定</a></li>
+            <li><a href="quickstart.html">はじめての論文</a></li>
+            <li><a href="check.html">公開したら確認すること</a></li>
+            <li class="section-label">論文を登録する</li>
+            <li><a href="paper-management.html">論文を登録する画面</a></li>
+            <li><a href="required.html">必須の項目</a></li>
+            <li><a href="pdf.html">PDF を入れる</a></li>
+            <li><a href="type-version.html">論文の種類と版</a></li>
+            <li><a href="author.html">著者の情報</a></li>
+            <li><a href="coauthors.html">著者が 2 人以上のとき</a></li>
+            <li><a href="sns.html">SNS と構造化データ</a></li>
+            <li class="section-label">確かめる・公開する</li>
+            <li><a href="preview.html">仕上がりを確かめる</a></li>
+            <li><a href="status.html">下書き・予約・パスワード</a></li>
+            <li><a href="paper-list.html">論文の一覧（管理画面）</a></li>
+            <li class="section-label">基本設定</li>
+            <li><a href="settings-general.html">一般</a></li>
+            <li><a href="settings-citation.html">引用の形式</a></li>
+            <li><a href="settings-design.html">デザイン</a></li>
+            <li><a href="settings-status.html">公開ページの確認</a></li>
+            <li class="section-label">公開されるページ</li>
+            <li class="active"><a href="public-list.html">一覧ページの見方</a></li>
+            <li><a href="public-paper.html">論文のページの見方</a></li>
+            <li><a href="pdf-viewer.html">PDF の表示</a></li>
+            <li><a href="citation.html">引用のファイル</a></li>
+            <li><a href="citation-seo.html">検索エンジンに伝わる情報</a></li>
+            <li><a href="sitemap.html">サイトマップ</a></li>
+            <li class="section-label">使い方の例と困ったとき</li>
+            <li><a href="recipes.html">目的別の使い方</a></li>
+            <li><a href="messages.html">画面に出る知らせの一覧</a></li>
+            <li><a href="update-remove.html">更新・停止・削除</a></li>
+            <li><a href="troubleshooting.html">困ったとき</a></li>
+            <li><a href="faq.html">よくある質問</a></li>
+            <li><a href="glossary.html">用語集</a></li>
+        </ul>
+    </nav>
+    <main class="content">
+<h1>一覧ページの見方</h1>
+<p><code>/paper/</code> を開くと出る、論文の一覧です。論文を公開すると、自動で増えます。</p>
+<figure class="infographic"><img src="images/infographics/public-list.png" alt="公開済みで、必須の項目がそろい、パスワードの無い論文だけが載ります" width="768" height="512" class="lightbox-trigger" loading="lazy"><figcaption>公開済みで、必須の項目がそろい、パスワードの無い論文だけが載ります</figcaption></figure>
+<div class="page-toc"><div class="page-toc-title">このページの内容</div><ol><li><a href="#s1">ページの見方</a></li><li><a href="#s2">2 つのリンク</a></li><li><a href="#s3">並び順</a></li><li><a href="#s4">載るもの・載らないもの</a></li><li><a href="#s5">論文が 1 件も無いとき</a></li><li><a href="#s6">スマートフォンでの見え方</a></li><li><a href="#s7">変えられるところ</a></li></ol></div>
+<h2 id="s1">ページの見方</h2>
+<figure class="screenshot"><img src="images/screenshots/200-list.png" alt="論文の一覧" width="856" height="820" class="lightbox-trigger" loading="lazy"><figcaption>論文の一覧</figcaption></figure>
+<figure class="screenshot"><img src="images/screenshots/201-list-map.png" alt="論文 1 件ぶんの内容" width="814" height="413" class="lightbox-trigger" loading="lazy"><figcaption>論文 1 件ぶんの内容</figcaption></figure>
+<div class="table-wrap"><table>
+<thead><tr><th>番号</th><th>内容</th><th>元になる欄</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>題名。押すと論文のページが開きます</td><td>タイトル</td></tr>
+<tr><td>2</td><td>著者名と DOI</td><td>著者名・DOI</td></tr>
+<tr><td>3</td><td>公開日・改訂日・発行者・版</td><td>それぞれの欄</td></tr>
+<tr><td>4</td><td>要旨のはじめの 200 字</td><td>要旨</td></tr>
+<tr><td>5</td><td>「View Landing Page」と「Download PDF」</td><td>—</td></tr>
+</tbody>
+</table></div>
+<p>写真の中の英語の言葉は、次の意味です。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>英語の言葉</th><th>意味</th></tr></thead>
+<tbody>
+<tr><td>Author:</td><td>著者名</td></tr>
+<tr><td>DOI:</td><td>論文に付く番号</td></tr>
+<tr><td>Published Date:</td><td>公開日</td></tr>
+<tr><td>Modified Date:</td><td>改訂日</td></tr>
+<tr><td>Publisher:</td><td>発行者</td></tr>
+<tr><td>Version:</td><td>版</td></tr>
+</tbody>
+</table></div>
+<p>DOI と改訂日は、入れていなければ出ません。</p>
+<h2 id="s2">2 つのリンク</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>リンク</th><th>押したとき</th></tr></thead>
+<tbody>
+<tr><td>View Landing Page</td><td>論文のページが開きます</td></tr>
+<tr><td>Download PDF</td><td>PDF が開くか、保存されます</td></tr>
+</tbody>
+</table></div>
+<figure class="screenshot"><img src="images/screenshots/202-list-download.png" alt="「Download PDF」" width="728" height="60" class="lightbox-trigger" loading="lazy"><figcaption>「Download PDF」</figcaption></figure>
+<h2 id="s3">並び順</h2>
+<p><strong>更新が新しい順</strong>に並びます。編集画面で「更新」を押した論文は、いちばん上に移ります。順番を手で決めることはできません。</p>
+<div class="callout callout-note"><p><strong>補足</strong> 並び順に使うのは、WordPress でページを更新した日時です。「公開日」や「改訂日」の欄の日付ではありません。</p></div>
+<h2 id="s4">載るもの・載らないもの</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>論文</th><th>一覧</th></tr></thead>
+<tbody>
+<tr><td>公開済みで、必須の項目がそろっている</td><td>載ります</td></tr>
+<tr><td>公開済みだが、足りない項目がある</td><td>載りません</td></tr>
+<tr><td>パスワード付き</td><td>載りません</td></tr>
+<tr><td>下書き・予約・レビュー待ち・非公開・ゴミ箱</td><td>載りません</td></tr>
+</tbody>
+</table></div>
+<p>載っているはずの論文が無いときは、基本設定の<a href="settings-status.html">公開ページの確認</a>で理由を見られます。</p>
+<h2 id="s5">論文が 1 件も無いとき</h2>
+<figure class="screenshot"><img src="images/screenshots/93-list-empty.png" alt="「公開中の論文はまだありません。」と出ます" width="940" height="340" class="lightbox-trigger" loading="lazy"><figcaption>「公開中の論文はまだありません。」と出ます</figcaption></figure>
+<h2 id="s6">スマートフォンでの見え方</h2>
+<figure class="screenshot"><img src="images/screenshots/250-phone-list.png" alt="画面の幅に合わせて並びます" width="390" height="780" class="lightbox-trigger" loading="lazy"><figcaption>画面の幅に合わせて並びます</figcaption></figure>
+<h2 id="s7">変えられるところ</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>変えたいもの</th><th>場所</th></tr></thead>
+<tbody>
+<tr><td>題名「投稿論文一覧」</td><td>基本設定「一般」の<a href="settings-general.html">一覧ページの題名</a></td></tr>
+<tr><td>著者名を出さない</td><td>基本設定「一般」の<a href="settings-general.html">著者情報</a></td></tr>
+<tr><td>色</td><td>基本設定<a href="settings-design.html">「デザイン」</a></td></tr>
+</tbody>
+</table></div>
+<figure class="screenshot"><img src="images/screenshots/107-title-list.png" alt="題名を「研究成果」に変えた例" width="940" height="460" class="lightbox-trigger" loading="lazy"><figcaption>題名を「研究成果」に変えた例</figcaption></figure>
+<div class="callout callout-note"><p><strong>補足</strong> 「View Landing Page」などの英語の言葉は変えられません。</p></div>
+        <nav class="page-nav">
+            <a href="settings-status.html" class="prev">公開ページの確認</a>
+            <a href="public-paper.html" class="next">論文のページの見方</a>
+        </nav>
+        <footer class="footer">
+            <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛（Tsuyoshi Kashiwazaki）</a></p>
+            <p>プラグイン: Kashiwazaki SEO Preprint Landing Page Generator v1.0.2</p>
+        </footer>
+    </main>
+    <div class="lightbox"></div>
+    <script src="js/manual.js?v=1.0.2"></script>
+</body>
+</html>

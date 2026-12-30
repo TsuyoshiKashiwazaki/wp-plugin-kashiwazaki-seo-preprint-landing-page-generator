@@ -2,68 +2,63 @@
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
-function plpm_generate_json_ld_for_single_page(array $data) {
-    $json_ld = [
-        "@context" => "https://schema.org",
-        "@type" => $data['schema_type'],
-        "headline" => $data['title'],
-        "name" => $data['title'],
-        "description" => mb_substr(wp_strip_all_tags($data['abstract']), 0, 120) . '...',
-        "abstract" => wp_strip_all_tags($data['abstract']),
-        "keywords" => $data['keywords'],
-        "inLanguage" => $data['language'],
-        "datePublished" => $data['pub_date_iso8601'],
-        "author" => [
-            "@type" => "Person",
-            "name" => $data['author'],
-        ],
-        "publisher" => [
-            "@type" => "Organization",
-            "name" => $data['publisher'],
-            "url" => esc_url($data['affiliation_url']),
-        ],
-        "license" => esc_url($data['license_url']),
-        "mainEntityOfPage" => ["@type" => "WebPage", "@id" => esc_url($data['output_file_url'])],
-        "version" => $data['version'],
-        "associatedMedia" => [
-            "@type" => "MediaObject",
-            "contentUrl" => esc_url($data['pdf_url']),
-            "encodingFormat" => "application/pdf",
-            "name" => $data['title'] . " (PDF)"
-        ]
-    ];
-    if (!empty($data['modified_date_iso8601'])) {
-        $json_ld['dateModified'] = $data['modified_date_iso8601'];
+
+/**
+ * 論文 1 件分の構造化データ（schema.org）。値が空のものは出さない。
+ */
+function plpm_get_json_ld_for_paper( array $data ) {
+    $organization = function ( $name, $url ) {
+        return $name || $url ? array_filter( array( '@type' => 'Organization', 'name' => $name, 'url' => $url ) ) : array();
+    };
+    // 所属の URL を発行者の URL として使うのは、発行者と所属が同じときだけ
+    $publisher = $organization( $data['publisher'], $data['publisher'] === $data['affiliation_name'] ? $data['affiliation_url'] : '' );
+    if ( $data['site_logo_url'] ) {
+        $publisher['logo'] = array( '@type' => 'ImageObject', 'url' => $data['site_logo_url'] );
     }
-    if (!empty($data['affiliation_name']) || (!empty($data['affiliation_url']) && $data['affiliation_url'] !== '#')) {
-        $json_ld['author']['affiliation'] = ["@type" => "Organization"];
-        if (!empty($data['affiliation_name'])) $json_ld['author']['affiliation']['name'] = $data['affiliation_name'];
-        if (!empty($data['affiliation_url']) && $data['affiliation_url'] !== '#') $json_ld['author']['affiliation']['url'] = esc_url($data['affiliation_url']);
-    }
-    if (!empty($data['author_url']) && $data['author_url'] !== '#') {
-        $json_ld['author']['url'] = esc_url($data['author_url']);
-    }
-    if (!empty($data['email'])) {
-        $json_ld['author']['email'] = sanitize_email($data['email']);
-    }
-    if (!empty($data['google_scholar_url'])) {
-        $json_ld['author']['sameAs'] = [esc_url($data['google_scholar_url'])];
-    }
-    if (!empty($data['doi'])) {
-        $json_ld['identifier'] = esc_attr($data['doi']);
-    }
-    if (!empty($data['og_image_url'])) {
-        $json_ld['image'] = ["@type" => "ImageObject", "url" => esc_url($data['og_image_url'])];
-    }
-    if (!empty($data['site_logo_url'])) {
-        if (!isset($json_ld['publisher']) || !is_array($json_ld['publisher'])) {
-            $json_ld['publisher'] = ["@type" => "Organization"];
+
+    // 著者は 1 人ずつ。連絡先は、1 人目の著者にだけ付く
+    $persons = array();
+    foreach ( $data['authors'] as $index => $author ) {
+        // 名前がまだ無い 1 人目は、ほかに著者がいるときは出さない
+        if ( $author['name'] === '' && $index === 0 && count( $data['authors'] ) > 1 ) {
+            continue;
         }
-        if (empty($json_ld['publisher']['name'])) $json_ld['publisher']['name'] = get_bloginfo('name');
-        if (empty($json_ld['publisher']['url']) || $json_ld['publisher']['url'] === '#') $json_ld['publisher']['url'] = home_url('/');
-        $json_ld['publisher']['logo'] = ["@type" => "ImageObject", "url" => esc_url($data['site_logo_url'])];
+        $persons[] = array_filter( array(
+            '@type'       => 'Person',
+            'name'        => $author['name'],
+            'url'         => $author['author_url'],
+            // 著者情報を表示しない設定なら、連絡先はここにも出さない
+            'email'       => plpm_get_option( 'show_author_info', 1 ) ? $author['email'] : '',
+            'sameAs'      => $author['google_scholar_url'] ? array( $author['google_scholar_url'] ) : array(),
+            'affiliation' => $organization( $author['affiliation_name'], $author['affiliation_url'] ),
+        ) );
     }
-    return '<script type="application/ld+json">' .
-           json_encode($json_ld, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT | JSON_PRETTY_PRINT) .
-           '</script>';
+
+    return array_filter( array(
+        '@context'         => 'https://schema.org',
+        '@type'            => $data['schema_type'],
+        'headline'         => $data['title'],
+        'name'             => $data['title'],
+        'url'              => $data['output_file_url'],
+        'description'      => plpm_shorten( $data['abstract'], 120 ),
+        'abstract'         => $data['abstract'],
+        'keywords'         => $data['keywords'],
+        'inLanguage'       => $data['language'],
+        'datePublished'    => $data['pub_date_iso8601'],
+        'dateModified'     => $data['modified_date_iso8601'],
+        // 1 人ならそのまま、2 人以上なら並びで出す
+        'author'           => count( $persons ) === 1 ? $persons[0] : $persons,
+        'publisher'        => $publisher,
+        'license'          => $data['license_url'],
+        'identifier'       => $data['doi'],
+        'image'            => $data['og_image_url'] ? array( '@type' => 'ImageObject', 'url' => $data['og_image_url'] ) : array(),
+        'mainEntityOfPage' => array( '@type' => 'WebPage', '@id' => $data['output_file_url'] ),
+        'version'          => $data['version'],
+        'associatedMedia'  => array(
+            '@type'          => 'MediaObject',
+            'contentUrl'     => $data['pdf_url'],
+            'encodingFormat' => 'application/pdf',
+            'name'           => $data['title'] . ' (PDF)',
+        ),
+    ) );
 }

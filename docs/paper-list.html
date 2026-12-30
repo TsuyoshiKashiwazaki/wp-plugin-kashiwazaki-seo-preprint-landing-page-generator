@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>論文の一覧（管理画面） - Kashiwazaki SEO Preprint Landing Page Generator マニュアル</title>
+    <link rel="stylesheet" href="css/style.css?v=1.0.2">
+</head>
+<body>
+    <button class="hamburger-btn" aria-label="メニューを開く">&#9776;</button>
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <h2 style="color:#fff;">Kashiwazaki SEO Preprint Landing Page Generator</h2>
+            <span class="version">v1.0.2</span>
+            <img src="images/main-visual.png" alt="" style="width:100%;margin-top:8px;">
+        </div>
+        <ul>
+            <li class="section-label">はじめに</li>
+            <li><a href="index.html">概要</a></li>
+            <li><a href="screens.html">画面の地図</a></li>
+            <li><a href="setup.html">インストールと初期設定</a></li>
+            <li><a href="quickstart.html">はじめての論文</a></li>
+            <li><a href="check.html">公開したら確認すること</a></li>
+            <li class="section-label">論文を登録する</li>
+            <li><a href="paper-management.html">論文を登録する画面</a></li>
+            <li><a href="required.html">必須の項目</a></li>
+            <li><a href="pdf.html">PDF を入れる</a></li>
+            <li><a href="type-version.html">論文の種類と版</a></li>
+            <li><a href="author.html">著者の情報</a></li>
+            <li><a href="coauthors.html">著者が 2 人以上のとき</a></li>
+            <li><a href="sns.html">SNS と構造化データ</a></li>
+            <li class="section-label">確かめる・公開する</li>
+            <li><a href="preview.html">仕上がりを確かめる</a></li>
+            <li><a href="status.html">下書き・予約・パスワード</a></li>
+            <li class="active"><a href="paper-list.html">論文の一覧（管理画面）</a></li>
+            <li class="section-label">基本設定</li>
+            <li><a href="settings-general.html">一般</a></li>
+            <li><a href="settings-citation.html">引用の形式</a></li>
+            <li><a href="settings-design.html">デザイン</a></li>
+            <li><a href="settings-status.html">公開ページの確認</a></li>
+            <li class="section-label">公開されるページ</li>
+            <li><a href="public-list.html">一覧ページの見方</a></li>
+            <li><a href="public-paper.html">論文のページの見方</a></li>
+            <li><a href="pdf-viewer.html">PDF の表示</a></li>
+            <li><a href="citation.html">引用のファイル</a></li>
+            <li><a href="citation-seo.html">検索エンジンに伝わる情報</a></li>
+            <li><a href="sitemap.html">サイトマップ</a></li>
+            <li class="section-label">使い方の例と困ったとき</li>
+            <li><a href="recipes.html">目的別の使い方</a></li>
+            <li><a href="messages.html">画面に出る知らせの一覧</a></li>
+            <li><a href="update-remove.html">更新・停止・削除</a></li>
+            <li><a href="troubleshooting.html">困ったとき</a></li>
+            <li><a href="faq.html">よくある質問</a></li>
+            <li><a href="glossary.html">用語集</a></li>
+        </ul>
+    </nav>
+    <main class="content">
+<h1>論文の一覧（管理画面）</h1>
+<p>登録した論文を探す・直す・まとめて操作する画面です。どの論文が公開できていて、どれに何が足りないかも、ここで分かります。</p>
+<figure class="infographic"><img src="images/infographics/paper-list.png" alt="「論文のページ」の列を見れば、次にすることが分かります" width="768" height="512" class="lightbox-trigger" loading="lazy"><figcaption>「論文のページ」の列を見れば、次にすることが分かります</figcaption></figure>
+<div class="page-toc"><div class="page-toc-title">このページの内容</div><ol><li><a href="#s1">画面の見方</a></li><li><a href="#s2">「論文のページ」の列</a></li><li><a href="#s3">「PDF」の列</a></li><li><a href="#s4">「キーワード」の列</a></li><li><a href="#s5">探す</a></li><li><a href="#s6">並べ替える</a></li><li><a href="#s7">クイック編集</a></li><li><a href="#s8">まとめて操作する</a></li></ol></div>
+<h2 id="s1">画面の見方</h2>
+<figure class="screenshot"><img src="images/screenshots/11-list-map.png" alt="「すべての投稿論文」の画面" width="913" height="820" class="lightbox-trigger" loading="lazy"><figcaption>「すべての投稿論文」の画面</figcaption></figure>
+<div class="table-wrap"><table>
+<thead><tr><th>番号</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>画面の題名</td></tr>
+<tr><td>2</td><td>新しい論文を登録します</td></tr>
+<tr><td>3</td><td>状態で絞り込みます</td></tr>
+<tr><td>4</td><td>言葉で探します</td></tr>
+<tr><td>5</td><td>論文の題名。押すと編集画面が開きます</td></tr>
+<tr><td>6</td><td>公開されているページへのリンクか、開けない理由</td></tr>
+<tr><td>7</td><td>入れてある PDF</td></tr>
+<tr><td>8</td><td>論文の公開日</td></tr>
+<tr><td>9</td><td>論文の改訂日</td></tr>
+<tr><td>10</td><td>キーワード</td></tr>
+</tbody>
+</table></div>
+<h2 id="s2">「論文のページ」の列</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>出るもの</th><th>意味</th><th>すること</th></tr></thead>
+<tbody>
+<tr><td><code>/paper/121/</code> のようなリンク</td><td>公開中です</td><td>押すとページが開きます</td></tr>
+<tr><td>足りない項目: 〜（赤い字）</td><td>必須の項目が空です</td><td>編集画面で、その項目を入れます</td></tr>
+<tr><td>下書き・予約済み・レビュー待ち・非公開</td><td>項目はそろっていて、公開の前です</td><td>公開するなら、編集画面で「公開」を押します</td></tr>
+</tbody>
+</table></div>
+<figure class="screenshot"><img src="images/screenshots/12-list-public.png" alt="公開中の論文" width="1096" height="174" class="lightbox-trigger" loading="lazy"><figcaption>公開中の論文</figcaption></figure>
+<figure class="screenshot"><img src="images/screenshots/13-list-missing.png" alt="公開済みでも、足りない項目があるもの。ページは開けません" width="1096" height="155" class="lightbox-trigger" loading="lazy"><figcaption>公開済みでも、足りない項目があるもの。ページは開けません</figcaption></figure>
+<figure class="screenshot"><img src="images/screenshots/14-list-draft.png" alt="下書き" width="1096" height="174" class="lightbox-trigger" loading="lazy"><figcaption>下書き</figcaption></figure>
+<figure class="screenshot"><img src="images/screenshots/15-list-password.png" alt="パスワード付き。リンクは出ますが、公開の一覧には載りません" width="1096" height="174" class="lightbox-trigger" loading="lazy"><figcaption>パスワード付き。リンクは出ますが、公開の一覧には載りません</figcaption></figure>
+<figure class="screenshot"><img src="images/screenshots/16-list-future.png" alt="公開の予約をした論文" width="1096" height="174" class="lightbox-trigger" loading="lazy"><figcaption>公開の予約をした論文</figcaption></figure>
+<h2 id="s3">「PDF」の列</h2>
+<p>入れてある PDF のファイル名です。押すと PDF が開きます。空のときは「—」です。</p>
+<figure class="screenshot"><img src="images/screenshots/18-list-pdf.png" alt="ファイル名を見れば、差し替え忘れにも気づけます" width="1096" height="174" class="lightbox-trigger" loading="lazy"><figcaption>ファイル名を見れば、差し替え忘れにも気づけます</figcaption></figure>
+<h2 id="s4">「キーワード」の列</h2>
+<p>はじめの 3 つだけを出し、残りは「ほか 1 個」のように数で出します。</p>
+<figure class="screenshot"><img src="images/screenshots/17-list-keywords.png" alt="4 つ入れた論文の例" width="1096" height="174" class="lightbox-trigger" loading="lazy"><figcaption>4 つ入れた論文の例</figcaption></figure>
+<h2 id="s5">探す</h2>
+<p>右上の欄に言葉を入れて「投稿論文を検索」を押します。題名と要旨の言葉で探せます。</p>
+<figure class="screenshot"><img src="images/screenshots/20-list-search.png" alt="「画像」で探した結果" width="1106" height="406" class="lightbox-trigger" loading="lazy"><figcaption>「画像」で探した結果</figcaption></figure>
+<p>見つからないときは「投稿論文が見つかりませんでした。」と出ます。</p>
+<figure class="screenshot"><img src="images/screenshots/21-list-empty.png" alt="見つからないとき" width="1106" height="272" class="lightbox-trigger" loading="lazy"><figcaption>見つからないとき</figcaption></figure>
+<div class="callout callout-note"><p><strong>補足</strong> 著者名とキーワードでは探せません。</p></div>
+<h2 id="s6">並べ替える</h2>
+<p>「タイトル」と「日付」の見出しを押すと、並べ替わります。もう一度押すと、逆の順になります。「日付」は、WordPress に投稿した日時です。</p>
+<h2 id="s7">クイック編集</h2>
+<p>題名の下の「クイック編集」を押すと、画面を移らずに、題名・日付・パスワード・ステータスを直せます。</p>
+<figure class="screenshot"><img src="images/screenshots/19-list-quick.png" alt="クイック編集の欄" width="1100" height="221" class="lightbox-trigger" loading="lazy"><figcaption>クイック編集の欄</figcaption></figure>
+<p>著者名や要旨など「論文の情報」の欄は、ここでは直せません。題名を押して編集画面で直してください。</p>
+<div class="callout callout-note"><p><strong>補足</strong> クイック編集の「スラッグ」を変えても、論文のページの URL は変わりません。URL は番号で決まります。</p></div>
+<h2 id="s8">まとめて操作する</h2>
+<div class="step"><span class="step-number">1</span><div class="step-body"><p>操作したい論文の左の四角に印を付けます。</p></div></div>
+<div class="step"><span class="step-number">2</span><div class="step-body"><p>「一括操作」で「編集」か「ゴミ箱へ移動」を選びます。</p></div></div>
+<div class="step"><span class="step-number">3</span><div class="step-body"><p>「適用」を押します。</p></div></div>
+        <nav class="page-nav">
+            <a href="status.html" class="prev">下書き・予約・パスワード</a>
+            <a href="settings-general.html" class="next">一般</a>
+        </nav>
+        <footer class="footer">
+            <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛（Tsuyoshi Kashiwazaki）</a></p>
+            <p>プラグイン: Kashiwazaki SEO Preprint Landing Page Generator v1.0.2</p>
+        </footer>
+    </main>
+    <div class="lightbox"></div>
+    <script src="js/manual.js?v=1.0.2"></script>
+</body>
+</html>

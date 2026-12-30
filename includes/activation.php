@@ -2,67 +2,34 @@
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
+
 function plpm_activate() {
+    add_option( 'plpm_enable_sitemap', 1 );
+    add_option( 'plpm_show_author_info', 1 );
+    add_option( 'plpm_list_page_title', '投稿論文一覧' );
+    add_option( 'plpm_citation_formats', array_keys( plpm_get_citation_format_labels() ) );
+    add_option( 'plpm_design_theme', 'default' );
+
     plpm_register_preprint_post_type();
-
-    // ===================================================================
-    // 🚨 DIRECTORY CREATION LOGIC REMOVED! 🚨
-    // This plugin now operates in FULLY DYNAMIC MODE
-    // NO physical /paper/ directory creation needed
-    // All URLs handled by WordPress rewrite rules
-    // ===================================================================
-
-        // デフォルトオプションを設定
-    add_option('plpm_enable_sitemap', 1);
-    add_option('plpm_show_author_info', 1);
-    add_option('plpm_list_page_title', '投稿論文一覧');
-    add_option('plpm_citation_formats', array('bibtex', 'ris', 'redif', 'html_basic', 'html_abstract', 'plain_basic', 'json'));
-
-    // デザインテーマのデフォルト値（デフォルトテーマ）
-    add_option('plpm_design_theme', 'default');
-    add_option('plpm_primary_color', '#007cba');
-    add_option('plpm_secondary_color', '#f8f9fa');
-    add_option('plpm_border_color', '#ddd');
-    add_option('plpm_bg_color', '#ffffff');
-    add_option('plpm_text_color', '#333333');
-    add_option('plpm_accent_color', '#0073aa');
-
-    // 既存の間違った値を修正
-    $current_title = get_option('plpm_list_page_title');
-    if ($current_title === '投稿論文一覧') {
-        update_option('plpm_list_page_title', '投稿論文一覧');
-    }
-
+    plpm_add_dynamic_rewrite_rules();
     flush_rewrite_rules();
-
-    // ===================================================================
-    // 🚨 STATIC FILE GENERATION CALLS REMOVED! 🚨
-    // The following legacy functions have been disabled:
-    // - plpm_generate_list_page() [created static index.html]
-    // - plpm_generate_sitemap() [created static sitemap.xml]
-    //
-    // Dynamic system handles all content generation automatically.
-    // ===================================================================
 }
+
 function plpm_deactivate() {
-    plpm_delete_sitemap();
-    flush_rewrite_rules();
+    unregister_post_type( 'preprint_page' );
+    // 次のアクセスで、このプラグインの決まりを除いた URL の決まりが作られる
+    delete_option( 'rewrite_rules' );
 }
 
+/**
+ * プラグインを削除したときに、設定を消す。論文は残す。
+ */
 function plpm_uninstall() {
-    // オプションを削除
-    delete_option('plpm_enable_sitemap');
-    delete_option('plpm_show_author_info');
-    delete_option('plpm_list_page_title');
-    delete_option('plpm_citation_formats');
-
-    // デザインテーマ関連オプションを削除
-    delete_option('plpm_design_theme');
-    delete_option('plpm_primary_color');
-    delete_option('plpm_secondary_color');
-    delete_option('plpm_border_color');
-    delete_option('plpm_bg_color');
-    delete_option('plpm_text_color');
-    delete_option('plpm_accent_color');
+    foreach ( array(
+        'enable_sitemap', 'show_author_info', 'list_page_title', 'citation_formats', 'design_theme', 'repec_series',
+        // 前の版が保存していた値
+        'primary_color', 'secondary_color', 'border_color', 'bg_color', 'text_color', 'accent_color',
+    ) as $name ) {
+        delete_option( 'plpm_' . $name );
+    }
 }
-

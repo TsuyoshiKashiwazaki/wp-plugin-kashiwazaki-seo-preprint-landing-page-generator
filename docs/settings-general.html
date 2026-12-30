@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>一般 - Kashiwazaki SEO Preprint Landing Page Generator マニュアル</title>
+    <link rel="stylesheet" href="css/style.css?v=1.0.2">
+</head>
+<body>
+    <button class="hamburger-btn" aria-label="メニューを開く">&#9776;</button>
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <h2 style="color:#fff;">Kashiwazaki SEO Preprint Landing Page Generator</h2>
+            <span class="version">v1.0.2</span>
+            <img src="images/main-visual.png" alt="" style="width:100%;margin-top:8px;">
+        </div>
+        <ul>
+            <li class="section-label">はじめに</li>
+            <li><a href="index.html">概要</a></li>
+            <li><a href="screens.html">画面の地図</a></li>
+            <li><a href="setup.html">インストールと初期設定</a></li>
+            <li><a href="quickstart.html">はじめての論文</a></li>
+            <li><a href="check.html">公開したら確認すること</a></li>
+            <li class="section-label">論文を登録する</li>
+            <li><a href="paper-management.html">論文を登録する画面</a></li>
+            <li><a href="required.html">必須の項目</a></li>
+            <li><a href="pdf.html">PDF を入れる</a></li>
+            <li><a href="type-version.html">論文の種類と版</a></li>
+            <li><a href="author.html">著者の情報</a></li>
+            <li><a href="coauthors.html">著者が 2 人以上のとき</a></li>
+            <li><a href="sns.html">SNS と構造化データ</a></li>
+            <li class="section-label">確かめる・公開する</li>
+            <li><a href="preview.html">仕上がりを確かめる</a></li>
+            <li><a href="status.html">下書き・予約・パスワード</a></li>
+            <li><a href="paper-list.html">論文の一覧（管理画面）</a></li>
+            <li class="section-label">基本設定</li>
+            <li class="active"><a href="settings-general.html">一般</a></li>
+            <li><a href="settings-citation.html">引用の形式</a></li>
+            <li><a href="settings-design.html">デザイン</a></li>
+            <li><a href="settings-status.html">公開ページの確認</a></li>
+            <li class="section-label">公開されるページ</li>
+            <li><a href="public-list.html">一覧ページの見方</a></li>
+            <li><a href="public-paper.html">論文のページの見方</a></li>
+            <li><a href="pdf-viewer.html">PDF の表示</a></li>
+            <li><a href="citation.html">引用のファイル</a></li>
+            <li><a href="citation-seo.html">検索エンジンに伝わる情報</a></li>
+            <li><a href="sitemap.html">サイトマップ</a></li>
+            <li class="section-label">使い方の例と困ったとき</li>
+            <li><a href="recipes.html">目的別の使い方</a></li>
+            <li><a href="messages.html">画面に出る知らせの一覧</a></li>
+            <li><a href="update-remove.html">更新・停止・削除</a></li>
+            <li><a href="troubleshooting.html">困ったとき</a></li>
+            <li><a href="faq.html">よくある質問</a></li>
+            <li><a href="glossary.html">用語集</a></li>
+        </ul>
+    </nav>
+    <main class="content">
+<h1>基本設定「一般」</h1>
+<p>一覧ページの題名・著者情報・サイトマップを決めるタブです。左のメニューの「基本設定」を押すと、はじめにこのタブが開きます。管理者だけが使えます。</p>
+<figure class="infographic"><img src="images/infographics/general.png" alt="3 つの設定と、変わる場所" width="768" height="512" class="lightbox-trigger" loading="lazy"><figcaption>3 つの設定と、変わる場所</figcaption></figure>
+<div class="page-toc"><div class="page-toc-title">このページの内容</div><ol><li><a href="#s1">画面の見方</a></li><li><a href="#s2">一覧ページの題名</a></li><li><a href="#s3">著者情報</a></li><li><a href="#s4">サイトマップ</a></li><li><a href="#s5">保存のしかた</a></li></ol></div>
+<h2 id="s1">画面の見方</h2>
+<figure class="screenshot"><img src="images/screenshots/101-tabs-map.png" alt="「一般」のタブ" width="1106" height="560" class="lightbox-trigger" loading="lazy"><figcaption>「一般」のタブ</figcaption></figure>
+<div class="table-wrap"><table>
+<thead><tr><th>番号</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>一般（このページ）</td></tr>
+<tr><td>2</td><td><a href="settings-citation.html">引用の形式</a></td></tr>
+<tr><td>3</td><td><a href="settings-design.html">デザイン</a></td></tr>
+<tr><td>4</td><td><a href="settings-status.html">公開ページの確認</a></td></tr>
+<tr><td>5</td><td>3 つのタブの内容を、まとめて保存します</td></tr>
+</tbody>
+</table></div>
+<h2 id="s2">一覧ページの題名</h2>
+<p><code>/paper/</code> のページの題名です。</p>
+<figure class="screenshot"><img src="images/screenshots/102-title.png" alt="「一覧ページの題名」の欄" width="920" height="105" class="lightbox-trigger" loading="lazy"><figcaption>「一覧ページの題名」の欄</figcaption></figure>
+<div class="table-wrap"><table>
+<thead><tr><th>項目</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td>はじめの値</td><td>投稿論文一覧</td></tr>
+<tr><td>空にして保存したとき</td><td>「投稿論文一覧」に戻ります</td></tr>
+<tr><td>書き方の例</td><td>研究成果、Publications、調査レポート</td></tr>
+</tbody>
+</table></div>
+<h3>変え方</h3>
+<div class="step"><span class="step-number">1</span><div class="step-body"><p>欄に題名を入れます。</p></div></div>
+<div class="step"><span class="step-number">2</span><div class="step-body"><p>「設定を保存」を押します。</p></div></div>
+<figure class="screenshot"><img src="images/screenshots/105-title-edited.png" alt="「研究成果」と入れたところ" width="920" height="105" class="lightbox-trigger" loading="lazy"><figcaption>「研究成果」と入れたところ</figcaption></figure>
+<figure class="screenshot"><img src="images/screenshots/106-saved.png" alt="「設定を保存しました。」と出れば完了です" width="1106" height="330" class="lightbox-trigger" loading="lazy"><figcaption>「設定を保存しました。」と出れば完了です</figcaption></figure>
+<h3>変わる場所</h3>
+<figure class="screenshot"><img src="images/screenshots/107-title-list.png" alt="一覧ページの見出し。ブラウザのタブの題名も変わります" width="940" height="460" class="lightbox-trigger" loading="lazy"><figcaption>一覧ページの見出し。ブラウザのタブの題名も変わります</figcaption></figure>
+<figure class="screenshot"><img src="images/screenshots/108-title-back.png" alt="論文のページのいちばん下にある、一覧へ戻るリンク" width="661" height="163" class="lightbox-trigger" loading="lazy"><figcaption>論文のページのいちばん下にある、一覧へ戻るリンク</figcaption></figure>
+<div class="callout callout-note"><p><strong>補足</strong> URL の <code>/paper/</code> は変えられません。変わるのは題名だけです。</p></div>
+<h2 id="s3">著者情報</h2>
+<p>一覧の著者名と、論文のページの著者情報の枠を出すかどうかです。</p>
+<figure class="screenshot"><img src="images/screenshots/103-author.png" alt="「著者情報」の設定" width="920" height="115" class="lightbox-trigger" loading="lazy"><figcaption>「著者情報」の設定</figcaption></figure>
+<div class="table-wrap"><table>
+<thead><tr><th>印</th><th>一覧</th><th>論文のページ</th><th>検索エンジン向けの情報</th></tr></thead>
+<tbody>
+<tr><td>付ける（はじめの値）</td><td>著者名が出ます</td><td>著者情報の枠が出ます</td><td>著者名・所属・連絡先が入ります</td></tr>
+<tr><td>外す</td><td>著者名が出ません</td><td>著者情報の枠ごと出ません</td><td>著者名と所属だけが入ります</td></tr>
+</tbody>
+</table></div>
+<h3>外したときの見え方</h3>
+<figure class="screenshot"><img src="images/screenshots/109-author-off-in.png" alt="印を外して「設定を保存」を押します" width="920" height="115" class="lightbox-trigger" loading="lazy"><figcaption>印を外して「設定を保存」を押します</figcaption></figure>
+<figure class="screenshot"><img src="images/screenshots/109-author-off-list.png" alt="一覧。著者名が消え、DOI は残ります" width="940" height="620" class="lightbox-trigger" loading="lazy"><figcaption>一覧。著者名が消え、DOI は残ります</figcaption></figure>
+<figure class="screenshot"><img src="images/screenshots/109-author-off-single.png" alt="論文のページ。枠がなくなり、題名のすぐ下が要旨になります" width="940" height="620" class="lightbox-trigger" loading="lazy"><figcaption>論文のページ。枠がなくなり、題名のすぐ下が要旨になります</figcaption></figure>
+<div class="callout callout-warning"><p><strong>注意</strong> 著者情報の枠には、公開日・発行者・ライセンス・DOI・版も入っています。外すと、これらも論文のページから消えます。</p></div>
+<div class="callout callout-note"><p><strong>補足</strong> 引用のファイルには、外しても著者名が入ります。著者名をどこにも出したくないときは、「著者名」の欄に、出してよい名前（団体名など）を入れてください。</p></div>
+<h2 id="s4">サイトマップ</h2>
+<p>論文のページを、検索エンジン向けの案内図（サイトマップ）に載せるかどうかです。</p>
+<figure class="screenshot"><img src="images/screenshots/104-sitemap.png" alt="「サイトマップ」の設定" width="920" height="115" class="lightbox-trigger" loading="lazy"><figcaption>「サイトマップ」の設定</figcaption></figure>
+<div class="table-wrap"><table>
+<thead><tr><th>印</th><th>専用のサイトマップ</th><th>WordPress 標準のサイトマップ</th></tr></thead>
+<tbody>
+<tr><td>付ける（はじめの値）</td><td><code>/paper/paper-sitemap.xml</code> が開けます</td><td>論文のページが載ります</td></tr>
+<tr><td>外す</td><td>開けなくなります</td><td>論文のページが載らなくなります</td></tr>
+</tbody>
+</table></div>
+<div class="callout callout-tip"><p><strong>おすすめ</strong> 検索エンジンに論文を見つけてほしいなら、付けたままにします。</p></div>
+<p>くわしくは<a href="sitemap.html">サイトマップ</a>を見てください。</p>
+<h2 id="s5">保存のしかた</h2>
+<p>「設定を保存」を押すと、「一般」「引用の形式」「デザイン」の 3 つのタブの内容が、まとめて保存されます。タブを移っただけでは保存されませんが、入れた内容は残っています。公開中のページには、保存してすぐに反映されます。</p>
+<div class="callout callout-warning"><p><strong>注意</strong> ページを一時的に保存しておく仕組み（キャッシュ）を使っているサイトでは、前の表示がしばらく残ることがあります。そのときは、キャッシュを消してください。</p></div>
+        <nav class="page-nav">
+            <a href="paper-list.html" class="prev">論文の一覧（管理画面）</a>
+            <a href="settings-citation.html" class="next">引用の形式</a>
+        </nav>
+        <footer class="footer">
+            <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛（Tsuyoshi Kashiwazaki）</a></p>
+            <p>プラグイン: Kashiwazaki SEO Preprint Landing Page Generator v1.0.2</p>
+        </footer>
+    </main>
+    <div class="lightbox"></div>
+    <script src="js/manual.js?v=1.0.2"></script>
+</body>
+</html>

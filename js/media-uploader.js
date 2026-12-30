@@ -1,70 +1,48 @@
-jQuery(document).ready(function($) {
+jQuery(function ($) {
+    var $url = $('#plpm_pdf_url');
+    var $id = $('#plpm_pdf_attachment_id');
+    var $select = $('.plpm_upload_pdf_button');
+    var $clear = $('<button type="button" class="button plpm_clear_pdf_button"></button>').text(plpm_media_vars.clearButton).insertAfter($select).before(' ');
+    var frame;
 
-    var plpmMediaUploader;
-    $('.plpm_upload_pdf_button').on('click', function(e) {
-        e.preventDefault();
+    function refresh() {
+        $clear.toggle($url.val() !== '');
+    }
 
-        var $button = $(this);
-        var $urlField = $button.siblings('.plpm_pdf_url_field');
-        var $idField = $button.siblings('.plpm_pdf_attachment_id_field');
-        if (plpmMediaUploader) {
-            plpmMediaUploader.open();
-            return;
+    $select.on('click', function () {
+        if (!frame) {
+            frame = wp.media({
+                title: plpm_media_vars.modalTitle,
+                button: { text: plpm_media_vars.modalButton },
+                multiple: false,
+                library: { type: 'application/pdf' }
+            });
+            frame.on('select', function () {
+                var attachment = frame.state().get('selection').first().toJSON();
+                $url.val(attachment.url);
+                $id.val(attachment.id);
+                refresh();
+            });
+            frame.on('open', function () {
+                if ($id.val()) {
+                    var attachment = wp.media.attachment($id.val());
+                    attachment.fetch();
+                    frame.state().get('selection').reset([attachment]);
+                }
+            });
         }
-
-        plpmMediaUploader = wp.media({
-            title: plpm_media_vars.modalTitle || 'Select PDF File',
-            button: {
-                text: plpm_media_vars.modalButton || 'Use This PDF'
-            },
-            multiple: false,
-            library: {
-                type: 'application/pdf'
-            }
-        });
-        plpmMediaUploader.on('select', function() {
-            var attachment = plpmMediaUploader.state().get('selection').first().toJSON();
-
-            $urlField.val(attachment.url);
-            $idField.val(attachment.id);
-            if ($button.siblings('.plpm_clear_pdf_button').length === 0) {
-                $('<button type="button" class="button plpm_clear_pdf_button">' + (plpm_media_vars.clearButton || 'Clear PDF') + '</button>')
-                    .insertAfter($button);
-            }
-        });
-
-        plpmMediaUploader.on('open', function() {
-            var selection = plpmMediaUploader.state().get('selection');
-            var current_id = $idField.val();
-
-            if (current_id) {
-                var attachment = wp.media.attachment(current_id);
-                attachment.fetch();
-                selection.add(attachment ? [attachment] : []);
-            }
-        });
-        plpmMediaUploader.open();
+        frame.open();
     });
 
-    $(document).on('click', '.plpm_clear_pdf_button', function(e) {
-        e.preventDefault();
-        var $button = $(this);
-        var $urlField = $button.siblings('.plpm_pdf_url_field');
-        var $idField = $button.siblings('.plpm_pdf_attachment_id_field');
-
-        $urlField.val('');
-        $idField.val('');
-
-        $button.remove();
-    });
-    $('.plpm_pdf_url_field').each(function() {
-        var $urlField = $(this);
-        if ($urlField.val()) {
-            if ($urlField.siblings('.plpm_clear_pdf_button').length === 0) {
-                 $('<button type="button" class="button plpm_clear_pdf_button">' + (plpm_media_vars.clearButton || 'Clear PDF') + '</button>')
-                     .insertAfter($urlField.siblings('.plpm_upload_pdf_button'));
-            }
-        }
+    // URL を手で書き換えたら、メディアの PDF との結び付きを外す
+    $url.on('input', function () {
+        $id.val('');
+        refresh();
     });
 
+    $clear.on('click', function () {
+        $url.val('').trigger('input').trigger('focus');
+    });
+
+    refresh();
 });
