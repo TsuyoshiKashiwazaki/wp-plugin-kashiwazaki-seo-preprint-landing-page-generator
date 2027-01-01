@@ -21,6 +21,14 @@
 
 使い方は、同梱のマニュアル（`docs/index.html` をブラウザで開く）に写真つきでまとめてあります。
 
+## 動画で見る
+
+見本の論文「冷蔵庫のプリンは、なぜ消えるのか」を使って、題名・著者名・要旨の入力、PDF の選び方、公開する前の確かめ方、論文の一覧、共同研究の著者の足し方までを実演しています。
+
+<a href="https://youtu.be/A5TL802BrKk"><img src="docs/images/youtube-demo.jpg" alt="Kashiwazaki SEO Preprint Landing Page Generator で論文の紹介ページを作る実演を YouTube で見る（7分57秒）" width="640"></a>
+
+▶ [YouTubeで動画を見る（7分57秒）](https://youtu.be/A5TL802BrKk)
+
 ## 動作に必要なもの
 
 - WordPress 5.5 以上
